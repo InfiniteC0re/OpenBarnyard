@@ -138,6 +138,7 @@ project "OpenBarnyard"
 		linkoptions
 		{
 			"%{wks.location}/bin-int/" .. outputdir .. "/Toshi/Toshi.res",
+			"/LARGEADDRESSAWARE"
 		}
 
 	filter "files:**/Toshi/Vendor/imgui/**.cpp"

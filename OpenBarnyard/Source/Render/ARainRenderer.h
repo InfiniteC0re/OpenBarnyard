@@ -12,7 +12,7 @@ class ASysMesh;
 
 // Renders the rain drops and the splashes of the rain on the ground.
 // NOTE: the original name is unknown (it has no TClass), the original keeps it at ARenderer+0x80.
-class ARainRenderer : public Toshi::TSingleton<ARainRenderer>
+class MODAPI ARainRenderer : public Toshi::TSingleton<ARainRenderer>
 {
 public:
 	class RainDrop : public Toshi::TNodeList<RainDrop>::TNode
@@ -70,6 +70,8 @@ public:
 		m_fRainIntensity     = a_fIntensity;
 		m_fRainSpawnInterval = 1.0f / ( a_fIntensity * m_fMaxRainDrops );
 	}
+
+	TFLOAT GetRainIntensity() const { return m_fRainIntensity; }
 
 	void SetRainSpeed( TFLOAT a_fFallSpeed, TFLOAT a_fWindStrength )
 	{

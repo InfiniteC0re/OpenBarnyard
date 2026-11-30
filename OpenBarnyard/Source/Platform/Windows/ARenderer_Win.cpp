@@ -417,7 +417,12 @@ void ARenderer::CreateDefaultShaders( SHADERS a_eShaders )
 // $Barnyard: FUNCTION 0060c7c0
 TBOOL ARenderer::OnCreate()
 {
+#ifdef BARNYARD_COMMUNITY_PATCH
+	TOrderTable::CreateStaticData( 2000, 8000 );
+#else // BARNYARD_COMMUNITY_PATCH
 	TOrderTable::CreateStaticData( 2000, 4000 );
+#endif // !BARNYARD_COMMUNITY_PATCH
+
 	const TBOOL bCreatedTRender = CreateTRender();
 
 	TASSERT( bCreatedTRender );
