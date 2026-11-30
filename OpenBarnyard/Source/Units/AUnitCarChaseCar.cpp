@@ -147,7 +147,16 @@ AUnitCarChaseCar::AUnitCarChaseCar()
 AUnitCarChaseCar::~AUnitCarChaseCar()
 {
 	if ( m_pGlowObject )
+	{
+#ifdef BARNYARD_COMMUNITY_PATCH
+		const AGlowViewport::GlowObject oDefaults;
+		m_pGlowObject->m_oViewportParams   = oDefaults.m_oViewportParams;
+		m_pGlowObject->m_oProjectionParams = oDefaults.m_oProjectionParams;
+		m_pGlowObject->m_eCameraMode       = oDefaults.m_eCameraMode;
+		m_pGlowObject->m_bIsNightLight     = oDefaults.m_bIsNightLight;
+#endif
 		AGlowViewport::GetSingleton()->RemoveGlowObject( m_pGlowObject );
+	}
 }
 
 // $Barnyard: FUNCTION 004f6160
@@ -160,6 +169,11 @@ ARacingCarSteer* AUnitCarChaseCar::GetRacingCarSteer()
 // $Barnyard: FUNCTION 004f5d10
 void AUnitCarChaseCar::KillLights()
 {
+#ifdef BARNYARD_COMMUNITY_PATCH
+	if ( m_pGlowObject )
+		m_pGlowObject->m_bEnabled = TFALSE;
+#endif
+
 	for ( TINT i = 0; i < 2; i++ )
 	{
 		if ( m_apHeadlights[ i ] )
@@ -229,6 +243,49 @@ void AUnitCarChaseCar::CreateLights()
 			}
 		}
 	}
+
+#ifdef BARNYARD_COMMUNITY_PATCH
+	if ( m_eCarType == CARTYPE_PLAYER && m_aiHeadlightBones[ 0 ] >= 0 )
+	{
+		if ( !m_pGlowObject )
+			m_pGlowObject = AGlowViewport::GetSingleton()->CreateGlowObject();
+
+		if ( m_pGlowObject )
+		{
+			m_pGlowObject->m_pSceneObject  = GetAnimatableObject()->GetModelInstance()->GetSceneObject();
+			m_pGlowObject->m_iAttachBone   = m_aiHeadlightBones[ 0 ];
+			m_pGlowObject->m_bEnabled      = TTRUE;
+			m_pGlowObject->m_bIsNightLight = TFALSE;
+			m_pGlowObject->m_eTransformType = 2;
+			m_pGlowObject->m_oTransform = TMatrix44::IDENTITY;
+			m_pGlowObject->m_oTransform.RotateY( TMath::PI );
+			m_pGlowObject->m_oTransform.RotateX( TMath::DegToRad( 7.0f ) );
+
+			// Place the light between the headlights
+			if ( m_aiHeadlightBones[ 1 ] >= 0 )
+			{
+				TSkeleton* pSkeleton = pSkeletonInstance->GetSkeleton();
+				TVector4   vOtherHeadlight;
+				TMatrix44::TransformVector(
+				    vOtherHeadlight,
+				    pSkeleton->GetBone( m_aiHeadlightBones[ 0 ] )->GetTransformInv(),
+				    pSkeleton->GetBone( m_aiHeadlightBones[ 1 ] )->GetTransform().GetTranslation() );
+
+				m_pGlowObject->m_oTransform.GetTranslation().Set( vOtherHeadlight.x * 0.5f, vOtherHeadlight.z * 0.5f, -vOtherHeadlight.y * 0.5f, 1.0f );
+			}
+
+			TRenderContext::VIEWPORTPARAMS& rViewport = m_pGlowObject->m_oViewportParams;
+			rViewport = { 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f };
+			
+			TRenderContext::PROJECTIONPARAMS& rProjection = m_pGlowObject->m_oProjectionParams;
+			rProjection.SetFromFOV( rViewport.fWidth, rViewport.fHeight, TMath::DegToRad( 25.0f ), 0.1f, 65.0f );
+			
+			// NOTE: use quarter of viewport width
+			rProjection.m_Proj.x = rViewport.fWidth * 0.25f / TMath::Tan( TMath::DegToRad( 40.0f ) );
+			m_pGlowObject->m_eCameraMode = TRenderContext::CameraMode_Perspective;
+		}
+	}
+#endif // BARNYARD_COMMUNITY_PATCH
 
 	// The tail lights and the brake lights share the bones
 	TINT iBone               = pSkeletonInstance->GetBoneID( "rearlight_1" );
