@@ -82,4 +82,5 @@ private:
 	TBOOL               m_aHasUVOffsets[ MAX_TEXTURES ];
 	TFLOAT              m_aUVOffsetsX[ MAX_TEXTURES ];
 	TFLOAT              m_aUVOffsetsY[ MAX_TEXTURES ];
+	TUINT               m_uiUVAnimFrame;
 };

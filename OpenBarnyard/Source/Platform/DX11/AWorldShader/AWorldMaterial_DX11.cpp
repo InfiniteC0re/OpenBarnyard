@@ -22,6 +22,7 @@ AWorldMaterialHAL::AWorldMaterialHAL()
 {
 	m_pAlphaBlendMaterial = TNULL;
 	m_pAssignedOrderTable = TNULL;
+	m_uiUVAnimFrame       = 0;
 
 	for ( TUINT i = 0; i < MAX_TEXTURES; i++ )
 	{
@@ -88,7 +89,15 @@ void AWorldMaterialHAL::PreRender()
 	}
 
 	// Animate UV
-	TFLOAT fDeltaTime = g_oSystemManager.GetScheduler()->GetCurrentDeltaTime();
+	TScheduler* pScheduler = g_oSystemManager.GetScheduler();
+	TFLOAT      fDeltaTime = 0.0f;
+
+	if ( m_uiUVAnimFrame != pScheduler->GetFrameCount() )
+	{
+		m_uiUVAnimFrame = pScheduler->GetFrameCount();
+		fDeltaTime      = pScheduler->GetCurrentDeltaTime();
+	}
+
 	m_fUVAnimX += fDeltaTime * m_fUVAnimSpeedX;
 	m_fUVAnimY += fDeltaTime * m_fUVAnimSpeedY;
 
