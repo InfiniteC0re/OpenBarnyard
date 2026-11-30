@@ -671,6 +671,10 @@ TBOOL TShaderCombo::LoadCache( const TCHAR* a_szCacheFileName, TUINT64 a_uiKey, 
 		if ( !pchName || uiNameLength == 0 || pchName[ uiNameLength - 1 ] != '\0' || !oReader.Read( uiHash ) )
 			return TFALSE;
 
+		// A cache copied from another folder names the sources of that folder, they can still be there unchanged
+		if ( i == 0 && a_pSourceCache->GetFile( 0 ).strFileName.CompareNoCase( pchName ) != 0 )
+			return TFALSE;
+
 		const TShaderSourceFile* pFile = a_pSourceCache->Get( pchName );
 		if ( !pFile || pFile->uiHash != uiHash )
 			return TFALSE;

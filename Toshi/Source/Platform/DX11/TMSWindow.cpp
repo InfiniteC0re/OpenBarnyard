@@ -365,8 +365,13 @@ LRESULT CALLBACK TMSWindow::WndProc( HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM
 
 		case WM_MOUSEMOVE:
 		{
-			auto pMouse = TInputInterface::GetSingletonSafe()->GetDeviceByIndex<TInputDXDeviceMouse>( 0 );
-			pMouse->SetCurrentPosition( LOWORD( lParam ), HIWORD( lParam ) );
+			// Messages are pumped while the shaders compile, before the input devices exist
+			auto pInput = TInputInterface::GetSingletonSafe();
+			auto pMouse = pInput ? pInput->GetDeviceByIndex<TInputDXDeviceMouse>( 0 ) : TNULL;
+
+			if ( pMouse )
+				pMouse->SetCurrentPosition( LOWORD( lParam ), HIWORD( lParam ) );
+
 			return 1;
 		}
 	}
