@@ -40,6 +40,7 @@ ATreeManager::ATreeManager()
 	m_apUnk6670[ 1 ] = TNULL;
 
 #ifdef BARNYARD_COMMUNITY_PATCH
+	m_fLODSwitchDistance *= AOptions::GetRenderDistanceScale();
 	m_fRenderDistance *= AOptions::GetRenderDistanceScale();
 	m_fBlendingDistance *= AOptions::GetRenderDistanceScale();
 #endif

@@ -76,6 +76,7 @@ AInstanceManager::AInstanceManager()
 	m_pModels    = new Model[ NUM_MODELS ];
 
 #ifdef BARNYARD_COMMUNITY_PATCH
+	m_flLOD0Distance *= AOptions::GetRenderDistanceScale();
     m_flVisibilityDistanceBlendEnd *= AOptions::GetRenderDistanceScale();
     m_flVisibilityDistanceBlendStart *= AOptions::GetRenderDistanceScale();
 #endif

@@ -496,6 +496,7 @@ ARegrowthManager::ARegrowthManager()
 	m_fRenderDistance        = 60.0f;
 	m_fFadeDistance          = 50.0f;
 #ifdef BARNYARD_COMMUNITY_PATCH
+	m_fLODDistance *= AOptions::GetRenderDistanceScale();
 	m_fRenderDistance *= AOptions::GetRenderDistanceScale();
 	m_fFadeDistance *= AOptions::GetRenderDistanceScale();
 #endif
