@@ -12,6 +12,7 @@
 #include "Terrain/ATerrainLocator.h"
 #include "Units/AUnit.h"
 #include "UnitMovement/Steering/ASteer.h"
+#include "Render/AGlowViewport.h"
 
 #include <Toshi/T2String8.h>
 #include <Toshi/THashMap.h>
@@ -507,6 +508,18 @@ void AGateManager::Render()
 		if ( iClipFlags >= 0 )
 		{
 			pRenderContext->SetClipFlags( iClipFlags );
+
+#ifdef BARNYARD_COMMUNITY_PATCH
+			TLightIDList lightIds;
+			AGlowViewport::GetSingleton()->GetInfluencingLightIDs( oSphere, lightIds );
+
+			if ( lightIds[ 0 ] != -1 )
+			{
+				// Add light to the render context
+				pRenderContext->AddLight( lightIds[ 0 ] );
+				pRenderContext->SetLightingBounds( oSphere );
+			}
+#endif // BARNYARD_COMMUNITY_PATCH
 
 			if ( pGate->bInverted )
 			{

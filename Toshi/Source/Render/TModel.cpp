@@ -303,6 +303,7 @@ void TModelInstance::Render()
 
 	if ( !m_fnCustomRenderCb )
 	{
+		// NOTE: Not much is renderer through this path, from what I saw it's just gates
 		m_pSkeletonInstance->UpdateState( TTRUE );
 		TRenderInterface::GetSingleton()->GetCurrentContext()->SetSkeletonInstance( m_pSkeletonInstance );
 
