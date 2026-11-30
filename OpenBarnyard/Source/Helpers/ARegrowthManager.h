@@ -50,7 +50,13 @@ public:
 	static constexpr TINT MAX_NUM_COLLISION_SETS    = 300;
 	static constexpr TINT MAX_NUM_COLLISION_NODES   = 1000;
 	static constexpr TINT MAX_NUM_MODEL_INSTANCES   = 28;
-	static constexpr TINT MAX_NUM_RENDERED_OBJECTS  = 240;
+	static constexpr TINT MAX_NUM_RENDERED_OBJECTS  =
+#ifdef BARNYARD_COMMUNITY_PATCH
+	    512
+#else  // BARNYARD_COMMUNITY_PATCH
+	    240
+#endif // !BARNYARD_COMMUNITY_PATCH
+	    ;
 	static constexpr TINT MAX_NUM_COLLISION_ENTRIES = 1000;
 	static constexpr TINT NUM_LIGHT_SLOTS           = 22;
 
