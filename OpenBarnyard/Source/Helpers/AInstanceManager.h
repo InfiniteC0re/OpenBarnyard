@@ -108,7 +108,7 @@ public:
 	inline static constexpr TSIZE MAX_INSTANCES          = 5000;
 	static constexpr TSIZE        MAX_RENDERED_INSTANCES =
 #ifdef BARNYARD_COMMUNITY_PATCH
-	    512
+	    2048
 #else  // BARNYARD_COMMUNITY_PATCH
 	    240
 #endif // !BARNYARD_COMMUNITY_PATCH

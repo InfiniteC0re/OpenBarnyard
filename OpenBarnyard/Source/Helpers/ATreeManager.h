@@ -84,7 +84,14 @@ public:
 	{
 	};
 
-	inline static constexpr TINT MAX_INSTANCES      = 1302;
+	inline static constexpr TINT MAX_INSTANCES =
+#ifdef BARNYARD_COMMUNITY_PATCH
+	    1802
+#else
+	    1302
+#endif
+	    ;
+
 	inline static constexpr TINT MAX_COLLISION_SETS = 5;
 
 #ifdef BARNYARD_COMMUNITY_PATCH
