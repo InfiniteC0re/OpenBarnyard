@@ -535,6 +535,7 @@ void AGateManager::Render()
 	}
 
 	pRenderContext->SetClipFlags( uiOldClipFlags );
+	pRenderContext->ClearLightIDs();
 }
 
 // $Barnyard: FUNCTION 005de110

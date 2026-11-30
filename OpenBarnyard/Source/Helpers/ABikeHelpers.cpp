@@ -453,7 +453,14 @@ AGlowViewport::GlowObject* CreateHeadlightGlow( AUnit* a_pUnit )
 	pGlowObject->m_pSceneObject            = pSceneObject;
 	pGlowObject->m_iAttachBone             = pSceneObject->GetInstance()->GetSkeletonInstance()->GetSkeleton()->GetBoneID( TPS8( headlight_loc ).GetString(), 0 );
 
-	static TVector4 s_vecOffset( 0.0f, 1.0f, -2.2f, 1.0f ); // 0x007838ac
+	static TVector4 s_vecOffset // 0x007838ac
+
+#ifdef BARNYARD_COMMUNITY_PATCH
+	    ( 0.0f, 0.0f, 0.0f, 1.0f )
+#else
+	    ( 0.0f, 1.0f, -2.2f, 1.0f )
+#endif
+	    ;
 
 	TMatrix44 mTransform = TMatrix44::IDENTITY;
 	mTransform.RotateX( 20.0f * 0.017453292f ); // 0x00773e6c degrees
