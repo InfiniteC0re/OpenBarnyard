@@ -289,6 +289,11 @@ public:
 	{
 		Toshi::TMatrix44 oMatrix; // 0x00
 		RenderData*      pNext;   // 0x40
+
+#ifdef BARNYARD_COMMUNITY_PATCH
+		Toshi::TSphere      vSphere;
+		Toshi::TLightIDList oLightIds;
+#endif // BARNYARD_COMMUNITY_PATCH
 	};
 
 public:

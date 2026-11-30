@@ -15,6 +15,7 @@
 #include "UnitMovement/PathfindingNetworks/AInteriorArea.h"
 #include "Render/ASkinShader/ASkinMaterial.h"
 #include "Render/ARenderer.h"
+#include "Render/AGlowViewport.h"
 #include "Physics/ACollisionModelSet.h"
 #include "Physics/ACollisionManager.h"
 #include "MiniGame/ABarnExploreMinigameState.h"
@@ -2624,6 +2625,14 @@ void ARegrowthManager::BuildRenderList()
 			pObject->GetMatrix( matObject );
 			pRenderData->oMatrix.Multiply( m_oModelView, matObject );
 
+#ifdef BARNYARD_COMMUNITY_PATCH
+			TLightIDList lightIds;
+			AGlowViewport::GetSingleton()->GetInfluencingLightIDs( oSphere, lightIds );
+
+			pRenderData->vSphere   = oSphere;
+			pRenderData->oLightIds = lightIds;
+#endif // BARNYARD_COMMUNITY_PATCH
+
 			if ( eStyle == GROWTHSTYLE_SCALE )
 			{
 				TINT   iNumStages = pMapping->iNumStages;
@@ -2727,6 +2736,14 @@ void ARegrowthManager::BuildRenderListInterior()
 			pObject->GetMatrix( matObject );
 			pRenderData->oMatrix.Multiply( m_oModelView, matObject );
 
+#ifdef BARNYARD_COMMUNITY_PATCH
+			TLightIDList lightIds;
+			AGlowViewport::GetSingleton()->GetInfluencingLightIDs( oSphere, lightIds );
+
+			pRenderData->vSphere   = oSphere;
+			pRenderData->oLightIds = lightIds;
+#endif // BARNYARD_COMMUNITY_PATCH
+
 			if ( eStyle == GROWTHSTYLE_SCALE )
 			{
 				TINT   iNumStages = pMapping->iNumStages;
@@ -2812,6 +2829,14 @@ TBOOL ARegrowthManager::Render()
 
 			pRenderContext->SetModelViewMatrix( pRenderData->oMatrix );
 
+#ifdef BARNYARD_COMMUNITY_PATCH
+			if ( pRenderData->oLightIds[ 0 ] != -1 )
+			{
+				pRenderContext->AddLight( pRenderData->oLightIds[ 0 ] );
+				pRenderContext->SetLightingBounds( pRenderData->vSphere );
+			}
+#endif // BARNYARD_COMMUNITY_PATCH
+
 			for ( TINT k = 0; k < rLOD.iNumMeshes; k++ )
 				rLOD.ppMeshes[ k ]->Render();
 		}
@@ -2821,6 +2846,7 @@ TBOOL ARegrowthManager::Render()
 	pRenderContext->SetShadeCoeff( fOldShadeCoeff );
 	pRenderContext->SetAlphaBlend( 1.0f );
 	pRenderContext->SetModelViewMatrix( m_oModelView );
+	pRenderContext->ClearLightIDs();
 
 	return TTRUE;
 }
