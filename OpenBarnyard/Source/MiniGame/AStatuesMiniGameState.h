@@ -126,13 +126,13 @@ public:
 	//-----------------------------------------------------------------------------
 	// AMiniGameState
 	//-----------------------------------------------------------------------------
-	virtual TBOOL IsGameOver() OVERRIDE;
-	virtual void  UpdateAlways( TFLOAT a_fDeltaTime ) OVERRIDE; // Mailman: camera follows the statue's camera bones
-	virtual void  UpdateGame( TFLOAT a_fDeltaTime ) OVERRIDE;
-	virtual void  UpdateGameOver( TFLOAT a_fDeltaTime ) OVERRIDE;
-	virtual void  UpdatePreStart( TFLOAT a_fDeltaTime ) OVERRIDE;
-	virtual S1*   GetResults() OVERRIDE;
-	virtual void  OnStartHudFinished() OVERRIDE;
+	virtual TBOOL    IsGameOver() OVERRIDE;
+	virtual void     UpdateAlways( TFLOAT a_fDeltaTime ) OVERRIDE; // Mailman: camera follows the statue's camera bones
+	virtual void     UpdateGame( TFLOAT a_fDeltaTime ) OVERRIDE;
+	virtual void     UpdateGameOver( TFLOAT a_fDeltaTime ) OVERRIDE;
+	virtual void     UpdatePreStart( TFLOAT a_fDeltaTime ) OVERRIDE;
+	virtual Results* GetResults() OVERRIDE;
+	virtual void     OnStartHudFinished() OVERRIDE;
 
 	//-----------------------------------------------------------------------------
 	// Own methods

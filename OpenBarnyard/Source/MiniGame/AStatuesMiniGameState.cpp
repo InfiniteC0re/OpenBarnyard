@@ -552,7 +552,7 @@ void AStatuesMiniGameState::OnStartHudFinished()
 }
 
 // $Barnyard: FUNCTION 00486520
-AMiniGameState::S1* AStatuesMiniGameState::GetResults()
+AMiniGameState::Results* AStatuesMiniGameState::GetResults()
 {
 	m_oResults.iResult        = ( m_iScore < m_iTargetScore || m_iScore <= 0 ) ? -1 : 0;
 	m_oResults.iMiniGameIndex = AMiniGameManager::GetSingleton()->GetNextMiniGameIndex();

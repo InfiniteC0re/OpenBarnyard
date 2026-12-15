@@ -73,7 +73,7 @@ public:
 	void RemoveMarkers();
 
 	// Passes the results of a minigame to the AGameEventQuestElement elements
-	void OnMiniGameResult( AMiniGameState::S1* a_pResults );
+	void OnMiniGameResult( AMiniGameState::Results* a_pResults );
 
 	// Lets the AGameEventQuestElement elements set up the players of the minigame a_rcName
 	void OnMiniGameStart( const Toshi::TPString8& a_rcName );

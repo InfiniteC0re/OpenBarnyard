@@ -59,7 +59,7 @@ static TBOOL ShouldShowPlayerFloats()
 #endif
 
 // $Barnyard: FUNCTION 004697e0
-AMiniGameState::S1::S1()
+AMiniGameState::Results::Results()
 {
 }
 
@@ -596,7 +596,7 @@ void AMiniGameState::StartCollectEffect( AAnimatableObject* a_pObject, TINT a_iC
 }
 
 // $Barnyard: FUNCTION 0046dbf0
-void AMiniGameState::S1::ComputeTotal( TINT a_iPlayer )
+void AMiniGameState::Results::ComputeTotal( TINT a_iPlayer )
 {
 	PlayerInfo& rInfo = oPlayerList[ a_iPlayer ];
 

@@ -94,7 +94,7 @@ public:
 	};
 
 public:
-	AAnticScoreState( AMiniGameState::S1* a_pResults );
+	AAnticScoreState( AMiniGameState::Results* a_pResults );
 	~AAnticScoreState();
 
 	//-----------------------------------------------------------------------------
@@ -109,30 +109,30 @@ public:
 	STATE GetState() const { return m_eState; }
 
 private:
-	STATE                 m_eState;                    // 0xa4
-	TFLOAT                m_fTimer;                    // 0xa8
-	AGUI2TextBox          m_oTitle;                    // 0xac, name of the minigame
-	AGUI2TextBox          m_oSubtitle;                 // 0x124, locale 0xf9
-	Toshi::T2GUIRectangle m_oBoard;                    // 0x19c, "Result_Wood"
-	Toshi::T2GUIRectangle m_oIcon;                     // 0x214, icon of the minigame
-	Toshi::T2GUIRectangle m_oGrade;                    // 0x28c
-	Toshi::T2GUIRectangle m_oBrandIron;                // 0x304, "Brand_Iron"
-	Toshi::T2GUIRectangle m_aSmoke[ NUM_SMOKE_PUFFS ]; // 0x37c, "Smoke"
-	AGUI2TextBox          m_oGradeText;                // 0x4e4
-	AGUI2TextBox          m_oGradeTextFlash;           // 0x55c, grows and fades out (grades A and better)
-	AGUI2TextBox          m_oResultText;               // 0x5d4, won/draw/lost (never added to the GUI)
-	TBOOL                 m_bQuitMiniGame;             // 0x64c
-	TBOOL                 m_bRemove;                   // 0x64d
-	TBOOL                 m_bContinue;                 // 0x64e, OK was pressed on the "press OK" text
-	ScoreStat*            m_pStats;                    // 0x650
-	TINT                  m_iNumStats;                 // 0x654
-	AMiniGameState::S1*   m_pResults;                  // 0x658
-	Toshi::TVector2       m_vecBrandTarget;            // 0x65c
-	TINT                  m_iCurrentStat;              // 0x664
-	GRADE                 m_eGrade;                    // 0x668
-	TWCHAR                m_wszPressOK[ 128 ];         // 0x66c
-	TBOOL                 m_bGradeFaded;               // 0x76c
-	AGUI2TextBox          m_oPressOK;                  // 0x770
+	STATE                    m_eState;                    // 0xa4
+	TFLOAT                   m_fTimer;                    // 0xa8
+	AGUI2TextBox             m_oTitle;                    // 0xac, name of the minigame
+	AGUI2TextBox             m_oSubtitle;                 // 0x124, locale 0xf9
+	Toshi::T2GUIRectangle    m_oBoard;                    // 0x19c, "Result_Wood"
+	Toshi::T2GUIRectangle    m_oIcon;                     // 0x214, icon of the minigame
+	Toshi::T2GUIRectangle    m_oGrade;                    // 0x28c
+	Toshi::T2GUIRectangle    m_oBrandIron;                // 0x304, "Brand_Iron"
+	Toshi::T2GUIRectangle    m_aSmoke[ NUM_SMOKE_PUFFS ]; // 0x37c, "Smoke"
+	AGUI2TextBox             m_oGradeText;                // 0x4e4
+	AGUI2TextBox             m_oGradeTextFlash;           // 0x55c, grows and fades out (grades A and better)
+	AGUI2TextBox             m_oResultText;               // 0x5d4, won/draw/lost (never added to the GUI)
+	TBOOL                    m_bQuitMiniGame;             // 0x64c
+	TBOOL                    m_bRemove;                   // 0x64d
+	TBOOL                    m_bContinue;                 // 0x64e, OK was pressed on the "press OK" text
+	ScoreStat*               m_pStats;                    // 0x650
+	TINT                     m_iNumStats;                 // 0x654
+	AMiniGameState::Results* m_pResults;                  // 0x658
+	Toshi::TVector2          m_vecBrandTarget;            // 0x65c
+	TINT                     m_iCurrentStat;              // 0x664
+	GRADE                    m_eGrade;                    // 0x668
+	TWCHAR                   m_wszPressOK[ 128 ];         // 0x66c
+	TBOOL                    m_bGradeFaded;               // 0x76c
+	AGUI2TextBox             m_oPressOK;                  // 0x770
 };
 
 TSTATICASSERT( sizeof( AAnticScoreState::ScoreStat ) == 0x2d4 );

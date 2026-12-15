@@ -155,16 +155,16 @@ public:
 	//-----------------------------------------------------------------------------
 	// AMiniGameState
 	//-----------------------------------------------------------------------------
-	virtual void  Pause() OVERRIDE;                               // +0x68
-	virtual void  PlayLoseSequence() OVERRIDE {}                  // +0x6c, DOES_NOTHING
-	virtual void  PlayWinSequence() OVERRIDE {}                   // +0x70, DOES_NOTHING
-	virtual void  OnPreStart() OVERRIDE;                          // +0x74
-	virtual TBOOL IsGameOver() OVERRIDE;                          // +0x80
-	virtual void  UpdateAlways( TFLOAT a_fDeltaTime ) OVERRIDE {} // +0x84, DOES_NOTHING
-	virtual void  UpdateGame( TFLOAT a_fDeltaTime ) OVERRIDE;     // +0x88
-	virtual void  UpdateGameOver( TFLOAT a_fDeltaTime ) OVERRIDE; // +0x8c
-	virtual S1*   GetResults() OVERRIDE;                          // +0x94
-	virtual void  OnStartHudFinished() OVERRIDE;                  // +0x9c
+	virtual void     Pause() OVERRIDE;                               // +0x68
+	virtual void     PlayLoseSequence() OVERRIDE {}                  // +0x6c, DOES_NOTHING
+	virtual void     PlayWinSequence() OVERRIDE {}                   // +0x70, DOES_NOTHING
+	virtual void     OnPreStart() OVERRIDE;                          // +0x74
+	virtual TBOOL    IsGameOver() OVERRIDE;                          // +0x80
+	virtual void     UpdateAlways( TFLOAT a_fDeltaTime ) OVERRIDE {} // +0x84, DOES_NOTHING
+	virtual void     UpdateGame( TFLOAT a_fDeltaTime ) OVERRIDE;     // +0x88
+	virtual void     UpdateGameOver( TFLOAT a_fDeltaTime ) OVERRIDE; // +0x8c
+	virtual Results* GetResults() OVERRIDE;                          // +0x94
+	virtual void     OnStartHudFinished() OVERRIDE;                  // +0x9c
 
 	//-----------------------------------------------------------------------------
 	// AUnitActionReceiver

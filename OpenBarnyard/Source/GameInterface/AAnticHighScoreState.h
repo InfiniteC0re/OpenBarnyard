@@ -16,7 +16,7 @@ public:
 	TDECLARE_CLASS( AAnticHighScoreState, AGameState );
 
 public:
-	AAnticHighScoreState( AMiniGameState::S1* a_pResults );
+	AAnticHighScoreState( AMiniGameState::Results* a_pResults );
 	~AAnticHighScoreState();
 
 	//-----------------------------------------------------------------------------
@@ -28,10 +28,10 @@ public:
 	virtual void  OnRemoval() OVERRIDE;
 
 private:
-	TBOOL               m_bDone;             // 0xa4
-	AMiniGameState::S1* m_pResults;          // 0xa8
-	TWCHAR              m_wszPressOK[ 128 ]; // 0xac
-	AGUI2TextBox        m_oPressOK;          // 0x1ac
+	TBOOL                    m_bDone;             // 0xa4
+	AMiniGameState::Results* m_pResults;          // 0xa8
+	TWCHAR                   m_wszPressOK[ 128 ]; // 0xac
+	AGUI2TextBox             m_oPressOK;          // 0x1ac
 };
 
 TSTATICASSERT( sizeof( AAnticHighScoreState ) == 0x224 );

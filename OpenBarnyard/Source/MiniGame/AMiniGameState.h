@@ -73,7 +73,7 @@ public:
 
 	// Minigame results. Built by GetResults(), handed to AAnticGameOverState and
 	// copied into AMiniGameManager (AMiniGameManager::StoreResults -> AMiniGameManager::CopyResults) on removal.
-	struct S1
+	struct Results
 	{
 		PlayerList       oPlayerList;           // 0x000
 		TINT             iResult          = -1; // 0x100, 0 = won, -1 = lost/quit
@@ -87,7 +87,7 @@ public:
 		TBOOL            bFlag5 = TFALSE;       // 0x114
 		TBOOL            bFlag6 = TFALSE;       // 0x115
 
-		S1();
+		Results();
 
 		// Sums the rows of a player into its total.
 		void ComputeTotal( TINT a_iPlayer );
@@ -150,7 +150,7 @@ public:
 	virtual void UpdatePreStart( TFLOAT a_fDeltaTime ) {} // DOES_NOTHING, +0x90
 
 	// Fills m_oResults and returns it.
-	virtual S1* GetResults() = 0; // +0x94
+	virtual Results* GetResults() = 0; // +0x94
 
 	// Detaches the start, time left and pick up HUD elements.
 	virtual void OnDetachHUD(); // +0x98
@@ -179,7 +179,7 @@ public:
 	void               SetActive( TBOOL a_bActive ) { m_bIsActive = a_bActive; }
 
 protected:
-	S1                         m_oResults;                     // 0x0a8
+	Results                    m_oResults;                     // 0x0a8
 	Toshi::TVector4            m_vCameraPos;                   // 0x1c0
 	TFLOAT                     m_fElapsedTime;                 // 0x1d0
 	TFLOAT                     m_fTimeLimit;                   // 0x1d4, 0 = no limit
@@ -204,5 +204,5 @@ protected:
 };
 
 TSTATICASSERT( sizeof( AMiniGameState::PlayerInfo ) == 0x40 );
-TSTATICASSERT( sizeof( AMiniGameState::S1 ) == 0x118 );
+TSTATICASSERT( sizeof( AMiniGameState::Results ) == 0x118 );
 TSTATICASSERT( sizeof( AMiniGameState ) == 0xbac );

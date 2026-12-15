@@ -761,7 +761,7 @@ void AWhackARaccMiniGameState::OnObjectCollected( AAnimatableObject* a_pObject )
 }
 
 // $Barnyard: FUNCTION 004da0e0
-AMiniGameState::S1* AWhackARaccMiniGameState::GetResults()
+AMiniGameState::Results* AWhackARaccMiniGameState::GetResults()
 {
 	TINT iNumPlayers = APlayerManager::GetSingleton()->GetCurrentPlayerSet()->GetHumanPlayerCount();
 

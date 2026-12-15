@@ -981,7 +981,7 @@ void AChickenCoopDefender::UpdateGameOver( TFLOAT a_fDeltaTime )
 }
 
 // $Barnyard: FUNCTION 00517600
-AMiniGameState::S1* AChickenCoopDefender::GetResults()
+AMiniGameState::Results* AChickenCoopDefender::GetResults()
 {
 	PlayerInfo& rInfo = m_oResults.oPlayerList[ 0 ];
 

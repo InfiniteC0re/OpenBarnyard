@@ -116,14 +116,14 @@ public:
 	// Asks OnUpdate to leave the minigame (quit from the start menu)
 	void RequestQuit() { m_bQuitRequested = TTRUE; }
 
-	AMiniGameState::S1& GetSessionResults() { return m_oSessionResults; }
+	AMiniGameState::Results& GetSessionResults() { return m_oSessionResults; }
 
 	// NOTE: not in PC retail, used by AFrontEndPlayersState (recovered from the original source)
 	// Clears the totals of the players over the multiplayer rounds as a new Antics session starts
-	void ClearSessionResults() { m_oSessionResults = AMiniGameState::S1(); }
+	void ClearSessionResults() { m_oSessionResults = AMiniGameState::Results(); }
 
 	// Stores the results of the minigame that has just finished
-	void StoreResults( AMiniGameState::S1* a_pResults );
+	void StoreResults( AMiniGameState::Results* a_pResults );
 
 public:
 	// Set while a minigame fade is pending (see AFadeActivity)
@@ -131,7 +131,7 @@ public:
 
 private:
 	// Copies a_rSource into a_rDest (only the fields AMiniGameManager cares about)
-	static void CopyResults( AMiniGameState::S1& a_rDest, AMiniGameState::S1& a_rSource );
+	static void CopyResults( AMiniGameState::Results& a_rDest, AMiniGameState::Results& a_rSource );
 
 private:
 	Toshi::T2DynamicVector<AMiniGame> m_vecMiniGames;         // 0x20
@@ -139,11 +139,11 @@ private:
 	TINT                              m_iNextMiniGameIndex;   // 0x38
 	TINT                              m_iUnk3c;               // 0x3c
 	TBOOL                             m_bHasSimResults;       // 0x40, set by StoreResults when the minigame was played in story mode
-	AMiniGameState::S1                m_oLastResults;         // 0x44
+	AMiniGameState::Results           m_oLastResults;         // 0x44
 	TBOOL                             m_bQuitRequested;       // 0x15c, set by the start menu, OnUpdate leaves the minigame
 	TBOOL                             m_bReturnRequested;     // 0x15d, OnUpdate returns to the frontend
 	TINT                              m_iMiniGameVariant;     // 0x160
-	AMiniGameState::S1                m_oSessionResults;      // 0x164, totals of the players over the multiplayer rounds
+	AMiniGameState::Results           m_oSessionResults;      // 0x164, totals of the players over the multiplayer rounds
 	TINT                              m_iNumVisibleMiniGames; // 0x27c
 	Toshi::TTRB                       field612_0x280;         // 0x280
 };

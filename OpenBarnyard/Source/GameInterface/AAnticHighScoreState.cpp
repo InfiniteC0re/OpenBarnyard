@@ -21,7 +21,7 @@ TDEFINE_CLASS_NORUNTIME( AAnticHighScoreState );
 TPSTRING8_DECLARE( DialogInputMap );
 
 // $Barnyard: FUNCTION 00445ac0
-AAnticHighScoreState::AAnticHighScoreState( AMiniGameState::S1* a_pResults )
+AAnticHighScoreState::AAnticHighScoreState( AMiniGameState::Results* a_pResults )
     : m_bDone( TFALSE )
     , m_pResults( a_pResults )
 {

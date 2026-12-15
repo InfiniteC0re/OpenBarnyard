@@ -1672,7 +1672,7 @@ void AQuestManager::PlayQuestFailedMusic()
 }
 
 // $Barnyard: FUNCTION 005cccf0
-TBOOL AQuestManager::OnMiniGameResult( AMiniGameState::S1* a_pResults )
+TBOOL AQuestManager::OnMiniGameResult( AMiniGameState::Results* a_pResults )
 {
 	for ( auto it = m_vecAssignedQuests.Begin(); it != m_vecAssignedQuests.End(); it++ )
 		( *it )->OnMiniGameResult( a_pResults );

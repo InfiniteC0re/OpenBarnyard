@@ -168,7 +168,7 @@ AQuestElement::PROGRESS AGameEventQuestElement::CheckProgress( AInteractionActiv
 }
 
 // $Barnyard: FUNCTION 005cf650
-void AGameEventQuestElement::OnMiniGameResult( AInteractionActivityData* a_pData, AMiniGameState::S1* a_pResults )
+void AGameEventQuestElement::OnMiniGameResult( AInteractionActivityData* a_pData, AMiniGameState::Results* a_pResults )
 {
 	PROGRESS* pResult = GetResult( a_pData );
 

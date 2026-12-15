@@ -889,7 +889,7 @@ void AChasingChicksMiniGame::UpdateGameOver( TFLOAT a_fDeltaTime )
 }
 
 // $Barnyard: FUNCTION 0050f600
-AMiniGameState::S1* AChasingChicksMiniGame::GetResults()
+AMiniGameState::Results* AChasingChicksMiniGame::GetResults()
 {
 	PlayerInfo& rInfo = m_oResults.oPlayerList[ 0 ];
 	rInfo.iUnk2       = m_bTimeUp ? m_oGame.aPlayers[ 0 ].iScore : 0;

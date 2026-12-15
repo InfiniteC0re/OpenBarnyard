@@ -1070,7 +1070,7 @@ void AGateCrashMinigameState::UpdatePreStart( TFLOAT a_fDeltaTime )
 }
 
 // $Barnyard: FUNCTION 0046e050
-AMiniGameState::S1* AGateCrashMinigameState::GetResults()
+AMiniGameState::Results* AGateCrashMinigameState::GetResults()
 {
 	if ( IsGameOver() && m_oGame.aSlots[ 0 ].eState <= PLAYERSTATE_KICKING )
 		m_oResults.iResult = 0;

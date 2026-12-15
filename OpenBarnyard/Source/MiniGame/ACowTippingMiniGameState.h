@@ -461,16 +461,16 @@ public:
 	//-----------------------------------------------------------------------------
 	// AMiniGameState
 	//-----------------------------------------------------------------------------
-	virtual void  Pause() OVERRIDE;                               // 004ad090
-	virtual void  PlayLoseSequence() OVERRIDE;                    // 004aae90
-	virtual void  PlayWinSequence() OVERRIDE;                     // 004bccd0
-	virtual void  OnPreStart() OVERRIDE;                          // 004a7af0
-	virtual TBOOL IsGameOver() OVERRIDE;                          // 004a7500
-	virtual void  UpdateGame( TFLOAT a_fDeltaTime ) OVERRIDE;     // 004c4380
-	virtual void  UpdateGameOver( TFLOAT a_fDeltaTime ) OVERRIDE; // 004a74d0
-	virtual void  UpdatePreStart( TFLOAT a_fDeltaTime ) OVERRIDE; // 004c1a60
-	virtual S1*   GetResults() OVERRIDE;                          // 004ac2e0
-	virtual void  OnStartHudFinished() OVERRIDE;                  // 004aac90
+	virtual void     Pause() OVERRIDE;                               // 004ad090
+	virtual void     PlayLoseSequence() OVERRIDE;                    // 004aae90
+	virtual void     PlayWinSequence() OVERRIDE;                     // 004bccd0
+	virtual void     OnPreStart() OVERRIDE;                          // 004a7af0
+	virtual TBOOL    IsGameOver() OVERRIDE;                          // 004a7500
+	virtual void     UpdateGame( TFLOAT a_fDeltaTime ) OVERRIDE;     // 004c4380
+	virtual void     UpdateGameOver( TFLOAT a_fDeltaTime ) OVERRIDE; // 004a74d0
+	virtual void     UpdatePreStart( TFLOAT a_fDeltaTime ) OVERRIDE; // 004c1a60
+	virtual Results* GetResults() OVERRIDE;                          // 004ac2e0
+	virtual void     OnStartHudFinished() OVERRIDE;                  // 004aac90
 
 	//-----------------------------------------------------------------------------
 	// Own virtuals

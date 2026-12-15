@@ -423,15 +423,15 @@ public:
 	//-----------------------------------------------------------------------------
 	// AMiniGameState
 	//-----------------------------------------------------------------------------
-	virtual void Pause() OVERRIDE;
-	virtual void PlayLoseSequence() OVERRIDE;
-	virtual void PlayWinSequence() OVERRIDE;
-	virtual void OnPreStart() OVERRIDE;
-	virtual void OnResultsShown() OVERRIDE;
-	virtual void UpdateAlways( TFLOAT a_fDeltaTime ) OVERRIDE;
-	virtual void UpdateGame( TFLOAT a_fDeltaTime ) OVERRIDE;
-	virtual S1*  GetResults() OVERRIDE;
-	virtual void OnStartHudFinished() OVERRIDE;
+	virtual void     Pause() OVERRIDE;
+	virtual void     PlayLoseSequence() OVERRIDE;
+	virtual void     PlayWinSequence() OVERRIDE;
+	virtual void     OnPreStart() OVERRIDE;
+	virtual void     OnResultsShown() OVERRIDE;
+	virtual void     UpdateAlways( TFLOAT a_fDeltaTime ) OVERRIDE;
+	virtual void     UpdateGame( TFLOAT a_fDeltaTime ) OVERRIDE;
+	virtual Results* GetResults() OVERRIDE;
+	virtual void     OnStartHudFinished() OVERRIDE;
 
 	//-----------------------------------------------------------------------------
 	// ATapperCommandHandler
@@ -563,7 +563,10 @@ private:
 	static void __stdcall OnAnimEventCallback( ATapperMiniGameState* a_pCaller, AAnimationBreakpointUnitAction::Event* a_pEvent ); // 004e6df0
 
 #ifdef BARNYARD_COMMUNITY_PATCH
-	static void StopRumble( TINT a_iRumble, Toshi::TInputDeviceController* a_pController ) { AInputHandler::GetSingleton()->RemoveRumble( a_iRumble, a_pController ); }
+	static void StopRumble( TINT a_iRumble, Toshi::TInputDeviceController* a_pController )
+	{
+		AInputHandler::GetSingleton()->RemoveRumble( a_iRumble, a_pController );
+	}
 #else
 	// Empty function (0054df00) that is called with the rumble and the main controller
 	static void StopRumble( TINT a_iRumble, Toshi::TInputDeviceController* a_pController ) {} // DOES_NOTHING

@@ -144,7 +144,7 @@ public:
 	void PlayQuestFailedMusic();
 
 	// Lets the assigned quests know the results of a minigame (called by AMiniGameManager)
-	TBOOL OnMiniGameResult( AMiniGameState::S1* a_pResults );
+	TBOOL OnMiniGameResult( AMiniGameState::Results* a_pResults );
 
 	// Lets the assigned quests set up the players of the minigame a_rcName (called by AMiniGameManager)
 	TBOOL OnMiniGameStart( const Toshi::TPString8& a_rcName );

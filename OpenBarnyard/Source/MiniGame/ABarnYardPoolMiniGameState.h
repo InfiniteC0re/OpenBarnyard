@@ -228,13 +228,13 @@ public:
 	//-----------------------------------------------------------------------------
 	// AMiniGameState
 	//-----------------------------------------------------------------------------
-	virtual void Pause() OVERRIDE;            // plays the intro cut-scene
-	virtual void PlayLoseSequence() OVERRIDE; // plays the lose cut-scene
-	virtual void PlayWinSequence() OVERRIDE;  // plays the win cut-scene
-	virtual void OnPreStart() OVERRIDE;
-	virtual void UpdateGame( TFLOAT a_fDeltaTime ) OVERRIDE;
-	virtual S1*  GetResults() OVERRIDE;
-	virtual void OnStartHudFinished() OVERRIDE;
+	virtual void     Pause() OVERRIDE;            // plays the intro cut-scene
+	virtual void     PlayLoseSequence() OVERRIDE; // plays the lose cut-scene
+	virtual void     PlayWinSequence() OVERRIDE;  // plays the win cut-scene
+	virtual void     OnPreStart() OVERRIDE;
+	virtual void     UpdateGame( TFLOAT a_fDeltaTime ) OVERRIDE;
+	virtual Results* GetResults() OVERRIDE;
+	virtual void     OnStartHudFinished() OVERRIDE;
 
 private:
 	Team& GetCurrentTeam() { return m_aTeams[ m_iCurrentTeam ]; }

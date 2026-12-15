@@ -1037,7 +1037,7 @@ void ADartMiniGame::UpdatePreStart( TFLOAT a_fDeltaTime )
 }
 
 // $Barnyard: FUNCTION 00524b80
-AMiniGameState::S1* ADartMiniGame::GetResults()
+AMiniGameState::Results* ADartMiniGame::GetResults()
 {
 	m_oResults.ComputeTotal( 0 );
 

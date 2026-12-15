@@ -190,14 +190,14 @@ public:
 	//-----------------------------------------------------------------------------
 	// AMiniGameState
 	//-----------------------------------------------------------------------------
-	virtual void Pause() OVERRIDE;                             // +0x68, the intro
-	virtual void PlayLoseSequence() OVERRIDE;                  // +0x6c, the defeat sequence
-	virtual void PlayWinSequence() OVERRIDE;                   // +0x70, the victory sequence
-	virtual void OnPreStart() OVERRIDE;                        // +0x74
-	virtual void UpdateAlways( TFLOAT a_fDeltaTime ) OVERRIDE; // +0x84
-	virtual void UpdateGame( TFLOAT a_fDeltaTime ) OVERRIDE;   // +0x88
-	virtual S1*  GetResults() OVERRIDE;                        // +0x94
-	virtual void OnStartHudFinished() OVERRIDE;                // +0x9c
+	virtual void     Pause() OVERRIDE;                             // +0x68, the intro
+	virtual void     PlayLoseSequence() OVERRIDE;                  // +0x6c, the defeat sequence
+	virtual void     PlayWinSequence() OVERRIDE;                   // +0x70, the victory sequence
+	virtual void     OnPreStart() OVERRIDE;                        // +0x74
+	virtual void     UpdateAlways( TFLOAT a_fDeltaTime ) OVERRIDE; // +0x84
+	virtual void     UpdateGame( TFLOAT a_fDeltaTime ) OVERRIDE;   // +0x88
+	virtual Results* GetResults() OVERRIDE;                        // +0x94
+	virtual void     OnStartHudFinished() OVERRIDE;                // +0x9c
 
 	// Raises the honey of the jar (AHoneyCollectHudElement)
 	void AddJarHoney( TFLOAT a_fHeight );

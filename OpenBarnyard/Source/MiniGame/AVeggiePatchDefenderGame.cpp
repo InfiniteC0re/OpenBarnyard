@@ -1209,7 +1209,7 @@ void AVeggiePatchDefenderGame::UpdateGameOver( TFLOAT a_fDeltaTime )
 }
 
 // $Barnyard: FUNCTION 004c8170
-AMiniGameState::S1* AVeggiePatchDefenderGame::GetResults()
+AMiniGameState::Results* AVeggiePatchDefenderGame::GetResults()
 {
 	m_oResults.iMiniGameIndex = AMiniGameManager::GetSingleton()->GetNextMiniGameIndex();
 

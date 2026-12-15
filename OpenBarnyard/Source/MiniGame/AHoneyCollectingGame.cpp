@@ -2295,7 +2295,7 @@ LABEL_UPDATE_ACTIONS:
 }
 
 // $Barnyard: FUNCTION 0048cde0
-AMiniGameState::S1* AHoneyCollectingGame::GetResults()
+AMiniGameState::Results* AHoneyCollectingGame::GetResults()
 {
 	if ( m_bWon == TTRUE )
 		m_oResults.iResult = 0;

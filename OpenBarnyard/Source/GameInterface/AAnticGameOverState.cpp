@@ -29,7 +29,7 @@ TPSTRING8_DECLARE( DialogInputMap );
 TPSTRING8_DECLARE( bkg_End_wood );
 
 // $Barnyard: FUNCTION 00445330
-AAnticGameOverState::AAnticGameOverState( AMiniGameState::S1* a_pResults, TBOOL a_bRemoveWhenDone )
+AAnticGameOverState::AAnticGameOverState( AMiniGameState::Results* a_pResults, TBOOL a_bRemoveWhenDone )
     : m_pResults( a_pResults )
     , m_bUnk( TFALSE )
     , m_bRemoveWhenDone( a_bRemoveWhenDone )

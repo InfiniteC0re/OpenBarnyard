@@ -201,7 +201,7 @@ void AAnticScoreState::ScoreStat::SetState( STATE a_eState )
 //-----------------------------------------------------------------------------
 
 // $Barnyard: FUNCTION 00446780
-AAnticScoreState::AAnticScoreState( AMiniGameState::S1* a_pResults )
+AAnticScoreState::AAnticScoreState( AMiniGameState::Results* a_pResults )
     : m_eState( STATE_WAIT )
     , m_fTimer( 0.0f )
     , m_bQuitMiniGame( TFALSE )

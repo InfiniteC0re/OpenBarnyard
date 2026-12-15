@@ -177,8 +177,8 @@ public:
 	//-----------------------------------------------------------------------------
 	// AMiniGameState
 	//-----------------------------------------------------------------------------
-	virtual void Pause() OVERRIDE {}    // +0x68, DOES_NOTHING (the golf state is never paused this way)
-	virtual S1*  GetResults() OVERRIDE; // +0x94
+	virtual void     Pause() OVERRIDE {}    // +0x68, DOES_NOTHING (the golf state is never paused this way)
+	virtual Results* GetResults() OVERRIDE; // +0x94
 
 	//-----------------------------------------------------------------------------
 	// Own methods
@@ -204,7 +204,7 @@ public:
 
 	TINT GetCurrentHoleIndex() const { return m_iCurrentHole; }
 	void SetCurrentHoleIndex( TINT a_iHole ) { m_iCurrentHole = a_iHole; }
-	
+
 	const HoleData* GetHoleData() const { return m_ppHoleData[ m_pCourse->aHoles[ m_iCurrentHole ] - 1 ]; }
 
 	AUnit* GetPlayerUnit() const { return m_pPlayerUnit ? m_pPlayerUnit->GetUnit() : TNULL; }

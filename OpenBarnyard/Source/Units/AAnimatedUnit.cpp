@@ -92,6 +92,14 @@ TBOOL AAnimatedUnit::CreateAnimatableObject( TINT a_iModelIndex )
 	AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
 	AAnimatableObjectType*    pAnimObjType    = pAnimObjManager->FindType( strModelName );
 
+#ifdef BARNYARD_COMMUNITY_PATCH
+	if ( !pAnimObjType )
+	{
+		TERROR( "Couldn't create animatable object of type '%s'\n", strModelName.GetString() );
+		TASSERT( TFALSE );
+	}
+#endif
+
 	if ( pAnimObjType )
 		m_pAnimatableObject = pAnimObjManager->CreateAnimatableObject( pAnimObjType, this, 0 );
 	else

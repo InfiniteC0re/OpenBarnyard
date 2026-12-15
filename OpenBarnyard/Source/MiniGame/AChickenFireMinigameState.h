@@ -87,8 +87,8 @@ public:
 	//-----------------------------------------------------------------------------
 	// AMiniGameState
 	//-----------------------------------------------------------------------------
-	virtual S1*  GetResults() OVERRIDE;         // +0x94
-	virtual void OnStartHudFinished() OVERRIDE; // +0x9c
+	virtual Results* GetResults() OVERRIDE;         // +0x94
+	virtual void     OnStartHudFinished() OVERRIDE; // +0x9c
 
 private:
 	// Reads cfp_data.trb (BashParams, TimeOuts, Misc)

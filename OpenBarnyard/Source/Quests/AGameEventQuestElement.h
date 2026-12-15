@@ -39,7 +39,7 @@ public:
 	virtual PROGRESS CheckProgress( AInteractionActivityData* a_pData ) OVERRIDE;                             // +0x28
 
 	// Completes or fails the element once its minigame is over
-	void OnMiniGameResult( AInteractionActivityData* a_pData, AMiniGameState::S1* a_pResults );
+	void OnMiniGameResult( AInteractionActivityData* a_pData, AMiniGameState::Results* a_pResults );
 
 	// Sets up the players of the minigame a_rcName if it's the minigame of this element
 	void OnMiniGameStart( const Toshi::TPString8& a_rcName, AInteractionActivityData* a_pData );

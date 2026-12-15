@@ -520,7 +520,7 @@ void ABarnYardPoolMiniGameState::OnRemoval()
 }
 
 // $Barnyard: FUNCTION 004d39c0
-AMiniGameState::S1* ABarnYardPoolMiniGameState::GetResults()
+AMiniGameState::Results* ABarnYardPoolMiniGameState::GetResults()
 {
 	m_oResults.iMiniGameIndex         = AMiniGameManager::GetSingleton()->GetNextMiniGameIndex();
 	m_oResults.oPlayerList[ 0 ].bUnk1 = TTRUE;

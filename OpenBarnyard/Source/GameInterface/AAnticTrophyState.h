@@ -58,7 +58,7 @@ public:
 
 	// Picks the trophy shown for these minigame results.
 	// NOTE: inlined in AAnticGameOverState::OnUpdate and AAnticHighScoreState::OnUpdate
-	static RESULT GetResult( const AMiniGameState::S1* a_pResults );
+	static RESULT GetResult( const AMiniGameState::Results* a_pResults );
 
 private:
 	void  OnButtonActivated( AGUI2MenuItem* a_pItem );

@@ -1063,7 +1063,7 @@ void APrecisionSquirt::UpdateCoins( TFLOAT a_fDeltaTime )
 }
 
 // $Barnyard: FUNCTION 00504c90
-AMiniGameState::S1* APrecisionSquirt::GetResults()
+AMiniGameState::Results* APrecisionSquirt::GetResults()
 {
 	TINT iNumHit = m_iNumPreviousTargets + m_pGameData->aRounds[ m_iRound - 1 ].iNumTargets - m_iNumTargetsLeft;
 

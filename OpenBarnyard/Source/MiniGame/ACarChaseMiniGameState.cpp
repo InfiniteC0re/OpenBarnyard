@@ -824,7 +824,7 @@ void ACarChaseMiniGameState::SetupCamera()
 }
 
 // $Barnyard: FUNCTION 004f0b70
-AMiniGameState::S1* ACarChaseMiniGameState::GetResults()
+AMiniGameState::Results* ACarChaseMiniGameState::GetResults()
 {
 	m_oResults.iMiniGameIndex = AMiniGameManager::GetSingleton()->GetNextMiniGameIndex();
 

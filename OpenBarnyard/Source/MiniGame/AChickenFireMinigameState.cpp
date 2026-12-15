@@ -493,7 +493,7 @@ void AChickenFireMinigameState::EndTurn()
 }
 
 // $Barnyard: FUNCTION 0047d400
-AMiniGameState::S1* AChickenFireMinigameState::GetResults()
+AMiniGameState::Results* AChickenFireMinigameState::GetResults()
 {
 	// NOTE: the result isn't used
 	AMiniGameManager::GetSingleton()->GetNextMiniGame();

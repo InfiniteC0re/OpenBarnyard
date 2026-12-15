@@ -482,7 +482,7 @@ const TPString8& AMiniGameManager::GetXUILoadScreenName( TINT a_iMiniGame )
 #endif // BARNYARD_LATEST
 
 // $Barnyard: FUNCTION 00469970
-void AMiniGameManager::StoreResults( AMiniGameState::S1* a_pResults )
+void AMiniGameManager::StoreResults( AMiniGameState::Results* a_pResults )
 {
 	CopyResults( m_oLastResults, *a_pResults );
 
@@ -491,7 +491,7 @@ void AMiniGameManager::StoreResults( AMiniGameState::S1* a_pResults )
 }
 
 // $Barnyard: FUNCTION 00469630
-void AMiniGameManager::CopyResults( AMiniGameState::S1& a_rDest, AMiniGameState::S1& a_rSource )
+void AMiniGameManager::CopyResults( AMiniGameState::Results& a_rDest, AMiniGameState::Results& a_rSource )
 {
 	for ( TINT i = 0; i < AMiniGameState::MAX_PLAYERS; i++ )
 	{

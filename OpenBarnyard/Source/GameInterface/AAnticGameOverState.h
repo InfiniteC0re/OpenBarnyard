@@ -38,7 +38,7 @@ public:
 	};
 
 public:
-	AAnticGameOverState( AMiniGameState::S1* a_pResults, TBOOL a_bRemoveWhenDone );
+	AAnticGameOverState( AMiniGameState::Results* a_pResults, TBOOL a_bRemoveWhenDone );
 	~AAnticGameOverState();
 
 	//-----------------------------------------------------------------------------
@@ -54,7 +54,7 @@ private:
 
 private:
 	STATE                                               m_eState;            // 0xa4
-	AMiniGameState::S1*                                 m_pResults;          // 0xa8
+	AMiniGameState::Results*                            m_pResults;          // 0xa8
 	TBOOL                                               m_bUnk;              // 0xac
 	AMiniGameState*                                     m_pMiniGame;         // 0xb0
 	TBOOL                                               m_bRemoveWhenDone;   // 0xb4

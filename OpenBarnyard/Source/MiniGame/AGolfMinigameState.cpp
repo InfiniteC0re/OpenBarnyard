@@ -886,7 +886,7 @@ void AGolfMinigameState::OnDeactivate()
 }
 
 // $Barnyard: FUNCTION 00472a10
-AMiniGameState::S1* AGolfMinigameState::GetResults()
+AMiniGameState::Results* AGolfMinigameState::GetResults()
 {
 	// The winner is the player with the best score (the first one of them)
 	TINT iBest = 0;

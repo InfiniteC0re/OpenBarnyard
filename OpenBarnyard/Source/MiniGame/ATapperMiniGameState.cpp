@@ -1248,7 +1248,7 @@ TBOOL ATapperMiniGameState::IsAnyDrinkerInState( DRINKERSTATE a_eState )
 }
 
 // $Barnyard: FUNCTION 004e15e0
-AMiniGameState::S1* ATapperMiniGameState::GetResults()
+AMiniGameState::Results* ATapperMiniGameState::GetResults()
 {
 	m_oResults.oPlayerList[ 0 ].iUnk2 = m_aPlayers[ 0 ].iScore;
 	m_oResults.oPlayerList[ 0 ].bUnk1 = TTRUE;

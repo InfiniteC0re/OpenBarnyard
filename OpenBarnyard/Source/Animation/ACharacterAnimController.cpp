@@ -7,6 +7,7 @@
 #include "Units/AAnimatedUnit.h"
 #include "UnitMovement/Steering/ASteer.h"
 #include "UnitMovement/Steering/ASteerKinematics.h"
+#include "UnitMovement/Steering/ASteerKinematics3D.h"
 #include "UnitMovement/Steering/ASteerTraits.h"
 
 #include <Render/TRenderInterface.h>
@@ -197,11 +198,8 @@ void ACharacterAnimController::UpdateMovementAnimation( TFLOAT a_fDeltaTime )
 
 	if ( pKinematics )
 	{
-		// NOTE: ASteerKinematics3D isn't reconstructed yet, so its TClass is looked up by name
-		static const TClass* s_pKinematics3DClass = TClass::Find( "ASteerKinematics3D", &TGetClass( ASteerKinematics ) );
-
 		// Moving backwards
-		if ( s_pKinematics3DClass && pKinematics->IsA( s_pKinematics3DClass ) && pKinematics->GetDesiredSpeed() < 0.0f )
+		if ( pKinematics->IsA( &TGetClass( ASteerKinematics3D ) ) && pKinematics->GetDesiredSpeed() < 0.0f )
 			fSpeed *= -1.0f;
 	}
 

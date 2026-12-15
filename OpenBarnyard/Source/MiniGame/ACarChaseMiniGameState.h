@@ -228,15 +228,15 @@ public:
 	//-----------------------------------------------------------------------------
 	// AMiniGameState
 	//-----------------------------------------------------------------------------
-	virtual void Pause() OVERRIDE;                               // +0x68
-	virtual void PlayLoseSequence() OVERRIDE;                    // +0x6c
-	virtual void PlayWinSequence() OVERRIDE;                     // +0x70
-	virtual void OnPreStart() OVERRIDE;                          // +0x74
-	virtual void UpdateAlways( TFLOAT a_fDeltaTime ) OVERRIDE;   // +0x84, music
-	virtual void UpdateGame( TFLOAT a_fDeltaTime ) OVERRIDE;     // +0x88, 004f3270 (_Game.cpp)
-	virtual void UpdatePreStart( TFLOAT a_fDeltaTime ) OVERRIDE; // +0x90, intro camera
-	virtual S1*  GetResults() OVERRIDE;                          // +0x94
-	virtual void OnStartHudFinished() OVERRIDE;                  // +0x9c
+	virtual void     Pause() OVERRIDE;                               // +0x68
+	virtual void     PlayLoseSequence() OVERRIDE;                    // +0x6c
+	virtual void     PlayWinSequence() OVERRIDE;                     // +0x70
+	virtual void     OnPreStart() OVERRIDE;                          // +0x74
+	virtual void     UpdateAlways( TFLOAT a_fDeltaTime ) OVERRIDE;   // +0x84, music
+	virtual void     UpdateGame( TFLOAT a_fDeltaTime ) OVERRIDE;     // +0x88, 004f3270 (_Game.cpp)
+	virtual void     UpdatePreStart( TFLOAT a_fDeltaTime ) OVERRIDE; // +0x90, intro camera
+	virtual Results* GetResults() OVERRIDE;                          // +0x94
+	virtual void     OnStartHudFinished() OVERRIDE;                  // +0x9c
 
 	//-----------------------------------------------------------------------------
 	// Own methods (ACarChaseMiniGameState.cpp)

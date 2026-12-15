@@ -157,7 +157,7 @@ void ABikeRaceMicroGame::UpdatePreStart( TFLOAT a_fDeltaTime )
 }
 
 // $Barnyard: FUNCTION 00527f70
-AMiniGameState::S1* ABikeRaceMicroGame::GetResults()
+AMiniGameState::Results* ABikeRaceMicroGame::GetResults()
 {
 	m_oResults.iResult = m_bWon ? 0 : -1;
 

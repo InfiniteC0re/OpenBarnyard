@@ -1124,7 +1124,7 @@ void ACowTippingMiniGameState::UpdatePreStart( TFLOAT a_fDeltaTime )
 }
 
 // $Barnyard: FUNCTION 004ac2e0
-AMiniGameState::S1* ACowTippingMiniGameState::GetResults()
+AMiniGameState::Results* ACowTippingMiniGameState::GetResults()
 {
 	TINT iWinner    = -1;
 	TINT iBestScore = 0;

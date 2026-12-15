@@ -209,6 +209,14 @@ AUnit* AUnitManager::SpawnUnit( const TPString8& a_rcTypeName, const TVector4& a
 	AUnitTransform oTransform( a_rcPosition, a_rcDirection, 0, -1, -1, TTRUE );
 	AUnitType*     pType = m_pUnitFactory->Find( a_rcTypeName );
 
+#ifdef BARNYARD_COMMUNITY_PATCH
+	if ( !pType )
+	{
+		TERROR( "Couldn't spawn unit of type '%s'\n", a_rcTypeName.GetString() );
+		TASSERT( TFALSE );
+	}
+#endif // BARNYARD_COMMUNITY_PATCH
+
 	AUnit* pUnit = CreateUnitFromTemplate( pType, &oTransform );
 
 	if ( !pUnit )

@@ -337,7 +337,7 @@ void AQuestInstance::RemoveMarkers()
 }
 
 // $Barnyard: FUNCTION 005c9e40
-void AQuestInstance::OnMiniGameResult( AMiniGameState::S1* a_pResults )
+void AQuestInstance::OnMiniGameResult( AMiniGameState::Results* a_pResults )
 {
 	AQuest* pQuest = GetQuest();
 

@@ -144,13 +144,13 @@ public:
 	virtual void PlayWinSequence() OVERRIDE;  // +0x70, plays the victory sequence
 	virtual void OnPreStart() OVERRIDE;       // +0x74
 	// $Barnyard: FUNCTION 00527370
-	virtual TBOOL IsGameOver() OVERRIDE { return m_bGameOver; }   // +0x80
-	virtual void  UpdateAlways( TFLOAT a_fDeltaTime ) OVERRIDE;   // +0x84
-	virtual void  UpdateGame( TFLOAT a_fDeltaTime ) OVERRIDE;     // +0x88
-	virtual void  UpdateGameOver( TFLOAT a_fDeltaTime ) OVERRIDE; // +0x8c
-	virtual void  UpdatePreStart( TFLOAT a_fDeltaTime ) OVERRIDE; // +0x90
-	virtual S1*   GetResults() OVERRIDE;                          // +0x94
-	virtual void  OnStartHudFinished() OVERRIDE;                  // +0x9c
+	virtual TBOOL    IsGameOver() OVERRIDE { return m_bGameOver; }   // +0x80
+	virtual void     UpdateAlways( TFLOAT a_fDeltaTime ) OVERRIDE;   // +0x84
+	virtual void     UpdateGame( TFLOAT a_fDeltaTime ) OVERRIDE;     // +0x88
+	virtual void     UpdateGameOver( TFLOAT a_fDeltaTime ) OVERRIDE; // +0x8c
+	virtual void     UpdatePreStart( TFLOAT a_fDeltaTime ) OVERRIDE; // +0x90
+	virtual Results* GetResults() OVERRIDE;                          // +0x94
+	virtual void     OnStartHudFinished() OVERRIDE;                  // +0x9c
 
 	// Number of rivals (used by ABikePhysicsCameraHelper)
 	// $Barnyard: FUNCTION 00527380

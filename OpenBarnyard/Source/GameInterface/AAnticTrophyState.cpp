@@ -51,7 +51,7 @@ AAnticTrophyState::~AAnticTrophyState()
 	m_oFadeOverListener.Disconnect();
 }
 
-AAnticTrophyState::RESULT AAnticTrophyState::GetResult( const AMiniGameState::S1* a_pResults )
+AAnticTrophyState::RESULT AAnticTrophyState::GetResult( const AMiniGameState::Results* a_pResults )
 {
 	APlayerSimProfile* pProfile = APlayerProfileManager::GetSingleton()->GetMainProfile();
 
