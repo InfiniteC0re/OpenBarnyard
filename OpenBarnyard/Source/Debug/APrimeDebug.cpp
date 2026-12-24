@@ -593,8 +593,8 @@ static TBOOL TeleportCommand( TINT a_iArgc, TCHAR** a_ppArgv, PCFunc* a_pFunc )
 	{
 		const TCHAR* szLocator = a_ppArgv[ 1 ] + 1;
 
-		if ( !ATerrainInterface::IsSingletonCreated() || !ATerrainInterface::GetSingleton()->GetLocatorList() ||
-		     !ATerrainInterface::GetSingleton()->GetLocatorPosAndDir( szLocator, vPos, vDir ) )
+		if ( !ATerrainInterface::IsSingletonCreated() || !g_pTerrain->GetLocatorList() ||
+		     !g_pTerrain->GetLocatorPosAndDir( szLocator, vPos, vDir ) )
 		{
 			TWARN( "[primedebug] player.teleport: no locator %s\n", szLocator );
 			return TFALSE;

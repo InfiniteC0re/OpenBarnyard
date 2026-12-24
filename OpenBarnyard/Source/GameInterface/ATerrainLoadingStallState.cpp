@@ -34,7 +34,7 @@ ATerrainLoadingStallState::~ATerrainLoadingStallState()
 // $Barnyard: FUNCTION 004426d0
 TBOOL ATerrainLoadingStallState::OnUpdate( TFLOAT a_fDeltaTime )
 {
-	if ( ATerrainInterface::GetSingleton()->IsLoaded() )
+	if ( g_pTerrain->IsLoaded() )
 	{
 		AGameStateController::GetSingleton()->PopCurrentGameState();
 		return TTRUE;

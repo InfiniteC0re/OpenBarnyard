@@ -83,7 +83,7 @@ TBOOL SweepSphere( const TVector4& a_rcStart, const TVector4& a_rcDirection, TFL
 
 	// NOTE: retail passes a byte of its stack as the unused argument of the terrain test
 	if ( ( a_iFlags & ACollisionObject::TYPE_TERRAIN ) == 0 && *a_pOutFraction > 0.0f &&
-	     ATerrainInterface::GetSingleton()->CollideSweptSphere( a_rcStart, a_fRadius, a_rcDirection, *a_pOutFraction, *a_pOutNormal, 0.0f, fStepHeight, fPenetration, TINT( TUINTPTR( &bEdgeHit ) ), a_uiCollisionMask ) )
+	     g_pTerrain->CollideSweptSphere( a_rcStart, a_fRadius, a_rcDirection, *a_pOutFraction, *a_pOutNormal, 0.0f, fStepHeight, fPenetration, TINT( TUINTPTR( &bEdgeHit ) ), a_uiCollisionMask ) )
 	{
 		uiHitType |= 1;
 	}

@@ -26,7 +26,7 @@ void ACookingIngredient::Create( const TCHAR* a_szName, TFLOAT a_fScale, TBOOL a
 	m_pTraits            = TSTATICCAST( AObjectTraits, pUnitType->FindStaticData( &TGetClass( AObjectTraits ) ) );
 	m_strName            = TPString8( a_szName );
 
-	AAnimatableObjectManager* pManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pManager = g_pAnimObjManager;
 	m_pObject                          = pManager->CreateAnimatableObject( pManager->FindType( strModel ), TNULL, 0 );
 
 	AModelInstance* pModelInstance = m_pObject->GetModelInstance();
@@ -48,7 +48,7 @@ void ACookingIngredient::Destroy()
 {
 	if ( m_pObject )
 	{
-		AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_pObject );
+		g_pAnimObjManager->DestroyAnimatableObject( m_pObject );
 		m_pObject = TNULL;
 	}
 }

@@ -186,7 +186,7 @@ void ACowTippingMiniGameState::UpdateGame( TFLOAT a_fDeltaTime )
 
 				ACamera*  pCamera = ACameraManager::GetSingleton()->GetCurrentCamera();
 				TMatrix44 matCamera;
-				ATerrainInterface::GetSingleton()->GetLocatorTransform( "camera_FM_end", matCamera );
+				g_pTerrain->GetLocatorTransform( "camera_FM_end", matCamera );
 				LocatorToCameraMatrix( matCamera );
 				pCamera->SetMatrix( matCamera );
 
@@ -196,7 +196,7 @@ void ACowTippingMiniGameState::UpdateGame( TFLOAT a_fDeltaTime )
 				pUnit->GetAnimatableObject()->PlayAnimation( TPS8( end_taunt ) );
 
 				TMatrix44 matUnit;
-				ATerrainInterface::GetSingleton()->GetLocatorTransform( "FM_dag_loc_end", matUnit );
+				g_pTerrain->GetLocatorTransform( "FM_dag_loc_end", matUnit );
 				matUnit.m_f21 = -matUnit.m_f21;
 				matUnit.m_f22 = -matUnit.m_f22;
 				matUnit.m_f23 = -matUnit.m_f23;
@@ -481,7 +481,7 @@ void ACowTippingMiniGameState::ReadCameraLocator()
 	TVector4& rvCameraDir  = m_vCameraDir;
 	TVector4& rvCameraPos  = m_vCameraPos;
 
-	ATerrainInterface::GetSingleton()->GetLocatorPosAndAxis( pszLocatorName, rvLocatorPos, rvLocatorDir, BASISVECTOR_FORWARD );
+	g_pTerrain->GetLocatorPosAndAxis( pszLocatorName, rvLocatorPos, rvLocatorDir, BASISVECTOR_FORWARD );
 
 	rvCameraDir = rvLocatorDir;
 	rvLocatorPos.y -= CT_CAMERA.fLocatorHeightOffset;
@@ -528,7 +528,7 @@ TINT ACowTippingMiniGameState::DetachGridObjects()
 			AAnimatableObject* pObject = pGrid[ i * NUM_GRID_COLUMNS + k ].pObject;
 
 			if ( pObject->GetParentObject() )
-				AAnimatableObjectManager::GetSingleton()->DetachObject( pObject, pObject->GetParentObject() );
+				g_pAnimObjManager->DetachObject( pObject, pObject->GetParentObject() );
 		}
 	}
 
@@ -676,13 +676,13 @@ void ACowTippingMiniGameState::UpdateCamera( TFLOAT a_fUnk1 )
 // $Barnyard: FUNCTION 004a8db0
 void ACowTippingMiniGameState::DropHeldProjectile()
 {
-	if ( AAnimatableObjectManager::GetSingleton()->GetAttachedObject( GetPlayerObject( this ), m_iLauncherGunEndBone, 0 ) )
+	if ( g_pAnimObjManager->GetAttachedObject( GetPlayerObject( this ), m_iLauncherGunEndBone, 0 ) )
 	{
 		ProjectileList&       rList   = m_aProjectileLists[ m_iProjectileType ];
 		T2GenericSList::Node* pNode   = GetHeldProjectiles( rList ).PopBack();
 		AAnimatableObject*    pObject = GetProjectileObject( TREINTERPRETCAST( Projectile*, pNode ) );
 
-		AAnimatableObjectManager::GetSingleton()->DetachObject( pObject, GetPlayerObject( this ) );
+		g_pAnimObjManager->DetachObject( pObject, GetPlayerObject( this ) );
 		pObject->SetSkeletonUpdating( TFALSE, TTRUE );
 		pObject->SetVisible( TFALSE );
 
@@ -706,7 +706,7 @@ TBOOL ACowTippingMiniGameState::StartThrow()
 	     pPlayer->IsAnimPlaying( TPS8( throw2 ), 0.0f ) || pPlayer->IsAnimationPlanned( TPS8( throw2 ) ) )
 		return TFALSE;
 
-	if ( !AAnimatableObjectManager::GetSingleton()->GetAttachedObject( pPlayer, m_iLauncherGunEndBone, 0 ) )
+	if ( !g_pAnimObjManager->GetAttachedObject( pPlayer, m_iLauncherGunEndBone, 0 ) )
 		return TFALSE;
 
 	pPlayer->PlayAnimation( *s_apThrowAnims[ m_iThrowAnim ] );
@@ -810,7 +810,7 @@ void ACowTippingMiniGameState::ResetGame()
 
 	TVector4    vCentre;
 	TQuaternion quatCentre;
-	ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( pszLocatorName, vCentre, quatCentre );
+	g_pTerrain->GetLocatorPosAndRot( pszLocatorName, vCentre, quatCentre );
 	rvCentre = vCentre;
 
 	m_fPlayTime        = 0.0f;
@@ -1335,7 +1335,7 @@ void ACowTippingMiniGameState::PlaceOtis()
 	pObject->PlayAnimation( TPS8( idle_lp ) );
 
 	TMatrix44 matOtis;
-	ATerrainInterface::GetSingleton()->GetLocatorTransform( "otis_loc", matOtis );
+	g_pTerrain->GetLocatorTransform( "otis_loc", matOtis );
 
 	AAnimatedUnit* pOtis = TREINTERPRETCAST( AAnimatedUnit*, m_pOtis );
 	pOtis->GetAnimatableObject()->GetModelInstance()->SetTransform( matOtis );
@@ -1388,7 +1388,7 @@ void ACowTippingMiniGameState::UpdateTimeOfDay( TFLOAT a_fUnk1 )
 // $Barnyard: FUNCTION 004afa90
 void ACowTippingMiniGameState::TakeNextProjectile()
 {
-	if ( m_fThrowCooldown > 0.0f || AAnimatableObjectManager::GetSingleton()->GetAttachedObject( GetPlayerObject( this ), m_iLauncherGunEndBone, 0 ) )
+	if ( m_fThrowCooldown > 0.0f || g_pAnimObjManager->GetAttachedObject( GetPlayerObject( this ), m_iLauncherGunEndBone, 0 ) )
 		return;
 
 	if ( m_iProjectileType >= 0 && m_aProjectileLists[ m_iProjectileType ].iAmmo <= 0 )
@@ -1430,7 +1430,7 @@ void ACowTippingMiniGameState::TakeNextProjectile()
 
 	TQuaternion quatRotation = TQuaternion::IDENTITY;
 	pObject->GetModelInstance()->SetTranslation( CT_AS( TVector3, m_vPlayerPos ) );
-	AAnimatableObjectManager::GetSingleton()->AttachObject( pObject, GetPlayerObject( this ), 0, TINT8( m_iLauncherGunEndBone ), TVector4::VEC_ZERO, quatRotation, 1.0f );
+	g_pAnimObjManager->AttachObject( pObject, GetPlayerObject( this ), 0, TINT8( m_iLauncherGunEndBone ), TVector4::VEC_ZERO, quatRotation, 1.0f );
 	pObject->SetSkeletonUpdating( TTRUE, TTRUE );
 	pObject->SetVisible( TTRUE );
 
@@ -1500,10 +1500,10 @@ void ACowTippingMiniGameState::ResetCows()
 
 		if ( iMode == Stage::STAGETYPE_JUNKYARD || iMode == Stage::STAGETYPE_JUNKYARD_BOSS )
 		{
-			AAnimatableObject* pAttached = AAnimatableObjectManager::GetSingleton()->GetAttachedObject( pObject, m_iCowTipSpotBone, 0 );
+			AAnimatableObject* pAttached = g_pAnimObjManager->GetAttachedObject( pObject, m_iCowTipSpotBone, 0 );
 
 			if ( pAttached )
-				AAnimatableObjectManager::GetSingleton()->DetachObject( pAttached, pObject );
+				g_pAnimObjManager->DetachObject( pAttached, pObject );
 		}
 	}
 }

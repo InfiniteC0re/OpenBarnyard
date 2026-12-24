@@ -1183,7 +1183,7 @@ void AAimedSquirtProjectileLauncher::UpdateAimCamera( TFLOAT a_fDeltaTime )
 		TVector4 vNormal;
 		TFLOAT   fStepHeight;
 		TFLOAT   fPenetration;
-		TBOOL    bTerrainHit = ATerrainInterface::GetSingleton()->CollideSweptSphere( oRay.vOrigin, 0.4f, oRay.vDirection, fFreeDistance, vNormal, 0.01f, fStepHeight, fPenetration, 0x80000 );
+		TBOOL    bTerrainHit = g_pTerrain->CollideSweptSphere( oRay.vOrigin, 0.4f, oRay.vDirection, fFreeDistance, vNormal, 0.01f, fStepHeight, fPenetration, 0x80000 );
 
 		if ( bTerrainHit )
 			oRay.fLength = fFreeDistance;

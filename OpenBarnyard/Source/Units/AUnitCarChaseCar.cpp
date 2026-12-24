@@ -338,7 +338,7 @@ void AUnitCarChaseCar::OnDestroy()
 {
 	KillLights();
 
-	AAnimatableObjectManager* pManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pManager = g_pAnimObjManager;
 
 	for ( TINT i = 0; i < NUM_WHEELS; i++ )
 	{
@@ -383,7 +383,7 @@ TBOOL AUnitCarChaseCar::Create( AUnitTransform* a_pTransform )
 	m_eFlags |= FLAGS_AI_ENABLED;
 	m_eFlags |= FLAGS_THINK_ENABLED;
 
-	AAnimatableObjectManager* pManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pManager = g_pAnimObjManager;
 
 	// NOTE: the front and the rear wheels are the same type
 	AAnimatableObjectType* pFrontWheelType;
@@ -565,7 +565,7 @@ void AUnitCarChaseCar::UpdateSkidSound( TFLOAT a_fDeltaTime )
 // $Barnyard: FUNCTION 004f6de0
 void AUnitCarChaseCar::CreateDrivers( TINT a_iVariant )
 {
-	AAnimatableObjectManager* pManager        = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pManager        = g_pAnimObjManager;
 	APlayerProfileManager*    pProfiles       = APlayerProfileManager::GetSingleton();
 	APlayerProfile::GENDER    eGender         = pProfiles->GetMainGender();
 	AAnimatableObjectType*    pDriverType     = TNULL;

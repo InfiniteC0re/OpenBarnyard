@@ -148,13 +148,13 @@ AAnimationBreakpointSoundParticle::SURFACE AAnimationBreakpointSoundParticle::Ge
 	TVector4                  vecOrigin = a_rTransform.GetTranslation();
 	TFLOAT                    fMaxDist  = 1.0f;
 	ACollisionModelRayHitList oHitList;
-	ATerrainInterface::GetSingleton()->CollideRay( vecOrigin, TVector4::VEC_POSY, fMaxDist, &oHitList, TCollisionCommon::TOSHICGROUPFLAG_NONE, TTRUE );
+	g_pTerrain->CollideRay( vecOrigin, TVector4::VEC_POSY, fMaxDist, &oHitList, TCollisionCommon::TOSHICGROUPFLAG_NONE, TTRUE );
 
 	TBOOL bDown = TFALSE;
 
 	if ( oHitList.iNumHits == 0 )
 	{
-		ATerrainInterface::GetSingleton()->CollideRay( vecOrigin, TVector4::VEC_NEGY, fMaxDist, &oHitList, TCollisionCommon::TOSHICGROUPFLAG_NONE, TFALSE );
+		g_pTerrain->CollideRay( vecOrigin, TVector4::VEC_NEGY, fMaxDist, &oHitList, TCollisionCommon::TOSHICGROUPFLAG_NONE, TFALSE );
 		bDown = TTRUE;
 	}
 

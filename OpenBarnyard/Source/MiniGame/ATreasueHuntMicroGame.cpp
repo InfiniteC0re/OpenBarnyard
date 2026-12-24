@@ -205,7 +205,7 @@ TBOOL ATreasueHuntMicroGame::OnUpdate( TFLOAT a_fDeltaTime )
 		case LOADSTATE_LOADING:
 			m_fLoadTime += a_fDeltaTime;
 
-			if ( ATerrainInterface::GetSingleton()->IsLoaded() && m_fLoadTime > 1.0f )
+			if ( g_pTerrain->IsLoaded() && m_fLoadTime > 1.0f )
 				m_eLoadState = LOADSTATE_LOADED;
 			else
 				g_oLoadScreen.Update( 1.0f, TTRUE );
@@ -983,7 +983,7 @@ TBOOL ATreasueHuntMicroGame::HolePool::Spawn( const TVector4& a_rcPosition, TBOO
 	TFLOAT   fPenetration = 0.0f;
 	TVector4 vecNormal;
 
-	if ( !ATerrainInterface::GetSingleton()->CollideSweptSphere( vecStart, 0.25f, TVector4::VEC_POSY, fDistance, vecNormal, 0.0f, fStepHeight, fPenetration, TCollisionCommon::TOSHICGROUPFLAG_NONE ) )
+	if ( !g_pTerrain->CollideSweptSphere( vecStart, 0.25f, TVector4::VEC_POSY, fDistance, vecNormal, 0.0f, fStepHeight, fPenetration, TCollisionCommon::TOSHICGROUPFLAG_NONE ) )
 		return TFALSE;
 
 	TVector4 vecGround = vecStart;
@@ -1095,7 +1095,7 @@ void ATreasueHuntMicroGame::PulsePool::Spawn( const TVector4& a_rcPosition, TINT
 	TVector3 vecRotation;
 	TVector4 vecNormal;
 
-	if ( !ATerrainInterface::GetSingleton()->FindGroundPlacement( a_rcPosition, -0.4f, vecGround, iAlpha, vecRotation, vecNormal, 2.0f, 10.0f ) )
+	if ( !g_pTerrain->FindGroundPlacement( a_rcPosition, -0.4f, vecGround, iAlpha, vecRotation, vecNormal, 2.0f, 10.0f ) )
 		return;
 
 	AUnit*                   pPlayer           = APlayerManager::GetSingleton()->GetPlayerUnit( 0 );

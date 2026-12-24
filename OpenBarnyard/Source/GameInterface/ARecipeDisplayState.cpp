@@ -188,7 +188,7 @@ TBOOL ARecipeDisplayState::OnUpdate( TFLOAT a_fDeltaTime )
 		case STATE_LOADING:
 			m_fLoadTime += a_fDeltaTime;
 
-			if ( ATerrainInterface::GetSingleton()->IsLoaded() && m_fLoadTime > 1.0f )
+			if ( g_pTerrain->IsLoaded() && m_fLoadTime > 1.0f )
 				m_eState = STATE_LOADED;
 			else
 				g_oLoadScreen.Update( 1.0f, TTRUE );

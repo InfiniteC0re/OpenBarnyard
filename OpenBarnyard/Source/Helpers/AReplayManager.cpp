@@ -880,7 +880,7 @@ void AReplayManager::ReplayMiniGame( TPString8 a_strName )
 // $Barnyard: FUNCTION 005477f0
 void AReplayManager::CreateStars( AReplayableGame::LOCATION a_eLocation )
 {
-	AAnimatableObjectManager* pManager             = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pManager             = g_pAnimObjManager;
 	AAnimatableObjectType*    pStarType            = pManager->FindType( TPS8( star ) );
 	AAnimatableObjectType*    pStarUnavailableType = pManager->FindType( TPS8( star_unavailable ) );
 	AAnimatableObjectType*    pStarCompletedType   = pManager->FindType( TPS8( star_completed ) );
@@ -1061,7 +1061,7 @@ void AReplayManager::UpdateStar( AReplayableGame* a_pReplay )
 // NOTE: inlined in retail (PlaceStar)
 static void GetLocatorPosition( const TPString8& a_rcLocator, TVector4& a_rOutPosition )
 {
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 	const TCHAR*       szName   = a_rcLocator.GetString();
 
 	if ( pTerrain->FindLocator( szName ) )
@@ -1144,7 +1144,7 @@ void AReplayManager::UpdateStarEffect( AReplayableGame* a_pReplay )
 	TVector3 vecRotation;
 	TVector4 vecNormal;
 
-	if ( ATerrainInterface::GetSingleton()->GetGroundShadowInfo( vecPosition, -0.2f, vecPosition, iAlpha, vecRotation, vecNormal, 0.5f, 10.0f, TCollisionCommon::TOSHICGROUPFLAG_NONE ) )
+	if ( g_pTerrain->GetGroundShadowInfo( vecPosition, -0.2f, vecPosition, iAlpha, vecRotation, vecNormal, 0.5f, 10.0f, TCollisionCommon::TOSHICGROUPFLAG_NONE ) )
 	{
 		TMatrix44& rTransform = pEffect->GetInstance()->GetTransform();
 		rTransform.Identity();

@@ -112,8 +112,7 @@ public:
 	//-----------------------------------------------------------------------------
 	virtual Movement GetMovementType() OVERRIDE; // +0x10
 
-	// NOTE: a_pAnimInterface is an AToshiAnimationInterface*, a_pDeltaTime a TFLOAT
-	virtual TBOOL UpdateAnimation( void* a_pAnimInterface, void* a_pDeltaTime ) OVERRIDE; // +0x14
+	virtual TBOOL UpdateAnimation( AToshiAnimationInterface& a_rAnimInterface, TFLOAT a_fSpeed ) OVERRIDE; // +0x14
 
 	virtual TBOOL CreateFrom( ASteer* a_pOther, TINT a_iLOD ) OVERRIDE;                                                                       // +0x20
 	virtual TBOOL Create( AUnit* a_pOwner, const Toshi::TVector4& a_rcPosition, const Toshi::TVector4& a_rcDirection, TINT a_iLOD ) OVERRIDE; // +0x24

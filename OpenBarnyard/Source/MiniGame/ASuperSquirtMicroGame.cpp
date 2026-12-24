@@ -459,7 +459,7 @@ TINT ASuperSquirtMicroGame::FindClosestRecord()
 		TVector4 vecPosition;
 		TVector4 vecDirection;
 
-		if ( ATerrainInterface::GetSingleton()->GetLocatorPosAndDir( szLocator, vecPosition, vecDirection ) )
+		if ( g_pTerrain->GetLocatorPosAndDir( szLocator, vecPosition, vecDirection ) )
 		{
 			TFLOAT fDistance = TVector4::Distance( vecPlayerPos, vecPosition );
 

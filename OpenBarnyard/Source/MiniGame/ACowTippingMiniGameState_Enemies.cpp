@@ -482,7 +482,7 @@ TINT ACowTippingMiniGameState::HidePickup( void* a_pUnk1 )
 	AAnimatableObject* pObject = pPickup->pObject;
 
 	if ( pObject->GetParentObject() )
-		AAnimatableObjectManager::GetSingleton()->DetachObject( pObject, pObject->GetParentObject() );
+		g_pAnimObjManager->DetachObject( pObject, pObject->GetParentObject() );
 
 	pPickup->iState = Crate::CRATESTATE_FREE;
 	pObject->SetSkeletonUpdating( TFALSE, TTRUE );
@@ -517,11 +517,11 @@ void* ACowTippingMiniGameState::RemoveEnemy( void* a_pUnk1 )
 		uiBit = pEnemy->iCowSide + 2 * pEnemy->iCow;
 
 	// Drop what it carries
-	AAnimatableObject* pAttached = AAnimatableObjectManager::GetSingleton()->GetAttachedObject( pAnim, m_iCarryBone, 0 );
+	AAnimatableObject* pAttached = g_pAnimObjManager->GetAttachedObject( pAnim, m_iCarryBone, 0 );
 
 	if ( pAttached )
 	{
-		AAnimatableObjectManager::GetSingleton()->DetachObject( pAttached, CT_ENEMY_ANIM( pEnemy ) );
+		g_pAnimObjManager->DetachObject( pAttached, CT_ENEMY_ANIM( pEnemy ) );
 
 		Cow* pCow = TNULL;
 
@@ -1296,7 +1296,7 @@ TINT ACowTippingMiniGameState::UpdatePickups( TFLOAT a_fUnk1 )
 								TFLOAT   fStepHeight;
 								TFLOAT   fPenetration;
 
-								if ( ATerrainInterface::GetSingleton()->CollideSweptSphere( pPickup->vPosition, 0.1f, vecDirection, fDistance, vecNormal, 0.0f, fStepHeight, fPenetration, 0 ) )
+								if ( g_pTerrain->CollideSweptSphere( pPickup->vPosition, 0.1f, vecDirection, fDistance, vecNormal, 0.0f, fStepHeight, fPenetration, 0 ) )
 								{
 									TVector4 vecGround = vecPosition + TVector4::VEC_POSY;
 									vecGround.w        = vecPosition.w;
@@ -1315,7 +1315,7 @@ TINT ACowTippingMiniGameState::UpdatePickups( TFLOAT a_fUnk1 )
 									TINT     iAlpha;
 									TVector3 vecRotation;
 
-									if ( ATerrainInterface::GetSingleton()->FindGroundPlacement( vecPosition, -0.1f, vecGround, iAlpha, vecRotation, pPickup->vNormal, 0.3f, 10.0f ) )
+									if ( g_pTerrain->FindGroundPlacement( vecPosition, -0.1f, vecGround, iAlpha, vecRotation, pPickup->vNormal, 0.3f, 10.0f ) )
 									{
 										pPickup->pObject->GetModelInstance()->SetTranslation( vecGround.AsVector3() );
 										ResetCrate( pPickup );
@@ -1343,7 +1343,7 @@ TINT ACowTippingMiniGameState::UpdatePickups( TFLOAT a_fUnk1 )
 					TFLOAT   fStepHeight;
 					TFLOAT   fPenetration;
 
-					if ( ATerrainInterface::GetSingleton()->CollideSweptSphere( vecPosition, 0.1f, TVector4::VEC_POSY, fFallDistance, vecNormal, 0.0f, fStepHeight, fPenetration, 0 ) )
+					if ( g_pTerrain->CollideSweptSphere( vecPosition, 0.1f, TVector4::VEC_POSY, fFallDistance, vecNormal, 0.0f, fStepHeight, fPenetration, 0 ) )
 					{
 						pPickup->iState = Crate::CRATESTATE_ON_GROUND;
 						vecPosition.y   = ( fFallDistance - 1.5f ) + vecPosition.y;
@@ -1352,7 +1352,7 @@ TINT ACowTippingMiniGameState::UpdatePickups( TFLOAT a_fUnk1 )
 
 						TINT     iAlpha;
 						TVector3 vecRotation;
-						ATerrainInterface::GetSingleton()->FindGroundPlacement( vecPosition, -0.1f, vecGround, iAlpha, vecRotation, pPickup->vNormal, 0.3f, 10.0f );
+						g_pTerrain->FindGroundPlacement( vecPosition, -0.1f, vecGround, iAlpha, vecRotation, pPickup->vNormal, 0.3f, 10.0f );
 
 						vecPosition = vecGround;
 					}
@@ -1478,7 +1478,7 @@ void ACowTippingMiniGameState::StartPushing( TINT a_iUnk1, TINT a_iUnk2 )
 
 	if ( iStageType == Stage::STAGETYPE_JUNKYARD || iStageType == Stage::STAGETYPE_JUNKYARD_BOSS )
 	{
-		AAnimatableObjectManager::GetSingleton()->AttachObject( CT_ENEMY_ANIM( pEnemy ), pCow->pObject, 0, TINT8( m_iCowTipSpotBone ), TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
+		g_pAnimObjManager->AttachObject( CT_ENEMY_ANIM( pEnemy ), pCow->pObject, 0, TINT8( m_iCowTipSpotBone ), TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
 
 		AAnimatableObject* pFarmerObject = m_pHanna;
 
@@ -1539,7 +1539,7 @@ void ACowTippingMiniGameState::SendEnemyToCow( TINT a_iUnk1 )
 {
 	Enemy* pEnemy = TREINTERPRETCAST( Enemy*, a_iUnk1 );
 
-	if ( m_iCarryBone == -1 || !AAnimatableObjectManager::GetSingleton()->GetAttachedObject( CT_ENEMY_ANIM( pEnemy ), m_iCarryBone, 0 ) )
+	if ( m_iCarryBone == -1 || !g_pAnimObjManager->GetAttachedObject( CT_ENEMY_ANIM( pEnemy ), m_iCarryBone, 0 ) )
 	{
 		TINT iSide;
 		TINT iCow = PickFreeCow( a_iUnk1, &iSide );
@@ -2075,7 +2075,7 @@ TBOOL ACowTippingMiniGameState::UpdateEnemies( TFLOAT a_fUnk1 )
 						// On the way
 						if ( m_iCarryBone != -1 && pEnemy->eState == Enemy::ENEMYSTATE_ACTIVE && !CT_COWS( this )[ pEnemy->iCow ].bActive )
 						{
-							if ( !AAnimatableObjectManager::GetSingleton()->GetAttachedObject( CT_ENEMY_ANIM( pEnemy ), m_iCarryBone, 0 ) )
+							if ( !g_pAnimObjManager->GetAttachedObject( CT_ENEMY_ANIM( pEnemy ), m_iCarryBone, 0 ) )
 								SendEnemyToCow( TREINTERPRETCAST( TINT, pEnemy ) );
 						}
 

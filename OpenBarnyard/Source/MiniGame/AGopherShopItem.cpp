@@ -37,7 +37,7 @@ AGopherShopItem::~AGopherShopItem()
 {
 	if ( m_pObject )
 	{
-		AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_pObject );
+		g_pAnimObjManager->DestroyAnimatableObject( m_pObject );
 		m_pObject = TNULL;
 	}
 }
@@ -121,8 +121,8 @@ AGopherShopItem* AGopherShopItem::Create( const AGopherShopPrice& a_rcPrice )
 		}
 	}
 
-	AAnimatableObjectType* pType   = AAnimatableObjectManager::GetSingleton()->FindType( pItem->GetModel() );
-	AAnimatableObject*     pObject = AAnimatableObjectManager::GetSingleton()->CreateAnimatableObject( pType, TNULL, 0 );
+	AAnimatableObjectType* pType   = g_pAnimObjManager->FindType( pItem->GetModel() );
+	AAnimatableObject*     pObject = g_pAnimObjManager->CreateAnimatableObject( pType, TNULL, 0 );
 	pObject->SetSkeletonUpdating( TFALSE, TTRUE );
 	pObject->SetVisible( TTRUE );
 	pObject->GetModelInstance()->DisableDrawWithDefaultMaterials();

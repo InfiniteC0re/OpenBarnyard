@@ -357,7 +357,7 @@ void ACowTippingMiniGameState::OnInsertion()
 	{
 		AGameLoader::Terrain_Set( AGameLoader::Terrain_ss10, TFALSE, TTRUE, 0, 0, 0, 0 );
 
-		ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+		ATerrainInterface* pTerrain = g_pTerrain;
 		pTerrain->ForceSection( pTerrain->GetSectionIndex( "dummy" ), TTRUE );
 		pTerrain->ForceSection( pTerrain->GetSectionIndex( "junkyard" ), TTRUE );
 	}
@@ -605,7 +605,7 @@ void ACowTippingMiniGameState::CreateHUD()
 // $Barnyard: FUNCTION 004a8190
 void ACowTippingMiniGameState::CreateProjectiles()
 {
-	AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 
 	const TPString8* apTypes[ 2 ] = { &TPS8( cowtipping_tomato ), &TPS8( cowtipping_walnut ) };
 
@@ -642,7 +642,7 @@ void ACowTippingMiniGameState::CreateProjectiles()
 // $Barnyard: FUNCTION 004a82a0
 void ACowTippingMiniGameState::CreateCrates()
 {
-	AAnimatableObjectManager* pObjectManager   = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pObjectManager   = g_pAnimObjManager;
 	Crate( *aCrates )[ COWTIPPING_NUM_CRATES ] = TREINTERPRETCAST( Crate( * )[ COWTIPPING_NUM_CRATES ], m_aCrates );
 
 	for ( TINT i = 0; i < COWTIPPING_NUM_CRATE_TYPES; i++ )
@@ -889,7 +889,7 @@ void ACowTippingMiniGameState::CreateWildMike()
 	if ( !IsJunkyardStage( m_aStages[ m_iStage ].iStageType ) )
 		return;
 
-	AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 	AAnimatableObjectType*    pBoxType       = pObjectManager->FindType( TPS8( cowtipping_wildmike_box ) );
 	m_pWildMikeBox                           = pObjectManager->CreateAnimatableObject( pBoxType, TNULL, 0 );
 
@@ -928,13 +928,13 @@ void ACowTippingMiniGameState::CreateHannaAndOtis()
 	if ( !IsJunkyardStage( m_aStages[ m_iStage ].iStageType ) )
 		return;
 
-	AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 	AAnimatableObjectType*    pHannaType     = pObjectManager->FindType( TPS8( cowtipping_hanna ) );
 	AAnimatableObject*        pHanna         = pObjectManager->CreateAnimatableObject( pHannaType, TNULL, 0 );
 	m_pHanna                                 = pHanna;
 
 	TMatrix44 mTransform;
-	ATerrainInterface::GetSingleton()->GetLocatorTransform( "hanna_loc", mTransform );
+	g_pTerrain->GetLocatorTransform( "hanna_loc", mTransform );
 	pHanna->GetModelInstance()->SetTransform( mTransform );
 	pHanna->SetSkeletonUpdating( TTRUE, TTRUE );
 	pHanna->PlayAnimation( TPS8( idle_lp ) );
@@ -943,7 +943,7 @@ void ACowTippingMiniGameState::CreateHannaAndOtis()
 	AUnitPlayer*   pOtis = TSTATICCAST( AUnitPlayer, AUnitManager::GetSingleton()->SpawnUnit( TPS8( cowtipping_otis ), &oTransform ) );
 	m_pOtis              = pOtis;
 
-	ATerrainInterface::GetSingleton()->GetLocatorTransform( "otis_loc", mTransform );
+	g_pTerrain->GetLocatorTransform( "otis_loc", mTransform );
 	pOtis->GetAnimatableObject()->GetModelInstance()->SetTransform( mTransform );
 	pOtis->GetAnimatableObject()->SetSkeletonUpdating( TTRUE, TTRUE );
 	pOtis->GetAnimatableObject()->PlayAnimation( TPS8( idle_lp ) );
@@ -1005,7 +1005,7 @@ void ACowTippingMiniGameState::OnAnimationEvent( void* a_pUnk1 )
 	T2GenericSList& rFiredList = As<T2GenericSList>( m_aProjectileLists[ m_iProjectileType ].llHeld );
 	if ( rFiredList.IsEmpty() ) return;
 
-	AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 	AAnimatableObject*        pLauncher      = m_pLauncher;
 
 	if ( !pObjectManager->GetAttachedObject( pLauncher, m_iLauncherGunEndBone, 0 ) ) return;
@@ -1147,7 +1147,7 @@ TBOOL ACowTippingMiniGameState::HasCow( TINT a_iUnk1 )
 // $Barnyard: FUNCTION 004b5be0
 void ACowTippingMiniGameState::CreateCoins()
 {
-	AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 	AAnimatableObjectType*    pType          = pObjectManager->FindType( TPS8( barnbuck ) );
 	Coin*                     aCoins         = TREINTERPRETCAST( Coin*, &m_aCoins );
 
@@ -1197,7 +1197,7 @@ void ACowTippingMiniGameState::CreateCows()
 	m_iNumCows       = 0;
 
 	const TINT                iStageType     = m_aStages[ m_iStage ].iStageType;
-	AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 	AAnimatableObjectType*    pType          = pObjectManager->FindType( IsJunkyardStage( iStageType ) ? TPS8( cowtipping_chick ) : TPS8( cowtipping_cow ) );
 	AInteriorNetwork*         pNetwork       = m_pNetwork;
 
@@ -1233,7 +1233,7 @@ void ACowTippingMiniGameState::CreateCows()
 		TVector4 vNormal = TVector4::VEC_NEGY;
 		TINT     iUnusedAlpha;
 		TVector3 vUnusedRotation;
-		ATerrainInterface::GetSingleton()->FindGroundPlacement( vPosition, 0.0f, vGround, iUnusedAlpha, vUnusedRotation, vNormal, 1.3f, 10.0f );
+		g_pTerrain->FindGroundPlacement( vPosition, 0.0f, vGround, iUnusedAlpha, vUnusedRotation, vNormal, 1.3f, 10.0f );
 		vPosition = vGround;
 
 		rCow.bActive = TTRUE;
@@ -1452,7 +1452,7 @@ void ACowTippingMiniGameState::CreateKids()
 // $Barnyard: FUNCTION 004b7e70
 void ACowTippingMiniGameState::CreateRaccoons()
 {
-	AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 	TPString8                 strUnitType    = TPS8( cowtipping_rf );
 	AAnimatableObjectType*    pSlingshotType;
 
@@ -1501,7 +1501,7 @@ void ACowTippingMiniGameState::CreateRaccoons()
 			pSlingshot->SetSkeletonUpdating( TTRUE, TTRUE );
 			pSlingshot->SetVisible( TTRUE );
 
-			AAnimatableObjectManager::GetSingleton()->AttachObject( pSlingshot, pRaccoon->GetAnimatableObject(), 0, m_iRaccoonHandBone, TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
+			g_pAnimObjManager->AttachObject( pSlingshot, pRaccoon->GetAnimatableObject(), 0, m_iRaccoonHandBone, TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
 
 			if ( m_iSlingshotBone == -1 )
 				m_iSlingshotBone = pSlingshot->GetModelInstance()->GetBoneIndex( TPS8( cb_ss3 ) );
@@ -1549,7 +1549,7 @@ void ACowTippingMiniGameState::CreateRaccoons()
 // $Barnyard: FUNCTION 004be9e0
 void ACowTippingMiniGameState::CreateLauncher()
 {
-	AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 	APlayerSimProfile*        pProfile       = APlayerProfileManager::GetSingleton() ? APlayerProfileManager::GetSingleton()->GetMainProfile() : TNULL;
 
 	const TPString8& rcLauncherType = ( pProfile && pProfile->GetGender() != APlayerProfile::GENDER_MALE ) ? TPS8( cowtipping_launcher_fe ) : TPS8( cowtipping_launcher_m );

@@ -252,7 +252,7 @@ void ASSeqState::ReleaseUnits()
 // $BarnyardWiiJP: FUNCTION 80150c54
 void ASSeqState::OnInsertion()
 {
-	ATerrainInterface::GetSingleton()->SetGetCurrentVISGroupCallback( ASSeqCameraHelper::GetVISGroup );
+	g_pTerrain->SetGetCurrentVISGroupCallback( ASSeqCameraHelper::GetVISGroup );
 
 	if ( m_bLoading )
 	{
@@ -262,7 +262,7 @@ void ASSeqState::OnInsertion()
 	}
 	else
 	{
-		ATerrainInterface::GetSingleton()->WaitUntilLoaded();
+		g_pTerrain->WaitUntilLoaded();
 	}
 
 	ASSeqController* pController = ASSeqController::GetSingleton();

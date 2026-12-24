@@ -538,7 +538,7 @@ void AWhackARaccMiniGameState::OnRemoval()
 	for ( TINT i = 0; i < m_iNumLevels; i++ )
 		TFree( m_aLevels[ i ].pForms );
 
-	AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 	pAnimObjManager->DestroyAnimatableObject( m_pMallet );
 	pAnimObjManager->DestroyAnimatableObject( m_pRing );
 	pAnimObjManager->DestroyAnimatableObject( m_pBadRing );
@@ -685,8 +685,8 @@ void AWhackARaccMiniGameState::OnPause()
 	m_pRing->SetSkeletonUpdating( TTRUE, TTRUE );
 
 	ACamera* pCamera                      = ACameraManager::GetSingleton()->GetCurrentCamera();
-	pCamera->GetMatrix().GetTranslation() = ATerrainInterface::GetSingleton()->GetLocatorPos( "camera" );
-	pCamera->LookAtPoint( ATerrainInterface::GetSingleton()->GetLocatorPos( "camera_target" ) );
+	pCamera->GetMatrix().GetTranslation() = g_pTerrain->GetLocatorPos( "camera" );
+	pCamera->LookAtPoint( g_pTerrain->GetLocatorPos( "camera_target" ) );
 
 	AGUI2::GetSingleton()->SetCursorVisible( TTRUE );
 	AGameStateController::GetSingleton()->SetFlags( AGameStateController::FLAGS_FADING_IN );
@@ -1588,8 +1588,8 @@ void AWhackARaccMiniGameState::OnInsertion()
 		m_aHoleRstAnims[ i ] = TPString8( strName );
 	}
 
-	AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
-	ATerrainInterface*        pTerrain        = ATerrainInterface::GetSingleton();
+	AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
+	ATerrainInterface*        pTerrain        = g_pTerrain;
 
 	for ( TINT i = 0; i < NUM_HOLES; i++ )
 	{
@@ -1855,8 +1855,8 @@ void AWhackARaccMiniGameState::UpdateGame( TFLOAT a_fDeltaTime )
 
 		ACamera*   pCamera       = ACameraManager::GetSingleton()->GetCurrentCamera();
 		TMatrix44& rMatrix       = pCamera->GetMatrix();
-		rMatrix.GetTranslation() = ATerrainInterface::GetSingleton()->GetLocatorPos( "camera" );
-		pCamera->LookAtPoint( ATerrainInterface::GetSingleton()->GetLocatorPos( "camera_target" ) );
+		rMatrix.GetTranslation() = g_pTerrain->GetLocatorPos( "camera" );
+		pCamera->LookAtPoint( g_pTerrain->GetLocatorPos( "camera_target" ) );
 
 		// NOTE: 0045b350 inlined, the negated up vector
 		const TVector4& rUp = rMatrix.AsBasisVector4( BASISVECTOR_UP );

@@ -124,7 +124,7 @@ TBOOL ACarryableUnitHelper::Carry( TBOOL a_bAttachUnit, TINT a_iUnused )
 	}
 	else
 	{
-		AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+		AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 
 		TINT iNumCarried = pAnimObjManager->GetNumAttachedObjectsRecursive( pHolder->GetAnimatableObject(), TPS8( cb_rlocator ) );
 		DestroyFreeAttachedObjects();
@@ -215,7 +215,7 @@ TBOOL ACarryableUnitHelper::Update( TFLOAT a_fDeltaTime )
 	ASteer*  pSteer = pUnit->GetSteer();
 	TVector4 vecPosition( *pSteer->GetPosition() );
 
-	TFLOAT fGroundHeight = ATerrainInterface::GetSingleton()->GetGroundHeight( vecPosition.x, vecPosition.y, vecPosition.z, TCollisionCommon::TOSHICGROUPFLAG_NONE );
+	TFLOAT fGroundHeight = g_pTerrain->GetGroundHeight( vecPosition.x, vecPosition.y, vecPosition.z, TCollisionCommon::TOSHICGROUPFLAG_NONE );
 
 	// NOTE: Y axis points down
 	if ( pSteer->GetRadius() + 0.02f + vecPosition.y <= fGroundHeight )
@@ -266,7 +266,7 @@ void ACarryableUnitHelper::DestroyAttachedObjects()
 
 		if ( pObject->GetOwner() == m_pUnit )
 		{
-			AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( pObject );
+			g_pAnimObjManager->DestroyAnimatableObject( pObject );
 			m_vecAttachedObjects.Erase( Toshi::T2Vector<AAnimatableObject*, MAX_NUM_ATTACHED_OBJECTS>::Iterator( i, &m_vecAttachedObjects ) );
 		}
 	}
@@ -283,7 +283,7 @@ void ACarryableUnitHelper::DestroyFreeAttachedObjects()
 
 		if ( !pObject->GetOwner() )
 		{
-			AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( pObject );
+			g_pAnimObjManager->DestroyAnimatableObject( pObject );
 			m_vecAttachedObjects.Erase( Toshi::T2Vector<AAnimatableObject*, MAX_NUM_ATTACHED_OBJECTS>::Iterator( i, &m_vecAttachedObjects ) );
 		}
 	}

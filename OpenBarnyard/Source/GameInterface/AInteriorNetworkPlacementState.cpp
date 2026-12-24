@@ -1176,8 +1176,8 @@ void AInteriorNetworkPlacementState::MoveElement( const Element& a_rcElement, TF
 	// NOTE: ours, the Locators toggle snaps the corners and the goals to a terrain locator close to them
 	TVector4 vLocator;
 
-	if ( m_bLocatorSnap && ATerrainInterface::GetSingleton() && ATerrainInterface::GetSingleton()->GetLocatorList() &&
-	     ATerrainInterface::GetSingleton()->GetLocatorList()->FindClosestLocatorXZ( a_fX, a_fZ, LOCATOR_SNAP_DISTANCE, vLocator ) )
+	if ( m_bLocatorSnap && g_pTerrain && g_pTerrain->GetLocatorList() &&
+	     g_pTerrain->GetLocatorList()->FindClosestLocatorXZ( a_fX, a_fZ, LOCATOR_SNAP_DISTANCE, vLocator ) )
 	{
 		a_fX = vLocator.x;
 		a_fZ = vLocator.z;

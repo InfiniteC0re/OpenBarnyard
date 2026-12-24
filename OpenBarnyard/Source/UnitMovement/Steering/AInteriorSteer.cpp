@@ -236,7 +236,7 @@ TBOOL AInteriorSteer::IsOnGround()
 	TFLOAT          fHeight   = pPosition->y;
 
 	// ATerrainInterface::GetGroundHeightTop (thunk)
-	return fHeight + 0.1f > ATerrainInterface::GetSingleton()->GetGroundHeightTop( pPosition->x, pPosition->z, TCollisionCommon::TOSHICGROUPFLAG( 0 ) );
+	return fHeight + 0.1f > g_pTerrain->GetGroundHeightTop( pPosition->x, pPosition->z, TCollisionCommon::TOSHICGROUPFLAG( 0 ) );
 }
 
 // $Barnyard: FUNCTION 005660b0
@@ -1367,7 +1367,7 @@ void AInteriorSteer::AttachToLocator( const TCHAR* a_szLocator )
 
 	TVector4    vecPosition;
 	TQuaternion quatRotation;
-	ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( a_szLocator, vecPosition, quatRotation );
+	g_pTerrain->GetLocatorPosAndRot( a_szLocator, vecPosition, quatRotation );
 
 	AInteriorNetwork* pNetwork = GetNetwork();
 
@@ -1791,12 +1791,12 @@ TBOOL AInteriorSteer::WillGoalBeInFrustum( const TPString8& a_rcGoal )
 // $Barnyard: FUNCTION 00562ea0
 TBOOL AInteriorSteer::WillLocatorBeInFrustum( const TPString8& a_rcLocator )
 {
-	if ( !ATerrainInterface::GetSingleton()->FindLocator( a_rcLocator.GetString() ) )
+	if ( !g_pTerrain->FindLocator( a_rcLocator.GetString() ) )
 		return TTRUE;
 
 	TVector4    vecPosition = TVector4::VEC_ZERO;
 	TQuaternion quatRotation;
-	ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( a_rcLocator.GetString(), vecPosition, quatRotation );
+	g_pTerrain->GetLocatorPosAndRot( a_rcLocator.GetString(), vecPosition, quatRotation );
 
 	TSphere oSphere( vecPosition.AsVector3(), 1.0f );
 

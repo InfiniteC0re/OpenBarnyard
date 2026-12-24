@@ -106,7 +106,7 @@ void AMilkProjectile::OnHit()
 		TFLOAT   fDistance;
 		TVector4 vNormal;
 
-		if ( ATerrainInterface::GetSingleton()->CollideSphere( vSphere, fDistance, vNormal, -1, 0 ) && vNormal.y < -0.707f )
+		if ( g_pTerrain->CollideSphere( vSphere, fDistance, vNormal, -1, 0 ) && vNormal.y < -0.707f )
 		{
 			ASplashManager::GetSingleton()->Spawn( m_vPosition, TVector4::VEC_NEGY, 0.9f, ASplashManager::SPLASHTYPE_MILK );
 			Kill();

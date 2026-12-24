@@ -118,7 +118,7 @@ AInteractionActivity::RESULT AAttachActivity::Update( AInteractionSequence* a_pS
 
 			if ( pModel )
 			{
-				AAnimatableObjectManager* pManager = AAnimatableObjectManager::GetSingleton();
+				AAnimatableObjectManager* pManager = g_pAnimObjManager;
 				pManager->DetachObject( pModel, pFromObject );
 				pManager->AttachObject( pModel, pToObject, m_strChildBone, m_strParentBone, TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
 			}
@@ -130,7 +130,7 @@ AInteractionActivity::RESULT AAttachActivity::Update( AInteractionSequence* a_pS
 		{
 			// Creates "model" and attaches it to the unit
 			AAnimatableObject*        pParent  = TSTATICCAST( AAnimatedUnit, a_pSequence->GetUnitByCategory( m_eCategory ) )->GetAnimatableObject();
-			AAnimatableObjectManager* pManager = AAnimatableObjectManager::GetSingleton();
+			AAnimatableObjectManager* pManager = g_pAnimObjManager;
 			AAnimatableObject*        pModel   = pManager->CreateAnimatableObject( pManager->FindType( m_strModel ), TNULL, 0 );
 
 			// NOTE: retail uses the object before checking it
@@ -138,7 +138,7 @@ AInteractionActivity::RESULT AAttachActivity::Update( AInteractionSequence* a_pS
 			pModel->SetVisible( TFALSE );
 
 			if ( pModel )
-				AAnimatableObjectManager::GetSingleton()->AttachObject( pModel, pParent, m_strChildBone, m_strParentBone, TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
+				g_pAnimObjManager->AttachObject( pModel, pParent, m_strChildBone, m_strParentBone, TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
 
 			break;
 		}
@@ -148,7 +148,7 @@ AInteractionActivity::RESULT AAttachActivity::Update( AInteractionSequence* a_pS
 		{
 			// Destroys the model attached to the bone "parentbonename" (or the one of the type "model")
 			AAnimatableObject*        pParent  = TSTATICCAST( AAnimatedUnit, a_pSequence->GetUnitByCategory( m_eCategory ) )->GetAnimatableObject();
-			AAnimatableObjectManager* pManager = AAnimatableObjectManager::GetSingleton();
+			AAnimatableObjectManager* pManager = g_pAnimObjManager;
 			AAnimatableObject*        pModel   = pManager->GetAttachedObjectByBoneName( pParent, m_strParentBone, 0 );
 
 			if ( pModel || ( pModel = pParent->FindAttachedObjectOfType( m_strModel ) ) )
@@ -231,7 +231,7 @@ AInteractionActivity::RESULT AAttachActivity::Update( AInteractionSequence* a_pS
 				pUnit->SetNoQuery( TFALSE );
 
 				TMatrix44 matLocator;
-				ATerrainInterface::GetSingleton()->GetLocatorTransform( m_strParentBone.GetString(), matLocator );
+				g_pTerrain->GetLocatorTransform( m_strParentBone.GetString(), matLocator );
 
 				TVector4 vPosition  = matLocator.GetTranslation();
 				TVector4 vDirection = matLocator.AsBasisVector4( BASISVECTOR_UP );

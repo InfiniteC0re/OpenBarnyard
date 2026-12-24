@@ -473,7 +473,7 @@ void AGameLoader::DestroyLevel()
 {
 	if ( AAnimatableObjectManager::IsSingletonCreated() )
 	{
-		AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+		AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 
 		if ( AAnimatableObjectType* pFlagType = pAnimObjManager->FindType( TPS8( sim_golf_flag ) ) )
 		{
@@ -848,7 +848,7 @@ static TBOOL LoadMiniGameImpl()
 // $Barnyard: FUNCTION 00423720
 static void OnCollisionModelLoaded( ATerrainSection::ModelNode* a_pCollisionModel )
 {
-	TINT iGroupId = ATerrainInterface::GetSingleton()->GetCollisionModelSectionIndex( a_pCollisionModel );
+	TINT iGroupId = g_pTerrain->GetCollisionModelSectionIndex( a_pCollisionModel );
 
 	if ( AInteriorNetworkManager::IsSingletonCreated() )
 		AInteriorNetworkManager::GetSingleton()->UpdateGoalCollisionGroup( a_pCollisionModel, iGroupId );
@@ -970,7 +970,7 @@ static TBOOL ReturnToFrontEndImpl()
 
 	for ( TINT i = TARRAYSIZE( s_aszFrontEndSections ) - 1; i >= 0; i-- )
 	{
-		ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+		ATerrainInterface* pTerrain = g_pTerrain;
 		pTerrain->ForceSection( pTerrain->GetSectionIndex( s_aszFrontEndSections[ i ] ), TTRUE );
 	}
 
@@ -1154,7 +1154,7 @@ TBOOL Terrain_SetMain( TBOOL a_bStreamCollision, TINT a_iStartVISGroup, TBOOL a_
 		return TTRUE;
 	}
 
-	AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 
 	if ( AAnimatableObjectType* pGolfFlagType = pAnimObjManager->FindType( TPS8( sim_golf_flag ) ) )
 	{
@@ -1460,7 +1460,7 @@ static TBOOL LoadMainGameImpl()
 					s_strPlayerStartGoal      = TPS8( pigpiespawn );
 					s_bPlacePlayerAtStartGoal = TTRUE;
 
-					ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+					ATerrainInterface* pTerrain = g_pTerrain;
 					pTerrain->ForceSection( pTerrain->GetSectionIndex( "barnnorth" ), TTRUE );
 					AGameLoader::Terrain_Load();
 
@@ -1850,7 +1850,7 @@ TBOOL AGameLoader::UpdateTransitionTask()
 
 	if ( ATerrainInterface::IsSingletonCreated() )
 	{
-		ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+		ATerrainInterface* pTerrain = g_pTerrain;
 		pTerrain->SetCollisionModelLoadCallback( OnCollisionModelLoaded );
 		pTerrain->SetOnVISGroupChangedCallback( OnVISGroupChanged );
 
@@ -2349,7 +2349,7 @@ static TBOOL LoadScriptedSequenceImpl()
 	AGameLoader::Terrain_Set( rSequence.eTerrain, TTRUE, TTRUE, 0, 0, 0, -1 );
 
 	// Stream the terrain from its "Dummy" section
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 	TINT               iSection = pTerrain->GetSectionIndex( "Dummy" );
 
 	if ( iSection == -1 )
@@ -2708,7 +2708,7 @@ void AGameLoader::Terrain_Set( TINT a_eTerrain, TBOOL a_bLoadLater, TBOOL a_bPer
 	if ( a_eTerrain == s_eCurrentLevel ) return;
 
 	// Destroy the golf flags of the main game
-	AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 
 	if ( AAnimatableObjectType* pGolfFlagType = pAnimObjManager->FindType( TPS8( sim_golf_flag ) ) )
 	{
@@ -2755,7 +2755,7 @@ void AGameLoader::Terrain_Load()
 {
 	TPROFILER_SCOPE();
 
-	auto pTerrain         = ATerrainInterface::GetSingleton();
+	auto pTerrain         = g_pTerrain;
 	pTerrain->m_bIsLoaded = TFALSE;
 
 	if ( AGameLoader::IsChangingTerrain() )

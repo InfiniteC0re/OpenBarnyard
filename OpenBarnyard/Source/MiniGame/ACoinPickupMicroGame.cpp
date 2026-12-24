@@ -223,7 +223,7 @@ TBOOL ACoinPickupMicroGame::OnUpdate( TFLOAT a_fDeltaTime )
 	{
 		m_fLoadTime += a_fDeltaTime;
 
-		if ( ATerrainInterface::GetSingleton()->IsLoaded() && m_fLoadTime > 1.0f )
+		if ( g_pTerrain->IsLoaded() && m_fLoadTime > 1.0f )
 			m_eLoadState = LOADSTATE_LOADED_LOADINGSCREEN;
 		else
 			g_oLoadScreen.Update( 1.0f, TTRUE );
@@ -417,7 +417,7 @@ TBOOL ACoinPickupMicroGame::OnUpdate( TFLOAT a_fDeltaTime )
 // $Barnyard: FUNCTION 005359c0
 void ACoinPickupMicroGame::OnInsertion()
 {
-	if ( ATerrainInterface::GetSingleton()->IsLoaded() )
+	if ( g_pTerrain->IsLoaded() )
 	{
 		m_eLoadState = LOADSTATE_LOADED;
 	}
@@ -752,7 +752,7 @@ void ACoinPickupMicroGame::PlacePlayerAtLever( AUnit* a_pPlayer )
 	vecOffset.Multiply( TVector4::VEC_NEGY, 0.3f );
 
 	TVector4 vecAbove( vecPosition.x + vecOffset.x, vecPosition.y + vecOffset.y, vecPosition.z + vecOffset.z, vecPosition.w );
-	TFLOAT   fGroundHeight = ATerrainInterface::GetSingleton()->GetGroundHeight( vecAbove, TCollisionCommon::TOSHICGROUPFLAG( 0 ) );
+	TFLOAT   fGroundHeight = g_pTerrain->GetGroundHeight( vecAbove, TCollisionCommon::TOSHICGROUPFLAG( 0 ) );
 
 	if ( fGroundHeight != 0.0f && fGroundHeight < vecPosition.y )
 		vecPosition.y = fGroundHeight;

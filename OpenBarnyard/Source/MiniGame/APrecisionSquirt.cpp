@@ -317,7 +317,7 @@ void APrecisionSquirt::OnPause()
 		m_pPlayer->GetAnimatableObject()->SetAnimControllersDisabled( TFALSE );
 	}
 
-	ATerrainInterface::GetSingleton()->SetGetCurrentVISGroupCallback( ATerrainInterface::GetSectionPlayerIsIn );
+	g_pTerrain->SetGetCurrentVISGroupCallback( ATerrainInterface::GetSectionPlayerIsIn );
 	AGameState::OnPause();
 }
 
@@ -907,8 +907,8 @@ void APrecisionSquirt::SetupRoundHud()
 			TVector4    vBottomRight;
 			TVector4    vTopLeft;
 			TQuaternion oRotation;
-			ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( "map_bottom_right", vBottomRight, oRotation );
-			ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( "map_top_left", vTopLeft, oRotation );
+			g_pTerrain->GetLocatorPosAndRot( "map_bottom_right", vBottomRight, oRotation );
+			g_pTerrain->GetLocatorPosAndRot( "map_top_left", vTopLeft, oRotation );
 
 			m_oMap.Create( "Map_Woods", 0.3f, 0.3f, m_oMapViewport, vBottomRight, TVector2( 122.0f, 380.0f ), vTopLeft, TVector2( 376.0f, 70.0f ), TTRUE, TNULL, TTRUE, 50 );
 			m_oMap.SetZoom( 0.51f );
@@ -1167,7 +1167,7 @@ void APrecisionSquirt::OnRemoval()
 	for ( TINT i = 0; i < m_iNumTargets; i++ )
 		AUnitManager::GetSingleton()->DestroyUnit( m_apTargets[ i ] );
 
-	AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 
 	while ( !m_llCoins.IsEmpty() )
 	{
@@ -1196,7 +1196,7 @@ void APrecisionSquirt::OnRemoval()
 
 	// Sunglasses picked up in the world
 	for ( AAnimatableObject* pObject = AAnimatableObjectManager::GetAttachedObjectOfType( m_pPlayer->GetAnimatableObject(), TPS8( cb_llocator ), TPS8( sunglasses1 ), 0 ); pObject; pObject = AAnimatableObjectManager::GetAttachedObjectOfType( m_pPlayer->GetAnimatableObject(), TPS8( cb_llocator ), TPS8( sunglasses1 ), 0 ) )
-		AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( pObject );
+		g_pAnimObjManager->DestroyAnimatableObject( pObject );
 
 	ACameraManager::GetSingleton()->GetSplitscreenCameraHelper( 1 )->ResetTarget();
 	AUnitManager::GetSingleton()->DestroyUnit( m_pPlayer );
@@ -1376,7 +1376,7 @@ void APrecisionSquirt::StartRound( TBOOL a_bRestart )
 
 	// Sunglasses picked up in the world
 	for ( AAnimatableObject* pObject = AAnimatableObjectManager::GetAttachedObjectOfType( m_pPlayer->GetAnimatableObject(), TPS8( cb_llocator ), TPS8( sunglasses1 ), 0 ); pObject; pObject = AAnimatableObjectManager::GetAttachedObjectOfType( m_pPlayer->GetAnimatableObject(), TPS8( cb_llocator ), TPS8( sunglasses1 ), 0 ) )
-		AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( pObject );
+		g_pAnimObjManager->DestroyAnimatableObject( pObject );
 
 	// Drop what the player holds
 	if ( AUnit* pHeld = m_pPlayer->GetAttachedUnit( TPS8( cb_rlocator ), -1 ) )
@@ -1391,7 +1391,7 @@ void APrecisionSquirt::StartRound( TBOOL a_bRestart )
 	{
 		// Back to the start
 		AInteriorGoal* pSpawn = m_pNetwork->FindGoal( TPS8( spawn ) );
-		ATerrainInterface::GetSingleton()->ForceSection( pSpawn->m_iGroupId, TTRUE );
+		g_pTerrain->ForceSection( pSpawn->m_iGroupId, TTRUE );
 		TSTATICCAST( APlayerSteer, m_pPlayer->GetSteer() )->PlaceAtNamedGoal( TPS8( spawn ), TTRUE, TTRUE );
 	}
 
@@ -1571,7 +1571,7 @@ void APrecisionSquirt::Pause()
 	TPString8 strPicture;
 	g_oLoadScreen.SetPicture( AMiniGameManager::GetSingleton()->GetLoadingScreenName( strPicture, AMiniGameManager::GetSingleton()->GetNextMiniGameIndex() ), TFALSE );
 
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 	pTerrain->m_bIsLoaded       = TFALSE;
 	pTerrain->SetGetCurrentVISGroupCallback( GetTerrainSection );
 	pTerrain->Update();
@@ -1598,7 +1598,7 @@ void APrecisionSquirt::CreateCoins()
 	m_oCoinSplineTRB.Load( "Data/MiniGameData/SharpSquirter/CharityCoinSpline.trb", 0 );
 	m_oCoinSpline.Load( m_oCoinSplineTRB, "sharpsquirt" );
 
-	AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 
 	for ( TINT i = 0; i < NUM_COINS; i++ )
 	{
@@ -1742,7 +1742,7 @@ void APrecisionSquirt::OnInsertion()
 
 	pSpawn->GetPosition( m_vSpawnPosition );
 	// NOTE: retail turns the height of the spawn goal into a height above the ground
-	m_vSpawnPosition.y = m_vSpawnPosition.y - ATerrainInterface::GetSingleton()->GetGroundHeightTop( m_vSpawnPosition.x, m_vSpawnPosition.z, TCollisionCommon::TOSHICGROUPFLAG( 0 ) );
+	m_vSpawnPosition.y = m_vSpawnPosition.y - g_pTerrain->GetGroundHeightTop( m_vSpawnPosition.x, m_vSpawnPosition.z, TCollisionCommon::TOSHICGROUPFLAG( 0 ) );
 
 	APlayerSimProfile* pProfile = APlayerProfileManager::GetSingleton()->GetMainProfile();
 	TINT               iCostume = pProfile->GetCostume();
@@ -1761,7 +1761,7 @@ void APrecisionSquirt::OnInsertion()
 	m_pControl->SetUnk32( TFALSE );
 
 	// The player wears sunglasses
-	AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 
 	if ( AAnimatableObjectType* pType = pObjectManager->FindType( TPS8( sunglasses1 ) ) )
 	{
@@ -1785,7 +1785,7 @@ void APrecisionSquirt::OnInsertion()
 		vEveretPosition.Multiply( TVector4::VEC_POSX, 2.0f );
 		vEveretPosition.Add( m_vSpawnPosition );
 		vEveretPosition.w = m_vSpawnPosition.w;
-		vEveretPosition.y = ATerrainInterface::GetSingleton()->GetGroundHeight( vEveretPosition, TCollisionCommon::TOSHICGROUPFLAG( 0 ) );
+		vEveretPosition.y = g_pTerrain->GetGroundHeight( vEveretPosition, TCollisionCommon::TOSHICGROUPFLAG( 0 ) );
 
 		TVector4 vEveretDirection;
 		vEveretDirection.Substract( m_vSpawnPosition, vEveretPosition );
@@ -1797,7 +1797,7 @@ void APrecisionSquirt::OnInsertion()
 		vDaisyPosition.Add( m_vSpawnPosition );
 		vDaisyPosition.Add( TVector4::VEC_NEGZ );
 		vDaisyPosition.w = m_vSpawnPosition.w;
-		vDaisyPosition.y = ATerrainInterface::GetSingleton()->GetGroundHeight( vDaisyPosition, TCollisionCommon::TOSHICGROUPFLAG( 0 ) );
+		vDaisyPosition.y = g_pTerrain->GetGroundHeight( vDaisyPosition, TCollisionCommon::TOSHICGROUPFLAG( 0 ) );
 
 		TVector4 vDaisyDirection;
 		vDaisyDirection.Substract( m_vSpawnPosition, vDaisyPosition );
@@ -1808,7 +1808,7 @@ void APrecisionSquirt::OnInsertion()
 		SetCharityActorsSkeletonUpdating( TTRUE );
 	}
 
-	ATerrainInterface::GetSingleton()->ForceSection( m_pNetwork->FindGoal( TPS8( spawn ) )->m_iGroupId, TTRUE );
+	g_pTerrain->ForceSection( m_pNetwork->FindGoal( TPS8( spawn ) )->m_iGroupId, TTRUE );
 
 	// Everything at the goals of the network
 	for ( TINT i = 0; i < m_pNetwork->m_pINetwork->m_iNumGoals; i++ )
@@ -1816,7 +1816,7 @@ void APrecisionSquirt::OnInsertion()
 
 	CreateTargets();
 
-	if ( !m_oMilkBottles.LoadFromLocators( ATerrainInterface::GetSingleton()->GetLocatorList() ) )
+	if ( !m_oMilkBottles.LoadFromLocators( g_pTerrain->GetLocatorList() ) )
 		m_oMilkBottles.LoadFromNetwork( m_pNetwork );
 
 	if ( m_iVariant == 3 )

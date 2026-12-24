@@ -344,7 +344,7 @@ void AChasingChicksMiniGame::OnInsertion()
 	AInteriorNetworkManager::GetSingleton()->LoadNetwork( strNetwork );
 	m_pNetwork = AInteriorNetworkManager::GetSingleton()->SetDefaultNetwork( strNetwork );
 
-	if ( !m_oMilkBottles.LoadFromLocators( ATerrainInterface::GetSingleton()->GetLocatorList() ) )
+	if ( !m_oMilkBottles.LoadFromLocators( g_pTerrain->GetLocatorList() ) )
 		m_oMilkBottles.LoadFromNetwork( m_pNetwork );
 
 	LoadData();
@@ -1355,7 +1355,7 @@ void AChasingChicksMiniGame::CreatePlayers()
 	APlayerSimProfile*     pProfile        = pProfileManager->GetMainProfile();
 	pProfile->SetStaminaWasteSpeed( 0.0f );
 
-	AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 	AAnimatableObjectType*    pSunglasses    = pObjectManager->FindType( TPS8( sunglasses1 ) );
 
 	// The player
@@ -1544,8 +1544,8 @@ void AChasingChicksMiniGame::DestroyPlayers()
 
 		if ( rPlayer.pSunglasses )
 		{
-			AAnimatableObjectManager::GetSingleton()->DetachObject( rPlayer.pSunglasses, TSTATICCAST( AAnimatedUnit, rPlayer.oUnit->GetUnit() )->GetAnimatableObject() );
-			AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( rPlayer.pSunglasses );
+			g_pAnimObjManager->DetachObject( rPlayer.pSunglasses, TSTATICCAST( AAnimatedUnit, rPlayer.oUnit->GetUnit() )->GetAnimatableObject() );
+			g_pAnimObjManager->DestroyAnimatableObject( rPlayer.pSunglasses );
 			rPlayer.pSunglasses = TNULL;
 		}
 

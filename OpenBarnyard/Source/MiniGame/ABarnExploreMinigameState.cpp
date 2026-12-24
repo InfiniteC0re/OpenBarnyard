@@ -134,7 +134,7 @@ static void SetAreaSpecial( AInteriorArea* a_pArea, TBOOL a_bSpecial )
 static ATerrainSection* GetTerrainSection( TINT a_iSection )
 {
 	// NOTE: inlined ATerrainInterface::GetSection
-	return &ATerrainInterface::GetSingleton()->GetVIS()->GetSections()[ a_iSection ];
+	return &g_pTerrain->GetVIS()->GetSections()[ a_iSection ];
 }
 
 // The natives of the table are called on the state on the stack
@@ -257,7 +257,7 @@ void ABarnExploreMinigameState::OnInsertion()
 		ASunFlareEffect::GetSingleton()->SetEnabled( TFALSE );
 
 		// The barn and the basement don't see each other, the stairs see the floor the player is on (see EnterLoft)
-		ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+		ATerrainInterface* pTerrain = g_pTerrain;
 
 		s_iStairsSection   = pTerrain->GetSectionIndex( "stairs" );
 		s_iBasementSection = pTerrain->GetSectionIndex( "basement" );
@@ -490,8 +490,8 @@ void ABarnExploreMinigameState::OnInsertion()
 	pStage->GetBoneTransform( pStage->GetBoneID( "wm_start" ), mBone );
 	m_fWildMikeHeight = mBone.GetTranslation().y;
 
-	AAnimatableObjectManager::GetSingleton()->LoadAnimObjType( "nb_wildmike", TNULL, TFALSE );
-	AAnimatableObjectManager::GetSingleton()->FindType( TPS8D( "nb_wildmike" ) );
+	g_pAnimObjManager->LoadAnimObjType( "nb_wildmike", TNULL, TFALSE );
+	g_pAnimObjManager->FindType( TPS8D( "nb_wildmike" ) );
 
 	TINT     iStageArea = pNetwork->FindAreaIndex( TPS8D( "stage_area" ) );
 	TVector4 vecPosition;
@@ -523,7 +523,7 @@ void ABarnExploreMinigameState::OnRemoval()
 		m_pStageModel = TNULL;
 	}
 
-	ATerrainInterface::GetSingleton()->SetGetCurrentVISGroupCallback( ATerrainInterface::GetSectionPlayerIsIn );
+	g_pTerrain->SetGetCurrentVISGroupCallback( ATerrainInterface::GetSectionPlayerIsIn );
 
 	if ( m_bPartySetUp && m_bNight )
 	{
@@ -632,7 +632,7 @@ void ABarnExploreMinigameState::OnRemoval()
 	DestroyUnits( m_vecLoftCharacters, TTRUE );
 	DestroyUnits( m_vecGroundCharacters, TTRUE );
 
-	AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 
 	for ( TINT i = 0; i < m_vecLoftObjects.Size(); i++ )
 		pObjectManager->DestroyAnimatableObject( m_vecLoftObjects[ i ] );
@@ -1765,12 +1765,12 @@ void ABarnExploreMinigameState::SpawnAtBones( AAnimatableObject* a_pObject )
 		else
 		{
 			// An object
-			AAnimatableObjectType* pObjectType = AAnimatableObjectManager::GetSingleton()->FindType( TPString8( szName ) );
+			AAnimatableObjectType* pObjectType = g_pAnimObjManager->FindType( TPString8( szName ) );
 
 			if ( !pObjectType )
 				continue;
 
-			AAnimatableObject* pObject = AAnimatableObjectManager::GetSingleton()->CreateAnimatableObject( pObjectType, TNULL, 0 );
+			AAnimatableObject* pObject = g_pAnimObjManager->CreateAnimatableObject( pObjectType, TNULL, 0 );
 
 			if ( m_bHasVases && TStringManager::String8CompareNoCase( szName, "vase" ) == 0 )
 				pObject->GetModelInstance()->SetUnlit();
@@ -1961,7 +1961,7 @@ void ABarnExploreMinigameState::SetupActivity( AUnit* a_pUnit, AAnimatableObject
 		AAnimatableObject* pObject = TSTATICCAST( AAnimatedUnit, a_pUnit )->GetAnimatableObject();
 		TINT               iBone   = a_pParent->GetModelInstance()->GetBoneID( "nb_gen_cow_loc" );
 
-		AAnimatableObjectManager::GetSingleton()->AttachObject( pObject, a_pParent, -1, TINT8( iBone ), TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
+		g_pAnimObjManager->AttachObject( pObject, a_pParent, -1, TINT8( iBone ), TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
 		pObject->PlayAnimation( TPS8D( "mechman_bucking" ) );
 
 		TMatrix44 mTransform;
@@ -2079,8 +2079,8 @@ AAnimatableObject* ABarnExploreMinigameState::CreateObject( AAnimatableObject* a
 		a_pParent->GetModelInstance()->GetBoneTransform( iBone, mTransform );
 	}
 
-	AAnimatableObjectType* pType   = AAnimatableObjectManager::GetSingleton()->FindType( TPString8( a_szType ) );
-	AAnimatableObject*     pObject = AAnimatableObjectManager::GetSingleton()->CreateAnimatableObject( pType, TNULL, 0 );
+	AAnimatableObjectType* pType   = g_pAnimObjManager->FindType( TPString8( a_szType ) );
+	AAnimatableObject*     pObject = g_pAnimObjManager->CreateAnimatableObject( pType, TNULL, 0 );
 
 	pObject->SetSkeletonUpdating( TTRUE, TTRUE );
 	pObject->SetOpacity( 1.0f, TTRUE );
@@ -2088,7 +2088,7 @@ AAnimatableObject* ABarnExploreMinigameState::CreateObject( AAnimatableObject* a
 
 	if ( a_bAttach )
 	{
-		AAnimatableObjectManager::GetSingleton()->AttachObject( pObject, a_pParent, -1, TINT8( iBone ), TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
+		g_pAnimObjManager->AttachObject( pObject, a_pParent, -1, TINT8( iBone ), TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
 		a_pParent->GetModelInstance()->GetLocalTransform( mTransform );
 
 		if ( a_bAddToFloor )
@@ -2308,7 +2308,7 @@ void ABarnExploreMinigameState::SetupParty()
 void ABarnExploreMinigameState::FindFoodSpots()
 {
 	// The "fd_" locators of the barn
-	ATerrainLocatorList* pLocators = ATerrainInterface::GetSingleton()->GetLocatorList();
+	ATerrainLocatorList* pLocators = g_pTerrain->GetLocatorList();
 
 	for ( TINT i = 0; i < pLocators->GetNumLocators(); i++ )
 	{
@@ -2432,7 +2432,7 @@ ABarnExploreMinigameState::FoodSpots::FoodSpots()
 // $Barnyard: FUNCTION 0049ee90
 void ABarnExploreMinigameState::CreateLadder()
 {
-	ATerrainLocator* pLocator = ATerrainInterface::GetSingleton()->GetLocatorList()->FindLocator( "ladder_barn_loc" );
+	ATerrainLocator* pLocator = g_pTerrain->GetLocatorList()->FindLocator( "ladder_barn_loc" );
 
 	// The ladder lies above the loft until the FSM drops it (DropLadder)
 	m_oLadderTransform.Identity();
@@ -2712,7 +2712,7 @@ void ABarnExploreMinigameState::Item::CreateObjects()
 // $Barnyard: FUNCTION 004a3a80
 void ABarnExploreMinigameState::Item::CreateObject( TPString8 a_strType, TBOOL a_bCollision )
 {
-	AAnimatableObjectManager* pManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pManager = g_pAnimObjManager;
 	AAnimatableObjectType*    pType    = pManager->FindType( a_strType );
 
 	if ( !pType )
@@ -2771,7 +2771,7 @@ void ABarnExploreMinigameState::Item::DestroyObjects()
 	vecCollisions.Clear();
 
 	// The types of the items are loaded by them (CreateObject)
-	AAnimatableObjectManager* pManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pManager = g_pAnimObjManager;
 
 	for ( TINT i = 0; i < vecObjects.Size(); i++ )
 	{

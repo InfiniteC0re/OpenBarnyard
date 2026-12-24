@@ -228,7 +228,7 @@ void ABarnYardPoolAI::FilterShotEntries( TBOOL a_bPotShot, TFLOAT a_fBallSweepEp
 		TVector4 vecDirection( oEntry.vecGhost.x - oEntry.vecStart.x, oEntry.vecGhost.y - oEntry.vecStart.y, oEntry.vecGhost.z - oEntry.vecStart.z, oEntry.vecGhost.w );
 		TFLOAT   fDistance = vecDirection.NormaliseMag();
 
-		if ( ATerrainInterface::GetSingleton()->CollideSweptSphere( oEntry.vecStart, m_fBallRadius, vecDirection, fDistance, vecNormal, 0.01f, fStepHeight, fPenetration, TCollisionCommon::TOSHICGROUPFLAG_NONE ) )
+		if ( g_pTerrain->CollideSweptSphere( oEntry.vecStart, m_fBallRadius, vecDirection, fDistance, vecNormal, 0.01f, fStepHeight, fPenetration, TCollisionCommon::TOSHICGROUPFLAG_NONE ) )
 			EraseShotEntry( m_vecShotEntries, i );
 		else
 			i++;
@@ -327,7 +327,7 @@ TVector4 ABarnYardPoolAI::FindPotShot()
 		TVector4 vecDirection( oEntry.vecTarget.x - oEntry.vecBall.x, oEntry.vecTarget.y - oEntry.vecBall.y, oEntry.vecTarget.z - oEntry.vecBall.z, oEntry.vecTarget.w );
 		TFLOAT   fDistance = vecDirection.NormaliseMag();
 
-		if ( ATerrainInterface::GetSingleton()->CollideSweptSphere( oEntry.vecBall, m_fBallRadius, vecDirection, fDistance, vecNormal, 0.01f, fStepHeight, fPenetration, TCollisionCommon::TOSHICGROUPFLAG_NONE ) )
+		if ( g_pTerrain->CollideSweptSphere( oEntry.vecBall, m_fBallRadius, vecDirection, fDistance, vecNormal, 0.01f, fStepHeight, fPenetration, TCollisionCommon::TOSHICGROUPFLAG_NONE ) )
 			ErasePotEntry( m_vecPotEntries, i );
 		else
 			i++;

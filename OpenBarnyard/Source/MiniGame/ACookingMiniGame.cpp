@@ -362,7 +362,7 @@ TBOOL ACookingMiniGame::OnUpdate( TFLOAT a_fDeltaTime )
 			m_iCookAnim = ANIM_PRESENT;
 			m_pCook->PlayAnimation( m_astrAnims[ ANIM_PRESENT ] );
 
-			AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+			AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 			AAnimatableObject*        pDish          = m_apDishes[ m_iResult ];
 
 			if ( IsCocktails() )
@@ -482,7 +482,7 @@ TBOOL ACookingMiniGame::OnUpdate( TFLOAT a_fDeltaTime )
 			if ( !m_pCook->IsAnimationFinished( m_astrAnims[ ANIM_PUT_AWAY ] ) || m_iResult == -1 )
 				break;
 
-			AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+			AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 			AAnimatableObject*        pObject;
 
 			if ( IsCocktails() )
@@ -558,7 +558,7 @@ void ACookingMiniGame::OnInsertion()
 	// The camera looks at the pig
 	ACameraManager::GetSingleton()->DetachCameraHelpers();
 
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 	TMatrix44          matLocator;
 	pTerrain->FindLocator( "camera" )->GetMatrix( matLocator );
 
@@ -574,7 +574,7 @@ void ACookingMiniGame::OnInsertion()
 	AGameStateController::GetSingleton()->SetFlags( AGameStateController::FLAGS_FADING_IN );
 
 	// The pig
-	AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 	m_pCook                                  = pObjectManager->CreateAnimatableObject( pObjectManager->FindType( TPS8D( "pig_cook" ) ), TNULL, 0 );
 	m_pCook->SetSkeletonUpdating( TTRUE, TTRUE );
 	m_pCook->SetVisible( TTRUE );
@@ -659,7 +659,7 @@ void ACookingMiniGame::OnRemoval()
 	if ( m_pHUD )
 		delete m_pHUD;
 
-	AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 	pObjectManager->DestroyAnimatableObject( m_pCook );
 	pObjectManager->DestroyAnimatableObject( m_pTray );
 

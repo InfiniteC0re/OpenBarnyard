@@ -56,8 +56,8 @@ void AGUI2DirectionArrow::Create( TFLOAT a_fWidth, TFLOAT a_fHeight )
 	m_oModelRenderer.Create( a_fWidth, a_fHeight, TFALSE, TTRUE );
 	SetDimensions( a_fWidth, a_fHeight );
 
-	AAnimatableObjectType* pType   = AAnimatableObjectManager::GetSingleton()->FindType( TPS8( car_arrow_green ) );
-	AAnimatableObject*     pObject = AAnimatableObjectManager::GetSingleton()->CreateAnimatableObject( pType, TNULL, 0 );
+	AAnimatableObjectType* pType   = g_pAnimObjManager->FindType( TPS8( car_arrow_green ) );
+	AAnimatableObject*     pObject = g_pAnimObjManager->CreateAnimatableObject( pType, TNULL, 0 );
 	pObject->SetSkeletonUpdating( TFALSE, TTRUE );
 	pObject->GetModelInstance()->SetOpacity( 1.0f );
 

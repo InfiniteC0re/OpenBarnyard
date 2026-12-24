@@ -1333,7 +1333,7 @@ static void RenderCellMeshWin( CellMeshSphere* a_pMeshSphere, RenderData* a_pRen
 {
 	TVALIDPTR( a_pMeshSphere );
 
-	ATerrainInterface* pTerrainInterface = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrainInterface = g_pTerrain;
 	TMesh*             pMesh             = a_pMeshSphere->m_pCellMesh->pMesh;
 
 	// Get light mag
@@ -1959,7 +1959,7 @@ TBOOL ATerrainInterface::GetGroundShadowInfo( const TVector4& a_rcPosition, TFLO
 	// The triangles around the ground position
 	ACollisionModelRayHitList oHitList;
 	TVector4                  vecSphere( vecStart.x, fDistance + vecStart.y, vecStart.z, a_fRadius );
-	ATerrainInterface::GetSingleton()->CollideSphere( vecSphere, &oHitList, -1, a_eIgnoreGroups );
+	g_pTerrain->CollideSphere( vecSphere, &oHitList, -1, a_eIgnoreGroups );
 
 	TVector4 vecNormal = TVector4::VEC_ZERO;
 
@@ -2094,7 +2094,7 @@ TBOOL ATerrainInterface::FindGroundPlacement( const TVector4& a_rcPosition, TFLO
 	TVector4 vecSphere( vecOrigin.x, fDistance + vecOrigin.y, vecOrigin.z, a_fRadius );
 
 	ACollisionModelRayHitList oHitList;
-	ATerrainInterface::GetSingleton()->CollideSphere( vecSphere, &oHitList, -1, 0 );
+	g_pTerrain->CollideSphere( vecSphere, &oHitList, -1, 0 );
 
 	TVector4 vecNormal  = TVector4::VEC_ZERO;
 	TFLOAT   fLastSlope = -100.0f;

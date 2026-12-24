@@ -483,7 +483,7 @@ void ABarnYardPoolMiniGameState::UpdateAimGuide( TFLOAT a_fDeltaTime )
 		TFLOAT   fStepHeight;
 		TFLOAT   fPenetration;
 
-		TBOOL bHitCushion = ATerrainInterface::GetSingleton()->CollideSweptSphere( vPosition, m_pCueBall->GetRadius(), vDirection, fDistance, vNormal, 0.01f, fStepHeight, fPenetration, TCollisionCommon::TOSHICGROUPFLAG( 0 ) );
+		TBOOL bHitCushion = g_pTerrain->CollideSweptSphere( vPosition, m_pCueBall->GetRadius(), vDirection, fDistance, vNormal, 0.01f, fStepHeight, fPenetration, TCollisionCommon::TOSHICGROUPFLAG( 0 ) );
 		TBOOL bHitBall    = APoolBallSteer::CollideBalls( vPosition, vDirection, fDistance, pHitUnit, m_pCueBall, m_pCueBall->GetRadius() );
 		TBOOL bHitPocket  = APoolBallSteer::CollidePockets( vPosition, vDirection, fDistance, iPocket, NUM_POCKETS, m_pCueBall->GetRadius(), m_avPockets, m_fPocketRadius );
 

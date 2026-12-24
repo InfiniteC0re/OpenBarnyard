@@ -101,7 +101,7 @@ void AWindmillHelper::Windmill::Reset()
 // $Barnyard: FUNCTION 0054cb20
 void AWindmillHelper::Windmill::Create( const TCHAR* a_szLocator, const TPString8& a_rcTailType, const TPString8& a_rcBladesType, TFLOAT a_fScale, TFLOAT a_fFadeStart, TFLOAT a_fFadeEnd )
 {
-	AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 	fScale                                    = a_fScale;
 
 	// The head
@@ -109,7 +109,7 @@ void AWindmillHelper::Windmill::Create( const TCHAR* a_szLocator, const TPString
 	DisableHDLighting( pTail );
 
 	TMatrix44 matTransform;
-	ATerrainInterface::GetSingleton()->GetLocatorTransform( a_szLocator, matTransform );
+	g_pTerrain->GetLocatorTransform( a_szLocator, matTransform );
 	matTransform.RotateZ( ms_fWindDirection );
 
 	fTargetYaw = ms_fWindDirection;
@@ -200,13 +200,13 @@ AWindmillHelper::WeatherVane::WeatherVane()
 // $Barnyard: FUNCTION 0054ce80
 void AWindmillHelper::WeatherVane::Create( const TCHAR* a_szLocator )
 {
-	AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 
 	pBase = pAnimObjManager->FindType( TPS8( weathervane_base ) )->Instantiate();
 	DisableHDLighting( pBase );
 
 	TMatrix44 matTransform;
-	ATerrainInterface::GetSingleton()->GetLocatorTransform( a_szLocator, matTransform );
+	g_pTerrain->GetLocatorTransform( a_szLocator, matTransform );
 	pBase->SetTransform( matTransform );
 	pBase->SetSkeletonUpdating( TTRUE );
 
@@ -258,10 +258,10 @@ void AWindmillHelper::WeatherVane::Update( TFLOAT a_fDeltaTime, TBOOL a_bDistanc
 // $Barnyard: FUNCTION 0054d100
 void AWindmillHelper::WaterWheel::Create( const TCHAR* a_szLocator )
 {
-	pModel = AAnimatableObjectManager::GetSingleton()->FindType( TPS8( waterwheel ) )->Instantiate();
+	pModel = g_pAnimObjManager->FindType( TPS8( waterwheel ) )->Instantiate();
 
 	TMatrix44 matTransform;
-	ATerrainInterface::GetSingleton()->GetLocatorTransform( a_szLocator, matTransform );
+	g_pTerrain->GetLocatorTransform( a_szLocator, matTransform );
 	pModel->SetTransform( matTransform );
 	pModel->SetSkeletonUpdating( TTRUE );
 }

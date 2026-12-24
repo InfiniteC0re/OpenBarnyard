@@ -70,7 +70,7 @@ void AEndGameState::OnInsertion()
 	pPlayer->GetAnimatableObject()->SetAnimControllersDisabled( TTRUE );
 
 	AGameLoader::Terrain_Set( AGameLoader::Terrain_ss11, TFALSE, TTRUE, 0, 0, 0, 0 );
-	ATerrainInterface::GetSingleton()->WaitUntilLoaded();
+	g_pTerrain->WaitUntilLoaded();
 }
 
 // $Barnyard: FUNCTION 00539530

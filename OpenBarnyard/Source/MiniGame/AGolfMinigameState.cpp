@@ -469,7 +469,7 @@ void AGolfMinigameState::OnInsertion()
 		m_pPowerChunkMaterial->SetTexture( AMaterialLibraryManager::GetSingleton()->FindTexture( "particles\\gopher_power_chunk.tga" ) );
 	}
 
-	AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 
 #ifdef BARNYARD_COMMUNITY_PATCH
 	// Development: minigame.players (multiplayer turns). The golf library of the PC data only has the
@@ -766,7 +766,7 @@ void AGolfMinigameState::OnRemoval()
 	TRenderInterface::GetSingleton()->BeginEndSceneHAL();
 	m_oPowerBar.Detach();
 
-	AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 	pAnimObjManager->DestroyAnimatableObject( m_pTee );
 	pAnimObjManager->DestroyAnimatableObject( m_pFlag );
 	pAnimObjManager->DestroyAnimatableObject( m_pSockFlag );

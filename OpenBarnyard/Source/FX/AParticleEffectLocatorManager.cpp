@@ -106,7 +106,7 @@ TBOOL AParticleEffectLocator::Setup( const PBProperties* a_pProperties )
 
 	TPString8 strLocatorName;
 	a_pProperties->GetOptionalPropertyValue( strLocatorName, TPS8( LocatorName ) );
-	ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( strLocatorName.GetString(), vecPosition, quatRotation );
+	g_pTerrain->GetLocatorPosAndRot( strLocatorName.GetString(), vecPosition, quatRotation );
 
 	TPString8 strType;
 	a_pProperties->GetOptionalPropertyValue( strType, TPS8( Type ) );
@@ -141,7 +141,7 @@ AParticleEffectLocator* AParticleEffectLocatorManager::CreateLocator( const PBPr
 	TPString8 strLocatorName;
 	a_pProperties->GetOptionalPropertyValue( strLocatorName, TPS8( LocatorName ) );
 
-	if ( !ATerrainInterface::GetSingleton()->FindLocator( strLocatorName.GetString() ) )
+	if ( !g_pTerrain->FindLocator( strLocatorName.GetString() ) )
 		return TNULL;
 
 	AParticleEffectLocator* pLocator = new AParticleEffectLocator();

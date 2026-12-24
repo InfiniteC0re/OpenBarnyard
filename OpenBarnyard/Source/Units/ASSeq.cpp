@@ -140,7 +140,7 @@ ASSeq::ASSeq( ASSeqController* a_pController )
 ASSeq::~ASSeq()
 {
 	if ( ATerrainInterface::IsSingletonCreated() )
-		ATerrainInterface::GetSingleton()->SetLightOverride( TFALSE );
+		g_pTerrain->SetLightOverride( TFALSE );
 
 	StopParticles();
 
@@ -460,7 +460,7 @@ void ASSeq::StopParticles()
 void ASSeq::OnFinished()
 {
 	if ( ATerrainInterface::IsSingletonCreated() )
-		ATerrainInterface::GetSingleton()->SetLightOverride( TFALSE );
+		g_pTerrain->SetLightOverride( TFALSE );
 
 	StopParticles();
 	DeactivateActors();
@@ -997,12 +997,12 @@ void ASSeq::StartCommand( TINT a_iTrack )
 	else if ( TStringManager::String8Compare( pInstruction->szCommand, "SetLightMag" ) == 0 )
 	{
 		TINT iLightMag = T2String8::StringToInt( pInstruction->szArgument1 );
-		ATerrainInterface::GetSingleton()->SetLightMag( iLightMag, TStringManager::String8ToFloat( pInstruction->szArgument2 ) );
+		g_pTerrain->SetLightMag( iLightMag, TStringManager::String8ToFloat( pInstruction->szArgument2 ) );
 		return;
 	}
 	else if ( TStringManager::String8Compare( pInstruction->szCommand, "SetLightOveride" ) == 0 )
 	{
-		ATerrainInterface::GetSingleton()->SetLightOverride( T2String8::StringToInt( pInstruction->szArgument1 ) != 0 );
+		g_pTerrain->SetLightOverride( T2String8::StringToInt( pInstruction->szArgument1 ) != 0 );
 		return;
 	}
 

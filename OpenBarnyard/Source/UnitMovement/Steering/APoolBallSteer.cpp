@@ -390,7 +390,7 @@ void APoolBallSteer::UpdateMoving( TFLOAT a_fDeltaTime )
 		TFLOAT   fStepHeight;
 		TFLOAT   fPenetration;
 
-		TBOOL bHitCushion = ATerrainInterface::GetSingleton()->CollideSweptSphere( m_vecPosition, m_fRadius, m_vecVelocity, fDistance, vecCushionNormal, 0.01f, fStepHeight, fPenetration, 0 );
+		TBOOL bHitCushion = g_pTerrain->CollideSweptSphere( m_vecPosition, m_fRadius, m_vecVelocity, fDistance, vecCushionNormal, 0.01f, fStepHeight, fPenetration, 0 );
 		TBOOL bHitBall    = CollideBalls( m_vecPosition, m_vecVelocity, fDistance, pHitUnit, m_oOwner->GetUnit(), m_fRadius );
 		TBOOL bHitPocket  = CollidePockets( m_vecPosition, m_vecVelocity, fDistance, iPocket, m_iNumPockets, m_fRadius, m_pPockets, m_fPocketRadius );
 

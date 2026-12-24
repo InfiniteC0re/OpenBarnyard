@@ -594,7 +594,7 @@ void ASimState::OnInsertion()
 
 	if ( AGameStateController::GetSingleton()->GetCurrentState()->GetClass() == &TGetClass( ASimState ) )
 	{
-		ATerrainInterface* pTerrain    = ATerrainInterface::GetSingleton();
+		ATerrainInterface* pTerrain    = g_pTerrain;
 		AModelRepos*       pModelRepos = AModelRepos::GetSingleton();
 
 		// The scarecrow, one model for the day and one for the night
@@ -732,7 +732,7 @@ void ASimState::OnInsertion()
 	{
 		AInteriorNetworkManager::GetSingleton()->FindNetwork( TPS8( park2 ) );
 
-		m_oMilkBottles.LoadFromLocators( ATerrainInterface::GetSingleton()->GetLocatorList() );
+		m_oMilkBottles.LoadFromLocators( g_pTerrain->GetLocatorList() );
 	}
 
 	if ( !AGameLoader::IsBarnExploreMiniGame() )
@@ -777,7 +777,7 @@ void ASimState::OnInsertion()
 	AGameStateController::GetSingleton()->ShowOverlay( TTRUE, TFALSE, 1.0f, TFALSE );
 
 	// Inside the barn
-	ATerrainInterface* pTerrain  = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain  = g_pTerrain;
 	const TCHAR*       szSection = pTerrain->GetSection( pTerrain->GetSectionID() )->GetName();
 
 	if ( TStringManager::String8CompareNoCase( szSection, "Barn", 4 ) == 0 || TStringManager::String8CompareNoCase( szSection, "barnnorth", 9 ) == 0 )
@@ -1151,7 +1151,7 @@ void ASimState::UpdateDailyEvents()
 		return;
 
 	AGameTimeManager*  pGameTimeManager = AGameTimeManager::GetSingleton();
-	ATerrainInterface* pTerrain         = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain         = g_pTerrain;
 	ASimPersistData*   pPersistData     = ASimPersistData::GetSingleton();
 
 	// NOTE: inlined AGameTimeManager::GetCurrentMinute
@@ -1289,7 +1289,7 @@ void ASimState::UpdateDailyEvents()
 // $BarnyardWiiJP: FUNCTION 8014e940
 void ASimState::StartTomatoLauncherSequence()
 {
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 	pTerrain->ForceSection( pTerrain->GetSectionIndex( "Meadowsouth" ), TTRUE );
 	AGameLoader::Terrain_Load();
 
@@ -1339,7 +1339,7 @@ void ASimState::StartBirthdayCakeSequence()
 	// NOTE: the cue isn't stopped
 	m_iNightAmbienceCue = -1;
 
-	ATerrainInterface::GetSingleton()->SetLightOverride( TTRUE );
+	g_pTerrain->SetLightOverride( TTRUE );
 
 	ASSeqState* pSSeqState = new ASSeqState( "SSBFF_Main", "SSBFF_main", "SSBFF_CameraB", TVector4::VEC_ZERO, 1, TTRUE, TTRUE, TTRUE, TFALSE, TFALSE, TFALSE, TTRUE, TFALSE );
 	AGameStateController::GetSingleton()->PushState( pSSeqState );

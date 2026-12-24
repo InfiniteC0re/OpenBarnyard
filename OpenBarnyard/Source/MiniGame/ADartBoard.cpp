@@ -325,7 +325,7 @@ ADartBoard::~ADartBoard()
 // $Barnyard: FUNCTION 00521ee0
 void ADartBoard::Create()
 {
-	AAnimatableObjectManager* pManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pManager = g_pAnimObjManager;
 
 	m_aRings[ RING_INNER ].pModel  = AModelRepos::GetSingleton()->InstantiateModel( pManager->FindType( TPS8( dartboard_inner ) )->GetModel() );
 	m_aRings[ RING_MIDDLE ].pModel = AModelRepos::GetSingleton()->InstantiateModel( pManager->FindType( TPS8( dartboard_middle ) )->GetModel() );
@@ -362,7 +362,7 @@ void ADartBoard::Create()
 // $Barnyard: FUNCTION 005210b0
 void ADartBoard::CreateTargets()
 {
-	AAnimatableObjectManager* pManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pManager = g_pAnimObjManager;
 
 	m_aRings[ RING_OUTER ].fAngle       = 0.0f;
 	m_aRings[ RING_OUTER ].iNumTargets  = 0;
@@ -463,7 +463,7 @@ void ADartBoard::CreateTargets()
 		rTarget.oCollision.Create( &rTarget.oCollisionSet, pSceneObject );
 
 		TMatrix44 mTransform;
-		ATerrainInterface::GetSingleton()->GetLocatorTransform( rTarget.strLocator, mTransform );
+		g_pTerrain->GetLocatorTransform( rTarget.strLocator, mTransform );
 		mTransform.Scale( rTarget.fScale, rTarget.fScale, rTarget.fScale );
 
 		rTarget.pModel->SetTransform( mTransform );
@@ -483,7 +483,7 @@ void ADartBoard::CreateTargets()
 // $Barnyard: FUNCTION 00520420
 void ADartBoard::CreateCogs()
 {
-	AAnimatableObjectManager* pManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pManager = g_pAnimObjManager;
 
 	AAnimatableObjectType* pLargeType = pManager->FindType( TPS8( cog_large ) );
 	m_aCogs[ 0 ].pModel               = AModelRepos::GetSingleton()->InstantiateModel( pLargeType->GetModel() );
@@ -497,7 +497,7 @@ void ADartBoard::CreateCogs()
 	m_aCogs[ 2 ].fSpeed               = -TMath::PI / 3.0f;
 	m_aCogs[ 3 ].fSpeed               = TMath::PI / 3.0f;
 
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 	pTerrain->GetLocatorTransform( "cog_large01", m_aCogs[ 0 ].mTransform );
 	pTerrain->GetLocatorTransform( "cog_large02", m_aCogs[ 1 ].mTransform );
 	pTerrain->GetLocatorTransform( "cog_small01", m_aCogs[ 2 ].mTransform );
@@ -657,7 +657,7 @@ void ADartBoard::RotateRing( TINT a_iRing, TFLOAT a_fAngle )
 		if ( !pTarget->bKnockedOff )
 		{
 			TMatrix44 mTargetTransform;
-			ATerrainInterface::GetSingleton()->GetLocatorTransform( pTarget->strLocator, mTargetTransform );
+			g_pTerrain->GetLocatorTransform( pTarget->strLocator, mTargetTransform );
 			mTargetTransform.Scale( pTarget->fScale, pTarget->fScale, pTarget->fScale );
 			mTargetTransform.RotateX( rRing.fAngle );
 

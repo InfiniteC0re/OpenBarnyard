@@ -164,7 +164,7 @@ TBOOL ASoundManager::Reset()
 		ThreadSleep( 5 );
 
 		if ( ATerrainInterface::IsSingletonCreated() )
-			ATerrainInterface::GetSingleton()->Update();
+			g_pTerrain->Update();
 
 		if ( g_oLoadScreen.IsLoadingScreen() )
 			g_oLoadScreen.Update( 1.0f, TTRUE );

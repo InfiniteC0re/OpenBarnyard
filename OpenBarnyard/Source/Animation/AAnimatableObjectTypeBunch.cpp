@@ -71,12 +71,12 @@ void AAnimatableObjectTypeBunch::OnAnimatableObjectCreated( AAnimatableObject* a
 		quatRotation.RotateAroundAxis( TVector4::VEC_NEGY.AsVector3(), rRandom.GetFloatMinMax( -m_fRange, m_fRange ) );
 		quatRotation.RotateAroundAxis( TVector4::VEC_NEGZ.AsVector3(), rRandom.GetFloatMinMax( -TMath::PI, TMath::PI ) );
 
-		AAnimatableObject* pObject = AAnimatableObjectManager::GetSingleton()->CreateAnimatableObject( this, a_pAnimatableObject->GetOwner(), 0 );
+		AAnimatableObject* pObject = g_pAnimObjManager->CreateAnimatableObject( this, a_pAnimatableObject->GetOwner(), 0 );
 
 		if ( !m_strChildBone.IsEmpty() || !m_strParentBone.IsEmpty() )
-			AAnimatableObjectManager::GetSingleton()->AttachObject( pObject, a_pAnimatableObject, m_strChildBone, m_strParentBone, TVector4::VEC_ZERO, quatRotation, 1.0f );
+			g_pAnimObjManager->AttachObject( pObject, a_pAnimatableObject, m_strChildBone, m_strParentBone, TVector4::VEC_ZERO, quatRotation, 1.0f );
 		else
-			AAnimatableObjectManager::GetSingleton()->AttachObject( pObject, a_pAnimatableObject, 0, 0, TVector4::VEC_ZERO, quatRotation, 1.0f );
+			g_pAnimObjManager->AttachObject( pObject, a_pAnimatableObject, 0, 0, TVector4::VEC_ZERO, quatRotation, 1.0f );
 	}
 
 	m_iBunchCount = iBunchCount;

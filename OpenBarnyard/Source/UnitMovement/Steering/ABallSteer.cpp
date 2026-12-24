@@ -136,7 +136,7 @@ TBOOL ABallSteer::Fly( TFLOAT a_fDeltaTime )
 
 		fDistance = fDeltaTime * m_fSpeed;
 
-		if ( !ATerrainInterface::GetSingleton()->CollideSweptSphere( m_vecPosition, m_pTraits->m_fRadius, m_vecMoveDirection, fDistance, vecNormal, 0.0f, fStepHeight, fPenetration, IGNORE_GROUPS ) )
+		if ( !g_pTerrain->CollideSweptSphere( m_vecPosition, m_pTraits->m_fRadius, m_vecMoveDirection, fDistance, vecNormal, 0.0f, fStepHeight, fPenetration, IGNORE_GROUPS ) )
 		{
 			// Nothing in the way
 			TVector4 vecMove;
@@ -164,7 +164,7 @@ TBOOL ABallSteer::Fly( TFLOAT a_fDeltaTime )
 				TFLOAT   fGroundDistance = a_fDeltaTime * m_fSpeed;
 				TVector4 vecGroundNormal;
 
-				if ( ATerrainInterface::GetSingleton()->CollideSweptSphere( m_vecPosition, m_pTraits->m_fRadius, m_vecMoveDirection, fGroundDistance, vecGroundNormal, 0.0f, fStepHeight, fPenetration, IGNORE_GROUPS | TCollisionCommon::TOSHICGROUPFLAG_NOFRICTION ) &&
+				if ( g_pTerrain->CollideSweptSphere( m_vecPosition, m_pTraits->m_fRadius, m_vecMoveDirection, fGroundDistance, vecGroundNormal, 0.0f, fStepHeight, fPenetration, IGNORE_GROUPS | TCollisionCommon::TOSHICGROUPFLAG_NOFRICTION ) &&
 				     fGroundDistance <= fDistance )
 				{
 					ASoundManager::GetSingleton()->PlayCueAtPositionEx( soundbank::GOLF_HIT_GROUND, m_vecPosition, fVolume, TFALSE, 0.0f, -1 );
@@ -248,7 +248,7 @@ TBOOL ABallSteer::Roll( TFLOAT a_fDeltaTime )
 	TFLOAT   fStepHeight;
 	TFLOAT   fPenetration;
 
-	if ( !ATerrainInterface::GetSingleton()->CollideSweptSphere( m_vecPosition, m_pTraits->m_fRadius, TVector4::VEC_POSY, fDistance, vecNormal, 0.0f, fStepHeight, fPenetration, IGNORE_GROUPS ) )
+	if ( !g_pTerrain->CollideSweptSphere( m_vecPosition, m_pTraits->m_fRadius, TVector4::VEC_POSY, fDistance, vecNormal, 0.0f, fStepHeight, fPenetration, IGNORE_GROUPS ) )
 	{
 		// Nothing below, fall
 		m_eState = STATE_FLYING;
@@ -300,7 +300,7 @@ TBOOL ABallSteer::Roll( TFLOAT a_fDeltaTime )
 
 	fDistance = m_fSpeed * a_fDeltaTime;
 
-	if ( ATerrainInterface::GetSingleton()->CollideSweptSphere( m_vecPosition, m_pTraits->m_fRadius, m_vecMoveDirection, fDistance, vecNormal, 0.0f, fStepHeight, fPenetration, IGNORE_GROUPS ) )
+	if ( g_pTerrain->CollideSweptSphere( m_vecPosition, m_pTraits->m_fRadius, m_vecMoveDirection, fDistance, vecNormal, 0.0f, fStepHeight, fPenetration, IGNORE_GROUPS ) )
 	{
 		// Hit something
 		m_eState = STATE_FLYING;
@@ -323,7 +323,7 @@ void ABallSteer::PushOutOfTerrain()
 	if ( !ATerrainInterface::IsSingletonCreated() )
 		return;
 
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 	TFLOAT             fRadius  = m_pTraits->m_fRadius;
 
 	if ( m_bPushOutIteratively )

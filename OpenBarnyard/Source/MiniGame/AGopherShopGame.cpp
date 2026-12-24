@@ -543,7 +543,7 @@ void AGopherShopGame::OnInsertion()
 	// The camera looks at the gopher
 	ACameraManager::GetSingleton()->DetachCameraHelpers();
 
-	ATerrainInterface* pTerrain  = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain  = g_pTerrain;
 	TVector4           vecCamera = pTerrain->GetLocatorPos( "camera" );
 	pTerrain->GetLocatorPos( "gopher" );
 
@@ -622,7 +622,7 @@ void AGopherShopGame::OnRemoval()
 			delete m_apOwned[ i ];
 	}
 
-	AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_pGopher );
+	g_pAnimObjManager->DestroyAnimatableObject( m_pGopher );
 
 	ASkyDome* pSkyDome = ARenderer::GetSingleton()->GetSkyDome();
 	pSkyDome->SetFlags( pSkyDome->GetFlags() | ASkyDome::FLAGS_RENDER );
@@ -673,9 +673,9 @@ void AGopherShopGame::InitCategories()
 void AGopherShopGame::CreateGopher()
 {
 	TQuaternion quatRotation;
-	ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( "gopher", m_vecGopherPos, quatRotation );
+	g_pTerrain->GetLocatorPosAndRot( "gopher", m_vecGopherPos, quatRotation );
 
-	AAnimatableObjectManager* pManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pManager = g_pAnimObjManager;
 	m_pGopher                          = pManager->CreateAnimatableObject( pManager->FindType( TPS8( gopher_gs_anims ) ), TNULL, 0 );
 	m_pGopher->SetSkeletonUpdating( TTRUE, TTRUE );
 	m_pGopher->SetVisible( TTRUE );

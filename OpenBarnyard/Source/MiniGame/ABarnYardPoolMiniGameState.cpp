@@ -619,7 +619,7 @@ void ABarnYardPoolMiniGameState::CreateProps()
 
 	m_bPropsCreated = TTRUE;
 
-	AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 
 	AAnimatableObjectType* apTypes[ NUM_PROPS ];
 	apTypes[ 0 ] = pObjectManager->FindType( TPS8( pool_fish ) );
@@ -629,7 +629,7 @@ void ABarnYardPoolMiniGameState::CreateProps()
 
 	TMatrix44 aTransforms[ NUM_PROPS ];
 
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 	pTerrain->GetLocatorTransform( "pool_fish", aTransforms[ 0 ] );
 	pTerrain->GetLocatorTransform( "pool_float", aTransforms[ 1 ] );
 	pTerrain->GetLocatorTransform( "pool_oarlock_left", aTransforms[ 2 ] );
@@ -654,7 +654,7 @@ void ABarnYardPoolMiniGameState::DestroyProps()
 
 	m_bPropsCreated = TFALSE;
 
-	AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 
 	for ( TINT i = 0; i < NUM_PROPS; i++ )
 		pObjectManager->DestroyAnimatableObject( m_aProps[ i ].pObject );

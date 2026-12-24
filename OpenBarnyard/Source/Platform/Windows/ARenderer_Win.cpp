@@ -603,7 +603,7 @@ void ARenderer::RenderMainScene( TFLOAT a_fDeltaTime )
 			m_AnimationUpdateStartEmitter.Throw( &bStartFlag );
 
 			g_pModelRepos->Update( a_fDeltaTime );
-			AAnimatableObjectManager::GetSingleton()->UpdateAttachedObjects( a_fDeltaTime );
+			g_pAnimObjManager->UpdateAttachedObjects( a_fDeltaTime );
 
 			TBOOL bEndFlag;
 			m_AnimationUpdateEndEmitter.Throw( &bEndFlag );
@@ -632,9 +632,9 @@ void ARenderer::RenderMainScene( TFLOAT a_fDeltaTime )
 		g_pModelRepos->RenderModels( AModelRepos::RENDERMASK_NORMAL );
 
 		// Terrain, gates, trees, instances and regrowth
-		if ( ATerrainInterface::GetSingleton() )
+		if ( g_pTerrain )
 		{
-			ATerrainInterface::GetSingleton()->Render();
+			g_pTerrain->Render();
 
 			if ( AGateManager::IsSingletonCreated() )
 				AGateManager::GetSingleton()->Render();
@@ -669,8 +669,8 @@ void ARenderer::RenderMainScene( TFLOAT a_fDeltaTime )
 		if ( AHintManager::IsSingletonCreated() )
 			AHintManager::GetSingleton()->PostRender( a_fDeltaTime );
 
-		if ( ATerrainInterface::GetSingleton() )
-			ATerrainInterface::GetSingleton()->RenderGlowModels();
+		if ( g_pTerrain )
+			g_pTerrain->RenderGlowModels();
 
 #ifdef AWORLDDEBUGDRAW
 		// Development: the world debug drawing, with the depth of the scene

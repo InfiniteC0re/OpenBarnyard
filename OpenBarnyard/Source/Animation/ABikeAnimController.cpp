@@ -232,7 +232,7 @@ void ABikeAnimController::UpdateBikeAnimations( TFLOAT a_fDeltaTime )
 	if ( m_pAnimatableObject->GetModelInstance()->GetBoneID( TPS8( ch_bikeaxl_1 ) ) != -1 )
 		return;
 
-	AAnimatableObject* pBike = AAnimatableObjectManager::GetSingleton()->GetAttachedObjectByBoneName( m_pAnimatableObject, TPS8( body_loc ), 0 );
+	AAnimatableObject* pBike = g_pAnimObjManager->GetAttachedObjectByBoneName( m_pAnimatableObject, TPS8( body_loc ), 0 );
 
 	if ( !pBike )
 		return;

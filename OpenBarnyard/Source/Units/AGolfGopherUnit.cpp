@@ -136,7 +136,7 @@ TBOOL AGolfGopherUnit::Create( AUnitTransform* a_pTransform )
 	m_eFlags |= FLAGS_AI_ENABLED;
 	m_eFlags |= FLAGS_THINK_ENABLED;
 
-	AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 
 	AAnimatableObjectType* apSodTypes[ 3 ];
 	apSodTypes[ 0 ] = pObjectManager->FindType( TPS8( sod_1 ) );
@@ -187,7 +187,7 @@ TBOOL AGolfGopherUnit::Create( AUnitTransform* a_pTransform )
 // $Barnyard: FUNCTION 00418400
 void AGolfGopherUnit::OnDestroy()
 {
-	AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 
 	for ( TINT i = 0; i < NUM_TRAIL_OBJECTS; i++ )
 		pObjectManager->DestroyAnimatableObject( m_apTrail[ i ] );

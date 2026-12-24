@@ -15,7 +15,7 @@ TOSHI_NAMESPACE_USING
 // $Barnyard: FUNCTION 00550a60
 TBOOL AInteriorGoal::UpdateHeight()
 {
-	if ( ATerrainInterface::GetSingleton() )
+	if ( g_pTerrain )
 	{
 		Toshi::TVector4 vecPosition( m_fPositionX, 0.0f, m_fPositionZ, 1.0f );
 		m_pNetwork->ResolvePointHeight( m_iAreaIndex, vecPosition, 0 );

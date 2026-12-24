@@ -86,7 +86,7 @@ ABarnRewardState::~ABarnRewardState()
 
 	if ( m_pObject )
 	{
-		AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_pObject );
+		g_pAnimObjManager->DestroyAnimatableObject( m_pObject );
 		m_pObject = TNULL;
 	}
 }
@@ -242,7 +242,7 @@ void ABarnRewardState::OnInsertion()
 
 		if ( pModelData )
 		{
-			AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+			AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 			m_pObject                                = pObjectManager->CreateAnimatableObject( pObjectManager->FindType( pModelData->GetModelName( 0 ) ), TNULL, 0 );
 
 			if ( m_pObject )

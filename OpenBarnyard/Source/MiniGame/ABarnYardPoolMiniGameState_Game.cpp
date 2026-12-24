@@ -67,7 +67,7 @@ void ABarnYardPoolMiniGameState::ResetGame()
 	m_eBallsState      = BALLSSTATE_MOVING;
 	m_iUnkE40          = 0;
 
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 
 	TVector4    vTable;
 	TVector4    vBlack;

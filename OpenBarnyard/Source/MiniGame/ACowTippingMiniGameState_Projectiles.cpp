@@ -1323,7 +1323,7 @@ TBOOL ACowTippingMiniGameState::UpdateProjectile( Projectile* a_pProjectile, TFL
 		TFLOAT fHeight   = m_fProjectileCeilingHeight;
 		TFLOAT fDistance = fHeight;
 
-		if ( ATerrainInterface::GetSingleton()->CollideRay( vNewPosition, TVector4::VEC_POSY, fDistance, TCollisionCommon::TOSHICGROUPFLAG( 0 ), TFALSE ) )
+		if ( g_pTerrain->CollideRay( vNewPosition, TVector4::VEC_POSY, fDistance, TCollisionCommon::TOSHICGROUPFLAG( 0 ), TFALSE ) )
 			vNewPosition.y -= fHeight - fDistance;
 	}
 
@@ -1341,7 +1341,7 @@ TBOOL ACowTippingMiniGameState::UpdateProjectile( Projectile* a_pProjectile, TFL
 	TVector3 vShadowRotation;
 	TVector4 vShadowNormal;
 
-	return ATerrainInterface::GetSingleton()->GetGroundShadowInfo( vNewPosition, -0.1f, vShadowPosition, iShadowAlpha, vShadowRotation, vShadowNormal, 0.5f, 100.0f, TCollisionCommon::TOSHICGROUPFLAG( 0 ) );
+	return g_pTerrain->GetGroundShadowInfo( vNewPosition, -0.1f, vShadowPosition, iShadowAlpha, vShadowRotation, vShadowNormal, 0.5f, 100.0f, TCollisionCommon::TOSHICGROUPFLAG( 0 ) );
 }
 
 // The enemy was hit: it stops and walks away (to the goal from GetEnemyRetreatPosition), or SendUnitBackToStart if it's carrying something
@@ -1350,7 +1350,7 @@ void ACowTippingMiniGameState::MakeEnemyRetreat( Enemy* a_pEnemy )
 {
 	AAnimatedUnit* pUnit = a_pEnemy->pUnit;
 
-	if ( m_iCarryBone == -1 || !AAnimatableObjectManager::GetSingleton()->GetAttachedObject( pUnit->GetAnimatableObject(), m_iCarryBone, 0 ) )
+	if ( m_iCarryBone == -1 || !g_pAnimObjManager->GetAttachedObject( pUnit->GetAnimatableObject(), m_iCarryBone, 0 ) )
 	{
 		ASteer* pSteer = pUnit->GetSteer();
 		pSteer->SetInteracting( 0 );

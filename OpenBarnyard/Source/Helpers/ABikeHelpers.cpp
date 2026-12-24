@@ -236,7 +236,7 @@ void SetupFallingCow( AUnit* a_pUnit, const TVector4& a_rcVelocity, const TVecto
 void AttachBikeModel( AUnit* a_pUnit, TINT a_iBikeType )
 {
 	AAnimatableObject*        pRiderObject = TSTATICCAST( AAnimatedUnit, a_pUnit )->GetAnimatableObject();
-	AAnimatableObjectManager* pManager     = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pManager     = g_pAnimObjManager;
 	AAnimatableObjectType*    pType;
 
 	switch ( a_iBikeType )
@@ -338,7 +338,7 @@ void PlaceBikeAndRider( AUnit* a_pPlayerBike, AUnit* a_pRider, AUnit* a_pBike, T
 	pBikeCollision->SetType( pBikeCollision->GetType() & ~ACollisionObject::TYPE_IGNORED );
 
 	// The bike where the bike model of the cow riding it is
-	AAnimatableObject* pBikeModelObject = AAnimatableObjectManager::GetSingleton()->GetAttachedObjectByBoneName( pPlayerBikeObject, TPS8( body_loc ), 0 );
+	AAnimatableObject* pBikeModelObject = g_pAnimObjManager->GetAttachedObjectByBoneName( pPlayerBikeObject, TPS8( body_loc ), 0 );
 	pBikeModelObject->UpdateAttachmentTransform();
 	AModelInstance* pBikeModel = pBikeModelObject->GetModelInstance();
 
@@ -423,7 +423,7 @@ void PlaceBikeAndRider( TRef<AUnitProxy> a_pPlayerBike, TRef<AUnitProxy> a_pRide
 // $Barnyard: FUNCTION 00526cc0
 void MoveAttachedObjects( AAnimatableObject* a_pFrom, AAnimatableObject* a_pTo, const TPString8& a_rcBone )
 {
-	AAnimatableObjectManager* pManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pManager = g_pAnimObjManager;
 
 	for ( AAnimatableObject* pObject = pManager->GetAttachedObjectByBoneName( a_pFrom, a_rcBone, 0 ); pObject; pObject = pManager->GetAttachedObjectByBoneName( a_pFrom, a_rcBone, 0 ) )
 	{
@@ -442,7 +442,7 @@ void MoveAttachedObjects( AAnimatableObject* a_pFrom, AAnimatableObject* a_pTo, 
 AGlowViewport::GlowObject* CreateHeadlightGlow( AUnit* a_pUnit )
 {
 	AAnimatableObject* pRiderObject = TSTATICCAST( AAnimatedUnit, a_pUnit )->GetAnimatableObject();
-	AAnimatableObject* pBikeObject  = AAnimatableObjectManager::GetSingleton()->GetAttachedObjectByBoneName( pRiderObject, TPS8( body_loc ), 0 );
+	AAnimatableObject* pBikeObject  = g_pAnimObjManager->GetAttachedObjectByBoneName( pRiderObject, TPS8( body_loc ), 0 );
 
 	pRiderObject->GetModelInstance()->SetReceivesLight( TFALSE );
 	pBikeObject->GetModelInstance()->SetReceivesLight( TFALSE );

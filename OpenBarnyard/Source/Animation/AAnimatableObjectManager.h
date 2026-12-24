@@ -106,3 +106,5 @@ private:
 	Toshi::TTRB*                          m_pAnimSoundBPsTRB;
 	ASoundBreakpointsTable*               m_pSoundBreakpoints;
 };
+
+TSINGLETON_DECLARE_ALIAS( AAnimatableObjectManager, AnimObjManager );

@@ -79,7 +79,7 @@ TBOOL AProjectileItemSteer::Update( TFLOAT a_fDeltaTime )
 	if ( m_fTime > m_fLifeTime )
 		m_eState = STATE_TIMEDOUT;
 
-	TBOOL bHit = ATerrainInterface::GetSingleton()->CollideRay( m_vecPosition, vecMoveDir, fDistance, TNULL, m_eIgnoreGroups, TFALSE );
+	TBOOL bHit = g_pTerrain->CollideRay( m_vecPosition, vecMoveDir, fDistance, TNULL, m_eIgnoreGroups, TFALSE );
 
 	TVector4 vecMove;
 	vecMove.Multiply( vecMoveDir, fDistance );
@@ -102,7 +102,7 @@ TVector4 AProjectileItemSteer::GetLandingNormal( TVector4 a_vecPosition, TVector
 	TVector4 vecSphere( a_vecPosition.x, a_vecPosition.y, a_vecPosition.z, 0.5f );
 
 	ACollisionModelRayHitList oHitList;
-	ATerrainInterface::GetSingleton()->CollideSphere( vecSphere, &oHitList, -1, 0 );
+	g_pTerrain->CollideSphere( vecSphere, &oHitList, -1, 0 );
 
 	TVector4 vecNormal = TVector4::VEC_ZERO;
 

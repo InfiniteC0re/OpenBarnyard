@@ -245,7 +245,7 @@ void ABeeSwarm::Reset()
 	vDirection.y = 0.0f;
 	vDirection.Normalise();
 
-	vPosition.y = ATerrainInterface::GetSingleton()->GetGroundHeight( vPosition, TCollisionCommon::TOSHICGROUPFLAG_NONE );
+	vPosition.y = g_pTerrain->GetGroundHeight( vPosition, TCollisionCommon::TOSHICGROUPFLAG_NONE );
 
 	GetSteer()->SetPosition( vPosition );
 	GetSteer()->SetDirection( vDirection );
@@ -330,7 +330,7 @@ void ABeeSwarm::SetState( STATE a_eState )
 			GetSteer()->CopyPosition( vPosition );
 			m_fPatrolProgress = m_pPatrol->FindClosestProgress( vPosition, 100.0f );
 			m_pPatrol->GetPosition( m_fPatrolProgress, m_vFlowerBed );
-			m_vFlowerBed.y = ATerrainInterface::GetSingleton()->GetGroundHeight( m_vFlowerBed, TCollisionCommon::TOSHICGROUPFLAG_NONE );
+			m_vFlowerBed.y = g_pTerrain->GetGroundHeight( m_vFlowerBed, TCollisionCommon::TOSHICGROUPFLAG_NONE );
 
 			if ( GetSteer()->GetClass()->IsA( &TGetClass( AInteriorSteer ) ) == TTRUE )
 			{
@@ -562,7 +562,7 @@ void ABeeSwarm::UpdatePatrol( TFLOAT a_fDeltaTime )
 	vDirection.y = 0.0f;
 	vDirection.Normalise();
 
-	TFLOAT fGroundHeight = ATerrainInterface::GetSingleton()->GetGroundHeight( vPosition, TCollisionCommon::TOSHICGROUPFLAG_NONE );
+	TFLOAT fGroundHeight = g_pTerrain->GetGroundHeight( vPosition, TCollisionCommon::TOSHICGROUPFLAG_NONE );
 	vPosition.y          = TMath::LERP( vPosition.y, fGroundHeight, a_fDeltaTime );
 	GetSteer()->SetPosition( vPosition );
 

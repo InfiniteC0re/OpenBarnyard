@@ -326,7 +326,7 @@ TBOOL ANamedAnimation::Create( const PBProperties* a_pProperties, TSkeleton* a_p
 		a_pProperties->GetParentProperties()->GetParentProperties()->GetOptionalPropertyValue( strModelName, TPS8( Model ) );
 
 		// Allocate space to store breakpoints
-		TINT iNumSoundBreakpoints = AAnimatableObjectManager::GetSingleton()->FindNumAnimationSoundBreakpoints( strModelName, this );
+		TINT iNumSoundBreakpoints = g_pAnimObjManager->FindNumAnimationSoundBreakpoints( strModelName, this );
 		m_vecBreakpoints.AccessContainer()->Reserve( iNumBreakpoints + iNumSoundBreakpoints + 4 );
 
 		// Read breakpoints stored in the properties

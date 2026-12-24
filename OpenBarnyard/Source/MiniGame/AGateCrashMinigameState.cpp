@@ -247,7 +247,7 @@ void AGateCrashMinigameState::OnInsertion()
 	m_iNumKOs     = 0;
 	m_iNumPlayers = m_iNumPlayers + iNumAIs;
 	m_iNumAlive   = m_iNumPlayers;
-	m_vPipePos    = ATerrainInterface::GetSingleton()->GetLocatorPos( "CB_pipe" );
+	m_vPipePos    = g_pTerrain->GetLocatorPos( "CB_pipe" );
 
 	for ( TINT i = 0; i < m_iNumPlayers; i++ )
 	{
@@ -281,7 +281,7 @@ void AGateCrashMinigameState::OnInsertion()
 		strLocator.Format( "CB_player%d", i + 1 );
 
 		TQuaternion quatLocator;
-		ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( strLocator, rSlot.vPosition, quatLocator );
+		g_pTerrain->GetLocatorPosAndRot( strLocator, rSlot.vPosition, quatLocator );
 		pUnit->GetSteer()->SetPosition( rSlot.vPosition );
 
 		// NOTE: retail hands the locator rotation to SetDirection as is; the direction is set again below
@@ -346,13 +346,13 @@ void AGateCrashMinigameState::OnInsertion()
 		CreateCharityActors( TFALSE );
 
 		TVector4 vEveretPos( 21.5f, -1.8f, 23.5f, 1.0f );
-		vEveretPos.y = ATerrainInterface::GetSingleton()->GetGroundHeight( vEveretPos, 0 );
+		vEveretPos.y = g_pTerrain->GetGroundHeight( vEveretPos, 0 );
 
 		TVector4 vEveretDir( m_oGame.aSlots[ 0 ].vPosition.x - vEveretPos.x, 0.0f, m_oGame.aSlots[ 0 ].vPosition.z - vEveretPos.z, m_oGame.aSlots[ 0 ].vPosition.w );
 		vEveretDir.Normalise();
 
 		TVector4 vDaisyPos( 20.0f, -1.8f, 23.5f, 1.0f );
-		vDaisyPos.y = ATerrainInterface::GetSingleton()->GetGroundHeight( vDaisyPos, 0 );
+		vDaisyPos.y = g_pTerrain->GetGroundHeight( vDaisyPos, 0 );
 
 		TVector4 vDaisyDir( m_oGame.aSlots[ 0 ].vPosition.x - vDaisyPos.x, 0.0f, m_oGame.aSlots[ 0 ].vPosition.z - vDaisyPos.z, m_oGame.aSlots[ 0 ].vPosition.w );
 		vDaisyDir.Normalise();
@@ -390,18 +390,18 @@ void AGateCrashMinigameState::OnInsertion()
 
 	if ( m_bCharityVariant )
 	{
-		AAnimatableObjectType* pBuckType = AAnimatableObjectManager::GetSingleton()->FindType( TPS8( barnbuck ) );
+		AAnimatableObjectType* pBuckType = g_pAnimObjManager->FindType( TPS8( barnbuck ) );
 
 		for ( TINT i = 0; i < NUM_CROWD; i++ )
 		{
-			m_apCrowd[ i ] = AAnimatableObjectManager::GetSingleton()->CreateAnimatableObject( pBuckType, TNULL, 0 );
+			m_apCrowd[ i ] = g_pAnimObjManager->CreateAnimatableObject( pBuckType, TNULL, 0 );
 			m_apCrowd[ i ]->SetSkeletonUpdating( TFALSE, TTRUE );
 			m_afCrowdTimers[ i ] = 0.0f;
 		}
 
 		for ( TINT i = 0; i < NUM_POSTS; i++ )
 		{
-			m_apPosts[ i ] = AAnimatableObjectManager::GetSingleton()->CreateAnimatableObject( pBuckType, TNULL, 0 );
+			m_apPosts[ i ] = g_pAnimObjManager->CreateAnimatableObject( pBuckType, TNULL, 0 );
 			m_apPosts[ i ]->SetSkeletonUpdating( TFALSE, TTRUE );
 		}
 
@@ -416,12 +416,12 @@ void AGateCrashMinigameState::OnInsertion()
 
 	for ( TINT i = 0; i < NUM_SPECTATORS; i++ )
 	{
-		AAnimatableObjectType* pType = AAnimatableObjectManager::GetSingleton()->FindType( *apSpectatorTypes[ i ] );
-		m_apSpectators[ i ]          = AAnimatableObjectManager::GetSingleton()->CreateAnimatableObject( pType, TNULL, 0 );
+		AAnimatableObjectType* pType = g_pAnimObjManager->FindType( *apSpectatorTypes[ i ] );
+		m_apSpectators[ i ]          = g_pAnimObjManager->CreateAnimatableObject( pType, TNULL, 0 );
 
 		TVector4    vPosition;
 		TQuaternion quatRotation;
-		ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( apSpectatorLocators[ i ], vPosition, quatRotation );
+		g_pTerrain->GetLocatorPosAndRot( apSpectatorLocators[ i ], vPosition, quatRotation );
 
 		// NOTE: retail hands the locator rotation to AModelInstance::SetTransform as the direction
 		m_apSpectators[ i ]->GetModelInstance()->SetTransform( vPosition, *TREINTERPRETCAST( TVector4*, &quatRotation ) );
@@ -459,7 +459,7 @@ void AGateCrashMinigameState::OnRemoval()
 
 	m_oScorePopup.Destroy();
 
-	AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 
 	for ( TINT i = 0; i < NUM_SPECTATORS; i++ )
 		pAnimObjManager->DestroyAnimatableObject( m_apSpectators[ i ] );
@@ -1328,7 +1328,7 @@ TBOOL __stdcall AGateCrashMinigameState::OnServeFinished( AGateCrashMinigameStat
 // $Barnyard: FUNCTION 0046e250
 void AGateCrashMinigameState::BuildGatePipe( TINT a_iNumSegments )
 {
-	AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 	AAnimatableObjectType*    pPipeType       = pAnimObjManager->FindType( TPS8( gcpipe ) );
 
 	TMatrix44 mPosition = TMatrix44::IDENTITY;

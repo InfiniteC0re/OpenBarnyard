@@ -934,7 +934,7 @@ void AInstanceManager::FillRenderList_Visible( const Toshi::T2SList<StaticInstan
 	//-----------------------------------------------------------------------------
 
 	// Get terrain related objects
-	ATerrainInterface* pTerrainInterface = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrainInterface = g_pTerrain;
 	ATerrainVIS*       pTerrainVIS       = pTerrainInterface->GetVIS();
 	TINT               iNumSections      = pTerrainVIS->GetNumSections();
 	ATerrainSection*   pCurrentSection   = &pTerrainVIS->GetSections()[ pTerrainInterface->GetSectionID() ];
@@ -1137,7 +1137,7 @@ TINT AInstanceManager::GetCullVISRanges( TUINT* a_pOutRanges, TINT a_iMaxRanges 
 
 TINT AInstanceManager::GetTerrainVISRanges( TUINT* a_pOutRanges, TINT a_iMaxRanges )
 {
-	ATerrainInterface*   pTerrainInterface = ATerrainInterface::GetSingleton();
+	ATerrainInterface*   pTerrainInterface = g_pTerrain;
 	ATerrainVIS*         pTerrainVIS       = pTerrainInterface->GetVIS();
 	ATerrainLocatorList* pLocatorList      = pTerrainInterface->GetLocatorList();
 

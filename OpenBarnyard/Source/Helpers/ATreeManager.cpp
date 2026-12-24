@@ -686,7 +686,7 @@ void ATreeManager::Render()
 		m_pRenderData[ i ] = 0;
 
 	// Get terrain related objects
-	ATerrainInterface* pTerrainInterface = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrainInterface = g_pTerrain;
 	ATerrainVIS*       pTerrainVIS       = pTerrainInterface->GetVIS();
 	TINT               iNumSections      = pTerrainVIS->GetNumSections();
 	ATerrainSection*   pCurrentSection   = &pTerrainVIS->GetSections()[ pTerrainInterface->GetSectionID() ];

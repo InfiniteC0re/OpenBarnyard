@@ -208,7 +208,7 @@ TPString8 ANPCBehaviourComponent::GetQuestLocationName()
 	AUnit* pUnit = GetOwner();
 
 	// NOTE: retail reads the names of the locators through the collision world (0x00796300, ATerrainInterface::GetLocatorList)
-	const TCHAR** ppLocatorNames = ATerrainInterface::GetSingleton()->GetLocatorList()->GetHeader()->ppNames;
+	const TCHAR** ppLocatorNames = g_pTerrain->GetLocatorList()->GetHeader()->ppNames;
 
 	AQuestManager* pQuestManager = AQuestManager::GetSingleton();
 	TINT           iTier         = pQuestManager->GetAct();

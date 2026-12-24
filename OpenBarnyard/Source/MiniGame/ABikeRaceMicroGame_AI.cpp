@@ -106,7 +106,7 @@ void ABikeRaceMicroGame::UpdateRubberBand( TINT a_iBiker, TINT a_iOther, TINT a_
 
 			// Would the bike be seen there?
 			// NOTE: retail copies the matrix of the transform object directly
-			TMatrix44 matTransform                                 = TREINTERPRETCAST( const TMatrix44&, ATerrainInterface::GetSingleton()->GetLocatorList()->GetWorldTransform() );
+			TMatrix44 matTransform                                 = TREINTERPRETCAST( const TMatrix44&, g_pTerrain->GetLocatorList()->GetWorldTransform() );
 			matTransform.AsBasisVector4( BASISVECTOR_TRANSLATION ) = vecPosition;
 
 			TVector4 vecSphere;
@@ -530,7 +530,7 @@ void ABikeRaceMicroGame::UpdateRivals( TFLOAT a_fDeltaTime )
 	}
 
 	// Jumps
-	ATerrainLocatorList* pLocatorList = ATerrainInterface::GetSingleton()->GetLocatorList();
+	ATerrainLocatorList* pLocatorList = g_pTerrain->GetLocatorList();
 
 	for ( TINT i = 1; i <= m_pTrack->iNumRivals; i++ )
 	{
@@ -655,7 +655,7 @@ void ABikeRaceMicroGame::UpdatePickups( TFLOAT a_fDeltaTime )
 
 		if ( rCoin.iState == COINSTATE_NOT_GROUNDED )
 		{
-			ATerrainInterface::GetSingleton()->SetToGroundHeightTop( vecPosition, 0 );
+			g_pTerrain->SetToGroundHeightTop( vecPosition, 0 );
 
 			if ( vecPosition.y != 0.0f )
 				rCoin.iState = COINSTATE_GROUNDED;
@@ -725,7 +725,7 @@ void ABikeRaceMicroGame::UpdatePickups( TFLOAT a_fDeltaTime )
 		rBerry.pObject->GetModelInstance()->GetLocalTransform( matBerry );
 		TVector4 vecPosition = matBerry.AsBasisVector4( BASISVECTOR_TRANSLATION );
 
-		ATerrainInterface::GetSingleton()->SetToGroundHeightTop( vecPosition, 0 );
+		g_pTerrain->SetToGroundHeightTop( vecPosition, 0 );
 		vecPosition.y -= 0.5f;
 
 		matBerry.Identity();

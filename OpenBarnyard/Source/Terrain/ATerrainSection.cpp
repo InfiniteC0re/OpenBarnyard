@@ -43,7 +43,7 @@ ATerrainSection* ATerrainSection::FindUnloadedSectionBelow( const Toshi::TVector
 	TVector4 vecOrigin = a_rcPosition;
 	vecOrigin.y -= 200.0f;
 
-	ATerrainInterface*        pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface*        pTerrain = g_pTerrain;
 	ACollisionModelRayHitList oHitList;
 
 	if ( !m_pCollisionModelData->m_oCollisionInstance.CollideRay( vecOrigin, TVector4::VEC_POSY, fMaxDistance, &oHitList, pTerrain->GetSectionRayIgnoreGroups(), TFALSE ) )
@@ -68,7 +68,7 @@ ATerrainSection* ATerrainSection::FindUnloadedSectionBelow( const Toshi::TVector
 // $Barnyard: FUNCTION 005ed310
 void ATerrainSection::LoadCollision()
 {
-	auto pTerrain = ATerrainInterface::GetSingleton();
+	auto pTerrain = g_pTerrain;
 
 	if ( m_szCollisionFilename[ 0 ] != '\0' )
 	{
@@ -103,7 +103,7 @@ void ATerrainSection::LoadModels( ATerrainLODType a_eLODType )
 {
 	TASSERT( a_eLODType == ATerrainLODType_High || a_eLODType == ATerrainLODType_Low );
 
-	auto pTerrain = ATerrainInterface::GetSingleton();
+	auto pTerrain = g_pTerrain;
 
 	if ( !IsLODLoading( a_eLODType ) && !IsLODLoaded( a_eLODType ) )
 	{
@@ -201,7 +201,7 @@ void ATerrainSection::LoadMatlib( ATerrainLODType a_eLODType )
 	}
 
 	auto pBlock     = ppBlocks[ uiAllocAtBlock ];
-	auto pMatlibJob = ATerrainInterface::GetSingleton()->GetFreeMatlibLoaderJob();
+	auto pMatlibJob = g_pTerrain->GetFreeMatlibLoaderJob();
 
 	if ( a_eLODType == ATerrainLODType_High )
 	{
@@ -269,7 +269,7 @@ void ATerrainSection::DestroyLOD( ATerrainLODType a_eLODType )
 {
 	TASSERT( a_eLODType == ATerrainLODType_High || a_eLODType == ATerrainLODType_Low );
 
-	auto pTerrain = ATerrainInterface::GetSingleton();
+	auto pTerrain = g_pTerrain;
 	TINT iNumLODs = GetLODCount( a_eLODType );
 
 	for ( TINT i = 0; i < iNumLODs; i++ )
@@ -458,7 +458,7 @@ void ATerrainSection::ModelNode::Render()
 				pAnimatedMaterial->AddUVOffsetY( 1, -1.0f );
 		}
 
-		ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+		ATerrainInterface* pTerrain = g_pTerrain;
 		AWorldShaderHAL*   pShader  = TSTATICCAST( AWorldShaderHAL, AWorldShader::GetSingleton() );
 
 		if ( m_eFlags & MNF_USE_LIGHTING )
@@ -515,7 +515,7 @@ void ATerrainSection::ForceLoad( ATerrainLODType a_eLODType )
 {
 	if ( !IsLODLoaded( a_eLODType ) )
 	{
-		ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+		ATerrainInterface* pTerrain = g_pTerrain;
 		pTerrain->ForceSection( pTerrain->GetSectionIndex( this ), TFALSE );
 	}
 }

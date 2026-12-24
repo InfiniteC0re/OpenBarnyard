@@ -120,7 +120,7 @@ TBOOL ABallSteer2::Update( TFLOAT a_fDeltaTime )
 	{
 		// It can't move
 		TVector4 vecGround = vecNewPosition;
-		ATerrainInterface::GetSingleton()->SetToGroundHeightTop( vecGround, TCollisionCommon::TOSHICGROUPFLAG_NONE );
+		g_pTerrain->SetToGroundHeightTop( vecGround, TCollisionCommon::TOSHICGROUPFLAG_NONE );
 
 		if ( GetRadius() * 1.5f + vecNewPosition.y > vecGround.y )
 		{
@@ -138,7 +138,7 @@ TBOOL ABallSteer2::Update( TFLOAT a_fDeltaTime )
 			TVector3 vecRotation;
 			TVector4 vecNormal;
 
-			ATerrainInterface::GetSingleton()->GetGroundShadowInfo( m_vecPosition, 0.0f, vecShadowPosition, iAlpha, vecRotation, vecNormal, GetRadius(), GetRadius() * 2, TCollisionCommon::TOSHICGROUPFLAG_NONE );
+			g_pTerrain->GetGroundShadowInfo( m_vecPosition, 0.0f, vecShadowPosition, iAlpha, vecRotation, vecNormal, GetRadius(), GetRadius() * 2, TCollisionCommon::TOSHICGROUPFLAG_NONE );
 			vecNormal.Normalise();
 			SetDirection( vecNormal );
 		}

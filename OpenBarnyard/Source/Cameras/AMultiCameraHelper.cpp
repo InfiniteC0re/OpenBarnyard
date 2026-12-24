@@ -193,7 +193,7 @@ TBOOL AMultiCameraHelper::UpdateCamera( TFLOAT a_fDeltaTime, TBOOL a_bIgnoreOpti
 	TFLOAT   fRayLength = 100.0f;
 	TVector4 vOffset;
 
-	if ( ATerrainInterface::GetSingleton()->CollideRay( vFocus, vRayDirection, fRayLength, uiCollisionGroups, TFALSE ) )
+	if ( g_pTerrain->CollideRay( vFocus, vRayDirection, fRayLength, uiCollisionGroups, TFALSE ) )
 	{
 		vOffset.Multiply( vRayDirection, fRayLength );
 		vFocus.Add( vOffset );
@@ -204,7 +204,7 @@ TBOOL AMultiCameraHelper::UpdateCamera( TFLOAT a_fDeltaTime, TBOOL a_bIgnoreOpti
 		TVector4 vBackDirection;
 		vBackDirection.Multiply( vRayDirection, -1.0f );
 
-		if ( ATerrainInterface::GetSingleton()->CollideRay( vFocus, vBackDirection, fRayLength, uiCollisionGroups, TFALSE ) )
+		if ( g_pTerrain->CollideRay( vFocus, vBackDirection, fRayLength, uiCollisionGroups, TFALSE ) )
 		{
 			vOffset.Multiply( vRayDirection, fRayLength );
 		}

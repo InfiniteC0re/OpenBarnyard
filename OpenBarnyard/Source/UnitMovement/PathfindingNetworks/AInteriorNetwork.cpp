@@ -161,7 +161,7 @@ void AInteriorNetwork::ResolvePointHeight( TINT a_iAreaIndex, Toshi::TVector4& a
 	if ( a_iAreaIndex == -1 )
 	{
 		// ATerrainInterface::SetToGroundHeightBottom (thunk)
-		a_rPoint.y = ATerrainInterface::GetSingleton()->GetGroundHeightBottom( a_rPoint.x, a_rPoint.z, eIgnoreGroups );
+		a_rPoint.y = g_pTerrain->GetGroundHeightBottom( a_rPoint.x, a_rPoint.z, eIgnoreGroups );
 	}
 	else if ( m_bSetHeightFromEnv )
 	{
@@ -181,7 +181,7 @@ void AInteriorNetwork::ResolvePointHeight( TINT a_iAreaIndex, Toshi::TVector4& a
 			else
 			{
 				// ATerrainInterface::SetToGroundHeightBottom (thunk)
-				a_rPoint.y = ATerrainInterface::GetSingleton()->GetGroundHeightBottom( a_rPoint.x, a_rPoint.z, eIgnoreGroups );
+				a_rPoint.y = g_pTerrain->GetGroundHeightBottom( a_rPoint.x, a_rPoint.z, eIgnoreGroups );
 
 				if ( a_rPoint.y <= -39.0f )
 					a_rPoint.y = 0.0f;
@@ -201,7 +201,7 @@ void AInteriorNetwork::ResolvePointHeight( TINT a_iAreaIndex, Toshi::TVector4& a
 			else
 			{
 				// ATerrainInterface::SetToGroundHeightBottom (thunk)
-				a_rPoint.y = ATerrainInterface::GetSingleton()->GetGroundHeightBottom( a_rPoint.x, a_rPoint.z, eIgnoreGroups );
+				a_rPoint.y = g_pTerrain->GetGroundHeightBottom( a_rPoint.x, a_rPoint.z, eIgnoreGroups );
 
 				if ( a_rPoint.y <= -99.0f )
 					a_rPoint.y = 0.0f;
@@ -210,7 +210,7 @@ void AInteriorNetwork::ResolvePointHeight( TINT a_iAreaIndex, Toshi::TVector4& a
 		else if ( HASANYFLAG( rcArea.m_eFlags, AInteriorArea::FLAGS_HEIGHT_FROM_TERRAIN ) )
 		{
 			// ATerrainInterface::SetToGroundHeightBottom (thunk)
-			a_rPoint.y = ATerrainInterface::GetSingleton()->GetGroundHeightBottom( a_rPoint.x, a_rPoint.z, eIgnoreGroups );
+			a_rPoint.y = g_pTerrain->GetGroundHeightBottom( a_rPoint.x, a_rPoint.z, eIgnoreGroups );
 		}
 		else
 		{
@@ -220,7 +220,7 @@ void AInteriorNetwork::ResolvePointHeight( TINT a_iAreaIndex, Toshi::TVector4& a
 	else
 	{
 		// ATerrainInterface::GetGroundHeightTop (thunk)
-		TFLOAT fHeight = ATerrainInterface::GetSingleton()->GetGroundHeightTop( a_rPoint.x, a_rPoint.z, eIgnoreGroups );
+		TFLOAT fHeight = g_pTerrain->GetGroundHeightTop( a_rPoint.x, a_rPoint.z, eIgnoreGroups );
 
 		if ( fHeight < a_rPoint.y )
 			a_rPoint.y = fHeight;

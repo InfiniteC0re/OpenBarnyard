@@ -1305,7 +1305,7 @@ void ABikePhysicsCameraHelper::FadeCloseRaceBikes( const TVector4& a_rcCameraPos
 void ABikePhysicsCameraHelper::SetBikeOpacity( AUnit* a_pUnit, TFLOAT a_fOpacity )
 {
 	AAnimatedUnit*     pUnit = TSTATICCAST( AAnimatedUnit, a_pUnit );
-	AAnimatableObject* pBike = AAnimatableObjectManager::GetSingleton()->GetAttachedObjectByBoneName( pUnit->GetAnimatableObject(), TPS8( body_loc ), 0 );
+	AAnimatableObject* pBike = g_pAnimObjManager->GetAttachedObjectByBoneName( pUnit->GetAnimatableObject(), TPS8( body_loc ), 0 );
 
 	TMath::Clip( a_fOpacity, 0.0f, 1.0f );
 

@@ -348,7 +348,7 @@ void AGolfMinigameState::UpdateGophers( TFLOAT a_fDeltaTime )
 
 				pBall->SetVisible( TTRUE );
 				rBallOwner.pBallModel->SetSkeletonUpdating( TFALSE, TTRUE );
-				AAnimatableObjectManager::GetSingleton()->DetachObject( rBallOwner.pBallModel, pGopherObject );
+				g_pAnimObjManager->DetachObject( rBallOwner.pBallModel, pGopherObject );
 
 				// NOTE: iHeldBall is kept, so the gopher doesn't pick the ball up again until it's away
 				rBallOwner.iBallState = BALLSTATE_ON_COURSE;
@@ -395,7 +395,7 @@ void AGolfMinigameState::CollectBucks()
 // The gophers pick the balls up, the balls hit the obstacles and the water, get holed
 void AGolfMinigameState::UpdateBalls()
 {
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 
 	for ( TINT i = 0; i < m_iNumPlayers; i++ )
 	{
@@ -474,7 +474,7 @@ void AGolfMinigameState::UpdateBalls()
 			pGopher->GetAnimatableObject()->PlayAnimation( TPS8( pickup ) );
 			pBall->SetVisible( TFALSE );
 
-			AAnimatableObjectManager::GetSingleton()->AttachObject( rPlayer.pBallModel, pGopher->GetAnimatableObject(), TPString8(), TPS8( cb_llocator ), TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
+			g_pAnimObjManager->AttachObject( rPlayer.pBallModel, pGopher->GetAnimatableObject(), TPString8(), TPS8( cb_llocator ), TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
 			rPlayer.pBallModel->SetSkeletonUpdating( TTRUE, TTRUE );
 			rPlayer.iBallState = BALLSTATE_HELD;
 
@@ -671,7 +671,7 @@ void AGolfMinigameState::UpdateBalls()
 				pBallModel->SetSkeletonUpdating( TFALSE, TTRUE );
 
 				AAnimatableObject* pGopherObject = pGopher->GetAnimatableObject();
-				AAnimatableObjectManager::GetSingleton()->DetachObject( pBallModel, pGopherObject );
+				g_pAnimObjManager->DetachObject( pBallModel, pGopherObject );
 				pGopherObject->PlayAnimation( TPS8( inground_dive ) );
 				rPlayer.iHeldBall = -1;
 			}
@@ -742,7 +742,7 @@ void AGolfMinigameState::UpdateBallSaves()
 			// It was in the water
 			TVector4 vPosition;
 			pModelInstance->GetPosition( vPosition );
-			ATerrainInterface::GetSingleton()->SetToGroundHeightBottom( vPosition, TCollisionCommon::TOSHICGROUPFLAG_CAMERA );
+			g_pTerrain->SetToGroundHeightBottom( vPosition, TCollisionCommon::TOSHICGROUPFLAG_CAMERA );
 
 			AParticleEffectManager::GetSingleton()->PlayEffect( m_iWaterSplashAEffect, vPosition, TVector4::VEC_NEGY );
 			AParticleEffectManager::GetSingleton()->PlayEffect( m_iWaterSplashBEffect, vPosition, TVector4::VEC_NEGY );
@@ -778,7 +778,7 @@ void AGolfMinigameState::UpdateBall( TFLOAT a_fDeltaTime )
 
 		if ( rPlayer.fWaterTime > 2.0f )
 		{
-			ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+			ATerrainInterface* pTerrain = g_pTerrain;
 
 			if ( pTerrain->GetRayHitDistance( rPlayer.vBallPosition, rPlayer.vBallVelocity, 100.0f, IGNORE_DRIFT, TFALSE ) >= 2.0f )
 			{
@@ -819,7 +819,7 @@ void AGolfMinigameState::UpdateBall( TFLOAT a_fDeltaTime )
 
 		if ( bRipple )
 		{
-			ATerrainInterface::GetSingleton()->SetToGroundHeightBottom( rPlayer.vBallPosition, TCollisionCommon::TOSHICGROUPFLAG_CAMERA );
+			g_pTerrain->SetToGroundHeightBottom( rPlayer.vBallPosition, TCollisionCommon::TOSHICGROUPFLAG_CAMERA );
 			AParticleEffectManager::GetSingleton()->PlayEffect( m_iWaterRippleEffect, rPlayer.vBallPosition, TVector4::VEC_NEGY );
 		}
 	}
@@ -924,7 +924,7 @@ void AGolfMinigameState::OnHoleFinished( TFLOAT a_fDeltaTime )
 #endif
 
 				AAnimatedUnit*     pGopher  = GetAnimatedUnit( rPlayer.pGopher );
-				ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+				ATerrainInterface* pTerrain = g_pTerrain;
 
 				if ( pTerrain->FindLocator( "gopher_end" ) )
 				{
@@ -945,7 +945,7 @@ void AGolfMinigameState::OnHoleFinished( TFLOAT a_fDeltaTime )
 				{
 					AAnimatableObject* pBallModel = m_aPlayers[ rPlayer.iHeldBall ].pBallModel;
 					pBallModel->SetSkeletonUpdating( TFALSE, TTRUE );
-					AAnimatableObjectManager::GetSingleton()->DetachObject( pBallModel, pGopherObject );
+					g_pAnimObjManager->DetachObject( pBallModel, pGopherObject );
 
 					rPlayer.iGopherState = GOPHERSTATE_FREE;
 					rPlayer.iHeldBall    = -1;
@@ -1093,7 +1093,7 @@ void AGolfMinigameState::LoadHole()
 
 	TRenderInterface::GetSingleton()->BeginEndSceneHAL();
 
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 
 	// The tee
 	strName.Format( "ball_%.2i", iHole );

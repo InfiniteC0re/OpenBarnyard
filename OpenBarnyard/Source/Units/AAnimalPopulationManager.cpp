@@ -1162,7 +1162,7 @@ TBOOL AAnimalPopulationManager::PlaceUnit( AUnit* a_pUnit, SpawnData* a_pSpawn, 
 	}
 	else if ( szLocator && ( a_uiFlags & PLACEFLAGS_LOCATOR ) )
 	{
-		ATerrainLocator* pLocator = ATerrainInterface::GetSingleton()->FindLocator( szLocator );
+		ATerrainLocator* pLocator = g_pTerrain->FindLocator( szLocator );
 
 		if ( pLocator )
 		{
@@ -1457,7 +1457,7 @@ ATerrainLocator* AAnimalPopulationManager::FindQuestLocator( TMatrix44& a_rOutTr
 		return TNULL;
 
 	TCHAR              szLocator[ 64 ];
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 
 	if ( a_iMode == QUESTLOCATOR_CONVERSATION )
 	{
@@ -1533,7 +1533,7 @@ TINT AAnimalPopulationManager::GetCharacterSkin( const TCHAR* a_szType )
 void AAnimalPopulationManager::SetMarkersEnabled( TBOOL a_bEnabled )
 {
 	AModelRepos*              pModelRepos  = AModelRepos::GetSingleton();
-	AAnimatableObjectManager* pAnimManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pAnimManager = g_pAnimObjManager;
 
 	if ( a_bEnabled )
 	{

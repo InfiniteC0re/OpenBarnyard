@@ -1047,7 +1047,7 @@ TBOOL AVehicleManager::CollideBoxSwept( ARigidBody* a_pBody, ARigidBodyCollision
 
 	TBOOL bObjects = ACollisionManager::GetSingleton()->CollideShapeObjects( &a_rBox, &oBoxObject, &oHits, &oObjects, &fRadius, &vNormal, ~a_pBody->m_oMaterial.m_uiCollideTypes ) != TNULL;
 
-	if ( !ATerrainInterface::GetSingleton()->CollideSweptBox( a_rcPrevBox, a_rBox, &oHits, -1, eIgnoreGroups ) && !bObjects )
+	if ( !g_pTerrain->CollideSweptBox( a_rcPrevBox, a_rBox, &oHits, -1, eIgnoreGroups ) && !bObjects )
 		return TFALSE;
 
 	TOBBox oStartBox( a_rcPrevBox );
@@ -1370,7 +1370,7 @@ TBOOL AVehicleManager::CollideRay( const TVector4& a_rcStart, const TVector4& a_
 
 	// Terrain
 	ACollisionModelRayHitList oHits;
-	TBOOL                     bTerrainHit = ATerrainInterface::GetSingleton()->CollideRay( a_rcStart, vDirection, fDistance, &oHits, a_eIgnoreGroups, TTRUE );
+	TBOOL                     bTerrainHit = g_pTerrain->CollideRay( a_rcStart, vDirection, fDistance, &oHits, a_eIgnoreGroups, TTRUE );
 
 	if ( bTerrainHit )
 	{

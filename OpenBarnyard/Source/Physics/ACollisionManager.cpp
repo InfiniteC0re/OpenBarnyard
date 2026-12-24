@@ -230,7 +230,7 @@ TBOOL ACollisionManager::IsObjectCollidable( ACollisionObject* a_pObject, TUINT 
 TBOOL ACollisionManager::CollideRayWithTerrain( AUnit* a_pIgnoreUnit, const ARayData& a_rcRay, TFLOAT& a_rfDistance, TCollisionCommon::TOSHICGROUPFLAG a_eIgnoreGroups )
 {
 	a_rfDistance = a_rcRay.fLength;
-	return ATerrainInterface::GetSingleton()->CollideRay( a_rcRay.vOrigin, a_rcRay.vDirection, a_rfDistance, TNULL, a_eIgnoreGroups, TFALSE );
+	return g_pTerrain->CollideRay( a_rcRay.vOrigin, a_rcRay.vDirection, a_rfDistance, TNULL, a_eIgnoreGroups, TFALSE );
 }
 
 // $Barnyard: FUNCTION 006162e0
@@ -238,7 +238,7 @@ TBOOL ACollisionManager::CollideRayWithTerrain( const ARayData& a_rcRay, TFLOAT*
 {
 	TFLOAT fDistance = a_rcRay.fLength;
 
-	if ( ATerrainInterface::GetSingleton()->CollideRay( a_rcRay.vOrigin, a_rcRay.vDirection, fDistance, TNULL, a_eIgnoreGroups, TFALSE ) )
+	if ( g_pTerrain->CollideRay( a_rcRay.vOrigin, a_rcRay.vDirection, fDistance, TNULL, a_eIgnoreGroups, TFALSE ) )
 	{
 		*a_pOutDistance = fDistance;
 		return TTRUE;
@@ -251,7 +251,7 @@ TBOOL ACollisionManager::CollideRayWithTerrain( const ARayData& a_rcRay, TFLOAT*
 TBOOL ACollisionManager::CollideRay( AUnit* a_pIgnoreUnit, const ARayData& a_rcRay, TFLOAT& a_rfDistance, TCollisionCommon::TOSHICGROUPFLAG a_eIgnoreGroups, TUINT a_eIgnoreTypes )
 {
 	TFLOAT fDistance = a_rcRay.fLength;
-	TBOOL  bHit      = ATerrainInterface::GetSingleton()->CollideRay( a_rcRay.vOrigin, a_rcRay.vDirection, fDistance, TNULL, a_eIgnoreGroups, TFALSE ) != TFALSE;
+	TBOOL  bHit      = g_pTerrain->CollideRay( a_rcRay.vOrigin, a_rcRay.vDirection, fDistance, TNULL, a_eIgnoreGroups, TFALSE ) != TFALSE;
 
 	if ( fDistance > 0.0f )
 	{
@@ -336,7 +336,7 @@ TBOOL ACollisionManager::CollideRayObjects( AUnit* a_pIgnoreUnit, const ARayData
 	TFLOAT fTerrainDistance = a_rcRay.fLength;
 
 	if ( bHit == TTRUE &&
-	     ATerrainInterface::GetSingleton()->CollideRay( a_rcRay.vOrigin, a_rcRay.vDirection, fTerrainDistance, TNULL, a_eIgnoreGroups, TFALSE ) == TTRUE &&
+	     g_pTerrain->CollideRay( a_rcRay.vOrigin, a_rcRay.vDirection, fTerrainDistance, TNULL, a_eIgnoreGroups, TFALSE ) == TTRUE &&
 	     fTerrainDistance < a_rClosestHit.fDistance )
 	{
 		return TFALSE;
@@ -539,7 +539,7 @@ TUINT ACollisionManager::CollideSweptSphere( const TVector4& a_rcCenter, TFLOAT 
 	}
 
 	if ( ( a_eFlags & ACollisionObject::TYPE_TERRAIN ) == 0 && a_rfDistance > 0.0f &&
-	     ATerrainInterface::GetSingleton()->CollideSweptSphere( a_rcCenter, a_fRadius, a_rcDirection, a_rfDistance, a_rNormal, a_fMaxStepHeight, a_rfStepHeight, a_rfPenetration, a_iUnused, a_eIgnoreGroups ) )
+	     g_pTerrain->CollideSweptSphere( a_rcCenter, a_fRadius, a_rcDirection, a_rfDistance, a_rNormal, a_fMaxStepHeight, a_rfStepHeight, a_rfPenetration, a_iUnused, a_eIgnoreGroups ) )
 	{
 		return uiResult | ACollisionObject::TYPE_TERRAIN;
 	}
@@ -898,7 +898,7 @@ ACollisionObject* ACollisionManager::CollideShapeObjects( void* a_pShape, AColli
 // $Barnyard: FUNCTION 00616370
 TBOOL ACollisionManager::CollideBoxWithTerrain( const TOBBox& a_rcBox, ACollisionModelRayHitList* a_pHitList, TCollisionCommon::TOSHICGROUPFLAG a_eIgnoreGroups )
 {
-	return ATerrainInterface::GetSingleton()->CollideBox( a_rcBox, a_pHitList, -1, a_eIgnoreGroups );
+	return g_pTerrain->CollideBox( a_rcBox, a_pHitList, -1, a_eIgnoreGroups );
 }
 
 // $Barnyard: FUNCTION 006171c0
@@ -913,7 +913,7 @@ TBOOL ACollisionManager::CollideSphereWithWorld( const TVector4& a_rcCentre, ACo
 		vSphere.w        = a_pObject->GetObjectRadius();
 
 		TFLOAT fDistance = a_rfDistance;
-		bHitTerrain      = ATerrainInterface::GetSingleton()->CollideSphere( vSphere, fDistance, a_rNormal, -1, a_eIgnoreGroups );
+		bHitTerrain      = g_pTerrain->CollideSphere( vSphere, fDistance, a_rNormal, -1, a_eIgnoreGroups );
 
 		if ( a_pObject->GetObjectRadius() > fDistance )
 			a_rfDistance = fDistance;
@@ -932,7 +932,7 @@ TBOOL ACollisionManager::IsSphereTouchingTerrain( const TVector4& a_rcCenter, TF
 	TVector4 vecSphere( a_rcCenter.x, a_rcCenter.y, a_rcCenter.z, a_fRadius );
 
 	ACollisionModelRayHitList oHitList;
-	TBOOL                     bHit = ATerrainInterface::GetSingleton()->CollideSphere( vecSphere, &oHitList, -1, a_eIgnoreGroups );
+	TBOOL                     bHit = g_pTerrain->CollideSphere( vecSphere, &oHitList, -1, a_eIgnoreGroups );
 
 	if ( bHit != TTRUE )
 		return bHit;
@@ -974,5 +974,5 @@ void ACollisionManager::ScaleSpeedBySlope( TFLOAT& a_rfSpeed, const TVector4& a_
 TBOOL ACollisionManager::PushOutOfTerrain( const TVector4& a_rcCenter, TFLOAT a_fRadius, TVector4& a_rOutPosition, TCollisionCommon::TOSHICGROUPFLAG a_eIgnoreGroups )
 {
 	TVector4 vecSphere( a_rcCenter.x, a_rcCenter.y, a_rcCenter.z, a_fRadius );
-	return ATerrainInterface::GetSingleton()->PushOutSphere( vecSphere, a_rOutPosition, -1, a_eIgnoreGroups );
+	return g_pTerrain->PushOutSphere( vecSphere, a_rOutPosition, -1, a_eIgnoreGroups );
 }

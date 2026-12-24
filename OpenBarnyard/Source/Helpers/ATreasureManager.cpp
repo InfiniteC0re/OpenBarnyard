@@ -603,7 +603,7 @@ void ATreasureManager::AddTreasuresFromLocators( ATerrainLocatorList* a_pLocator
 // $Barnyard: FUNCTION 00532290
 void ATreasureManager::AddLeaks()
 {
-	AddTreasuresFromLocators( ATerrainInterface::GetSingleton()->GetLocatorList(), TYPE_LEAK, "leak" );
+	AddTreasuresFromLocators( g_pTerrain->GetLocatorList(), TYPE_LEAK, "leak" );
 }
 
 // $Barnyard: FUNCTION 00532000

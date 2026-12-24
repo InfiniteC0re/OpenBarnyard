@@ -182,7 +182,7 @@ TBOOL AMapState::OnUpdate( TFLOAT a_fDeltaTime )
 			AGUI2ModelRendererScreen::GetSingleton()->SetEnabled( TFALSE );
 			m_HUDParams.SetFlags( 0 );
 
-			if ( ATerrainInterface::GetSingleton() == TNULL || ATerrainInterface::GetSingleton()->IsLoaded() )
+			if ( g_pTerrain == TNULL || g_pTerrain->IsLoaded() )
 			{
 				CreateGUI();
 				m_eState = STATE_CREATED;
@@ -199,7 +199,7 @@ TBOOL AMapState::OnUpdate( TFLOAT a_fDeltaTime )
 			m_fLoadTime += a_fDeltaTime;
 			g_oLoadScreen.Update( 1.0f, TTRUE );
 
-			if ( ATerrainInterface::GetSingleton()->IsLoaded() && m_fLoadTime > 1.0f )
+			if ( g_pTerrain->IsLoaded() && m_fLoadTime > 1.0f )
 			{
 				g_oLoadScreen.Reset();
 				CreateGUI();

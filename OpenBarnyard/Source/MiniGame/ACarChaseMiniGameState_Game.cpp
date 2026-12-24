@@ -544,7 +544,7 @@ void ACarChaseMiniGameState::UpdateGame( TFLOAT a_fDeltaTime )
 				// Don't go through the terrain
 				TFLOAT fMaxDist = 100.0f;
 
-				if ( !ATerrainInterface::GetSingleton()->CollideRay( vTarget, vOffset, fMaxDist, TCollisionCommon::TOSHICGROUPFLAG_NONE, TFALSE ) )
+				if ( !g_pTerrain->CollideRay( vTarget, vOffset, fMaxDist, TCollisionCommon::TOSHICGROUPFLAG_NONE, TFALSE ) )
 					fMaxDist = 100.0f;
 
 				vOffset.AsVector3().RotateY( a_fDeltaTime );

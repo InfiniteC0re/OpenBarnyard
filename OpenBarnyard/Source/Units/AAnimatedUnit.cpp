@@ -89,7 +89,7 @@ TBOOL AAnimatedUnit::CreateAnimatableObject( TINT a_iModelIndex )
 	TPString8 strModelName;
 	strModelName = GetModelName( a_iModelIndex );
 
-	AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 	AAnimatableObjectType*    pAnimObjType    = pAnimObjManager->FindType( strModelName );
 
 #ifdef BARNYARD_COMMUNITY_PATCH
@@ -98,7 +98,7 @@ TBOOL AAnimatedUnit::CreateAnimatableObject( TINT a_iModelIndex )
 		TERROR( "Couldn't create animatable object of type '%s'\n", strModelName.GetString() );
 		TASSERT( TFALSE );
 	}
-#endif
+#endif // BARNYARD_COMMUNITY_PATCH
 
 	if ( pAnimObjType )
 		m_pAnimatableObject = pAnimObjManager->CreateAnimatableObject( pAnimObjType, this, 0 );
@@ -131,7 +131,7 @@ TPString8 AAnimatedUnit::GetModelName( TINT a_iModelIndex )
 // $Barnyard: FUNCTION 00415ba0
 void AAnimatedUnit::OnDestroy()
 {
-	AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_pAnimatableObject );
+	g_pAnimObjManager->DestroyAnimatableObject( m_pAnimatableObject );
 	m_pAnimatableObject = TNULL;
 
 	AVisibleUnit::OnDestroy();
@@ -199,7 +199,7 @@ void AAnimatedUnit::AttachUnitWithOffset( AUnit* a_pUnit, const TPString8& a_rcP
 {
 	AAnimatedUnit* pUnit = TSTATICCAST( AAnimatedUnit, a_pUnit );
 
-	AAnimatableObjectManager::GetSingleton()->AttachObject( pUnit->m_pAnimatableObject, m_pAnimatableObject, a_rcUnitBone, a_rcParentBone, a_rcOffset, TQuaternion::IDENTITY, a_fUnk );
+	g_pAnimObjManager->AttachObject( pUnit->m_pAnimatableObject, m_pAnimatableObject, a_rcUnitBone, a_rcParentBone, a_rcOffset, TQuaternion::IDENTITY, a_fUnk );
 
 	pUnit->SetVisible( TTRUE );
 
@@ -212,7 +212,7 @@ void AAnimatedUnit::AttachUnitToBone( AUnit* a_pUnit, const TPString8& a_rcParen
 {
 	AAnimatedUnit* pUnit = TSTATICCAST( AAnimatedUnit, a_pUnit );
 
-	AAnimatableObjectManager::GetSingleton()->AttachObject( pUnit->m_pAnimatableObject, m_pAnimatableObject, a_rcUnitBone, a_rcParentBone, TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
+	g_pAnimObjManager->AttachObject( pUnit->m_pAnimatableObject, m_pAnimatableObject, a_rcUnitBone, a_rcParentBone, TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
 
 	pUnit->SetVisible( TTRUE );
 
@@ -225,7 +225,7 @@ void AAnimatedUnit::AttachUnit( AUnit* a_pUnit, const TPString8& a_rcParentBone 
 {
 	AAnimatedUnit* pUnit = TSTATICCAST( AAnimatedUnit, a_pUnit );
 
-	AAnimatableObjectManager::GetSingleton()->AttachObject( pUnit->m_pAnimatableObject, m_pAnimatableObject, TPString8(), a_rcParentBone, TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
+	g_pAnimObjManager->AttachObject( pUnit->m_pAnimatableObject, m_pAnimatableObject, TPString8(), a_rcParentBone, TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
 
 	pUnit->SetVisible( TTRUE );
 
@@ -236,7 +236,7 @@ void AAnimatedUnit::AttachUnit( AUnit* a_pUnit, const TPString8& a_rcParentBone 
 // $Barnyard: FUNCTION 00415d40
 AUnit* AAnimatedUnit::GetAttachedUnitByBoneId( TINT a_iBone, TINT a_iIndex )
 {
-	AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 
 	if ( a_iIndex >= 0 )
 	{
@@ -260,7 +260,7 @@ AUnit* AAnimatedUnit::GetAttachedUnitByBoneId( TINT a_iBone, TINT a_iIndex )
 // $Barnyard: FUNCTION 00415cb0
 AUnit* AAnimatedUnit::GetAttachedUnit( const TPString8& a_rcBone, TINT a_iIndex )
 {
-	AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 
 	if ( a_iIndex >= 0 )
 	{
@@ -307,7 +307,7 @@ void AAnimatedUnit::DetachUnit( AUnit* a_pUnit, TBOOL a_bReactivate, TBOOL a_bKe
 	if ( !vecDirection.IsEqual( vecDown ) && !vecDirection.IsEqual( ACamera::sm_vWorldUp ) )
 		pUnit->m_pSteer->SetDirection( vecDirection );
 
-	AAnimatableObjectManager::GetSingleton()->DetachObject( pUnit->m_pAnimatableObject, m_pAnimatableObject );
+	g_pAnimObjManager->DetachObject( pUnit->m_pAnimatableObject, m_pAnimatableObject );
 
 	if ( a_bReactivate )
 	{
@@ -327,7 +327,7 @@ void AAnimatedUnit::RemoveFromParentAttachedUnit()
 	AAnimatableObject* pParent = m_pAnimatableObject->GetParentObject();
 
 	if ( pParent )
-		AAnimatableObjectManager::GetSingleton()->DetachObject( m_pAnimatableObject, pParent );
+		g_pAnimObjManager->DetachObject( m_pAnimatableObject, pParent );
 }
 
 // $Barnyard: FUNCTION 00415ff0
@@ -339,7 +339,7 @@ TBOOL AAnimatedUnit::IsAttachedToParent( AUnit* a_pParent )
 // $Barnyard: FUNCTION 00415f90
 void AAnimatedUnit::DetachObjectsAtBone( const TPString8& a_rcBone )
 {
-	AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 	AAnimatableObject*        pAnimObj        = m_pAnimatableObject;
 
 	for ( AAnimatableObject* pAttached = pAnimObj->FindAttachedObject( a_rcBone ); pAttached; pAttached = pAnimObj->FindAttachedObject( a_rcBone ) )
@@ -375,7 +375,7 @@ void AAnimatedUnit::ReplaceAnimatableObject( AAnimatableObject* a_pAnimatableObj
 {
 	if ( m_pAnimatableObject )
 	{
-		AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_pAnimatableObject );
+		g_pAnimObjManager->DestroyAnimatableObject( m_pAnimatableObject );
 		m_pAnimatableObject = a_pAnimatableObject;
 	}
 }

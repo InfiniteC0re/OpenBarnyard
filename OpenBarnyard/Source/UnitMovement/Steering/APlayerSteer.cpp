@@ -283,11 +283,8 @@ ASteer::Movement APlayerSteer::GetMovementType()
 }
 
 // $Barnyard: FUNCTION 00568e30
-TBOOL APlayerSteer::UpdateAnimation( void* a_pAnimInterface, void* a_pDeltaTime )
+TBOOL APlayerSteer::UpdateAnimation( AToshiAnimationInterface& a_rAnimInterface, TFLOAT a_fSpeed )
 {
-	AToshiAnimationInterface* pAnimInterface = TSTATICCAST( AToshiAnimationInterface, a_pAnimInterface );
-	TFLOAT                    fDeltaTime     = *TREINTERPRETCAST( TFLOAT*, &a_pDeltaTime );
-
 	AAnimatedUnit*     pUnit             = TSTATICCAST( AAnimatedUnit, &GetParentUnit() );
 	AAnimatableObject* pAnimatableObject = pUnit->GetAnimatableObject();
 	AUnit*             pCarried          = TNULL;
@@ -341,21 +338,21 @@ TBOOL APlayerSteer::UpdateAnimation( void* a_pAnimInterface, void* a_pDeltaTime 
 	if ( m_eActionState != STATE_CLIMBING || m_eClimbState < CLIMBSTATE_MOVE || m_eClimbState > CLIMBSTATE_OFFLOAD_DOWN )
 		return TFALSE;
 
-	AToshiAnimationRef* pAnimRef = AToshiAnimationInterface::GetAnimationRef( pAnimInterface->GetAnimRefs(), TPS8( ladder_climb ) );
+	AToshiAnimationRef* pAnimRef = AToshiAnimationInterface::GetAnimationRef( a_rAnimInterface.GetAnimRefs(), TPS8( ladder_climb ) );
 
 	if ( !pAnimRef )
-		pAnimRef = AToshiAnimationInterface::GetAnimationRef( pAnimInterface->GetOverlayAnimRefs(), TPS8( ladder_climb ) );
+		pAnimRef = AToshiAnimationInterface::GetAnimationRef( a_rAnimInterface.GetOverlayAnimRefs(), TPS8( ladder_climb ) );
 
 	if ( !pAnimRef )
-		pAnimRef = pAnimInterface->FindAnimationRef( TPS8( ladder_getoff_start ) );
+		pAnimRef = a_rAnimInterface.FindAnimationRef( TPS8( ladder_getoff_start ) );
 
-	if ( pAnimatableObject->IsAnimationPlanned( TPS8( ladder_getoff_start ) ) || pAnimInterface->IsAnimPlaying( TPS8( ladder_getoff_start ), TFALSE ) )
+	if ( pAnimatableObject->IsAnimationPlanned( TPS8( ladder_getoff_start ) ) || a_rAnimInterface.IsAnimPlaying( TPS8( ladder_getoff_start ), TFALSE ) )
 	{
-		pAnimInterface->SetAnimSpeed( pAnimRef, fDeltaTime / m_pTraits->m_fAnimatedClimbSpeed );
+		a_rAnimInterface.SetAnimSpeed( pAnimRef, a_fSpeed / m_pTraits->m_fAnimatedClimbSpeed );
 	}
 	else if ( pAnimRef )
 	{
-		pAnimInterface->SetAnimSpeed( pAnimRef, 0.0f );
+		a_rAnimInterface.SetAnimSpeed( pAnimRef, 0.0f );
 	}
 
 	return TTRUE;
@@ -1547,7 +1544,7 @@ TBOOL APlayerSteer::UpdateGoal()
 		return TFALSE;
 	}
 
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 	ATerrainSection*   pSection = &pTerrain->GetVIS()->GetSections()[ m_pGoal->m_iGroupId ];
 
 	if ( pSection->IsLODLoaded( ATerrainLODType_High ) && pTerrain->IsLoaded() )
@@ -1861,7 +1858,7 @@ void APlayerSteer::UpdateWater( TFLOAT a_fDeltaTime )
 
 	TVector4                  vecOrigin = m_vLastPosition;
 	ACollisionModelRayHitList oHitList;
-	ATerrainInterface::GetSingleton()->CollideRay( vecOrigin, vecDirection, fDistance, &oHitList, TCollisionCommon::TOSHICGROUPFLAG_NONE, TFALSE );
+	g_pTerrain->CollideRay( vecOrigin, vecDirection, fDistance, &oHitList, TCollisionCommon::TOSHICGROUPFLAG_NONE, TFALSE );
 
 	TINT   iClosestHit      = -1;
 	TFLOAT fClosestDistance = TMath::MAXFLOAT;

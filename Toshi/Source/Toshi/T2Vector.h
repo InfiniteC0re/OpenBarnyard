@@ -381,6 +381,11 @@ public:
 		return Size() == 0;
 	}
 
+	TBOOL CanFit() const
+	{
+		return Size() < Capacity();
+	}
+
 	Iterator Front()
 	{
 		TASSERT( m_iNumElements > 0 );

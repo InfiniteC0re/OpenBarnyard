@@ -1478,7 +1478,7 @@ ARegrowthManager::GrowthObject* ARegrowthManager::FindObjectInFront( const TVect
 			TVector4 vecDirection( it->vecPosition.x - a_rcPosition.x, 0.0f, it->vecPosition.z - a_rcPosition.z, it->vecPosition.w );
 			TFLOAT   fRayLength = vecDirection.NormaliseMag() * 1.5f - fRadius;
 
-			if ( fRayLength >= 0.0f && ATerrainInterface::GetSingleton()->CollideRay( vecRayStart, vecDirection, fRayLength, 0, TFALSE ) )
+			if ( fRayLength >= 0.0f && g_pTerrain->CollideRay( vecRayStart, vecDirection, fRayLength, 0, TFALSE ) )
 				continue;
 
 			Group* pGroup = FindGroup( it->uiGroup );

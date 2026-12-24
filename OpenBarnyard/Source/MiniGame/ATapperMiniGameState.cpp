@@ -447,11 +447,11 @@ void ATapperMiniGameState::CommandQueue::Process( ATapperCommandHandler* a_pHand
 // $Barnyard: FUNCTION 004df580
 void ATapperMiniGameState::CreateTips()
 {
-	AAnimatableObjectType* pType = AAnimatableObjectManager::GetSingleton()->FindType( TPS8( barnbuck ) );
+	AAnimatableObjectType* pType = g_pAnimObjManager->FindType( TPS8( barnbuck ) );
 
 	for ( TINT i = 0; i < NUM_BARS; i++ )
 	{
-		m_aTips[ i ].pObject = AAnimatableObjectManager::GetSingleton()->CreateAnimatableObject( pType, TNULL, 0 );
+		m_aTips[ i ].pObject = g_pAnimObjManager->CreateAnimatableObject( pType, TNULL, 0 );
 		m_aTips[ i ].pObject->SetSkeletonUpdating( TFALSE, TTRUE );
 		m_aTips[ i ].pObject->SetAnimControllersDisabled( TTRUE );
 		m_aTips[ i ].eState = TIPSTATE_NONE;
@@ -474,7 +474,7 @@ void ATapperMiniGameState::DetachCarriedGlass()
 {
 	if ( m_pPlayer->GetAnimatableObject()->FindAttachedObject( TPS8( cb_rlocator ) ) == m_pCarriedGlass )
 	{
-		AAnimatableObjectManager::GetSingleton()->DetachObject( m_pCarriedGlass, m_pPlayer->GetAnimatableObject() );
+		g_pAnimObjManager->DetachObject( m_pCarriedGlass, m_pPlayer->GetAnimatableObject() );
 		m_pCarriedGlass->SetSkeletonUpdating( TFALSE, TTRUE );
 		m_pCarriedGlass->SetVisible( TFALSE );
 	}
@@ -485,7 +485,7 @@ void ATapperMiniGameState::CreateGlasses()
 {
 	TString8 strUnused( "test" );
 
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 	TQuaternion        quatRotation;
 
 	for ( TINT i = 0; i < NUM_BARS; i++ )
@@ -503,7 +503,7 @@ void ATapperMiniGameState::CreateGlasses()
 	for ( TINT i = 0; i < NUM_SPLASHES; i++ )
 		pTerrain->GetLocatorPosAndRot( TString8::VarArgs( "splash%02d", i + 1 ), m_avSplashes[ i ], quatRotation );
 
-	AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 	AAnimatableObjectType*    pFullType       = pAnimObjManager->FindType( TPS8( tap_drink ) );
 	AAnimatableObjectType*    pEmptyType      = pAnimObjManager->FindType( TPS8( tap_drink_empty ) );
 
@@ -536,7 +536,7 @@ void ATapperMiniGameState::CreateDrinkers()
 {
 	TString8 strUnused( "test" );
 
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 	TQuaternion        quatRotation;
 
 	for ( TINT i = 0; i < NUM_BARS; i++ )
@@ -584,11 +584,11 @@ void ATapperMiniGameState::DestroyGlasses()
 
 	for ( TINT i = MAX_GLASSES - 1; i >= 0; i-- )
 	{
-		AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_aGlasses[ i ].pFull );
-		AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_aGlasses[ i ].pEmpty );
+		g_pAnimObjManager->DestroyAnimatableObject( m_aGlasses[ i ].pFull );
+		g_pAnimObjManager->DestroyAnimatableObject( m_aGlasses[ i ].pEmpty );
 	}
 
-	AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_pCarriedGlass );
+	g_pAnimObjManager->DestroyAnimatableObject( m_pCarriedGlass );
 }
 
 // $Barnyard: FUNCTION 004dfdd0
@@ -748,7 +748,7 @@ void ATapperMiniGameState::ReturnHeldGlass()
 	GlassPool& rPool  = m_aGlassPools[ m_iGlassPool ];
 	Glass*     pGlass = rPool.llUsed.PopBack();
 
-	AAnimatableObjectManager::GetSingleton()->DetachObject( pGlass->pFull, m_pPlayer->GetAnimatableObject() );
+	g_pAnimObjManager->DetachObject( pGlass->pFull, m_pPlayer->GetAnimatableObject() );
 	pGlass->pFull->SetSkeletonUpdating( TFALSE, TTRUE );
 	pGlass->pEmpty->SetSkeletonUpdating( TFALSE, TTRUE );
 	pGlass->pFull->SetVisible( TFALSE );
@@ -912,7 +912,7 @@ void ATapperMiniGameState::OnStart()
 // $Barnyard: FUNCTION 004e0800
 void ATapperMiniGameState::OnInstructionsShown()
 {
-	AAnimatableObjectManager::GetSingleton()->Activate( TTRUE );
+	g_pAnimObjManager->Activate( TTRUE );
 	m_pCurtain->SetSkeletonUpdating( TFALSE, TTRUE );
 	m_pCurtain->SetVisible( TFALSE );
 	AGUI2ModelRendererScreen::GetSingleton()->SetEnabled( TFALSE );
@@ -940,7 +940,7 @@ void ATapperMiniGameState::OnCurtainClosed()
 	if ( pInstructions )
 	{
 		TSTATICCAST( AMiniGameInstructionState, pInstructions )->Dismiss();
-		AAnimatableObjectManager::GetSingleton()->Activate( TTRUE );
+		g_pAnimObjManager->Activate( TTRUE );
 	}
 
 	if ( m_eEndState == ENDSTATE_NONE && !m_pCurtain->IsAnimationPlanned( TPS8( open ) ) && !m_pCurtain->IsAnimPlaying( TPS8( open ), 0.0f ) )
@@ -953,7 +953,7 @@ void ATapperMiniGameState::OnCurtainClosed()
 void ATapperMiniGameState::PlayLoseSequence()
 {
 	m_pCurtain->PlayAnimation( TPS8( open ) );
-	AAnimatableObjectManager::GetSingleton()->Activate( TTRUE );
+	g_pAnimObjManager->Activate( TTRUE );
 	AGUI2ModelRendererScreen::GetSingleton()->SetActive( TTRUE );
 
 	AGameStateController::GetSingleton()->PushState(
@@ -967,7 +967,7 @@ void ATapperMiniGameState::PlayWinSequence()
 	if ( !m_pCurtain->IsAnimationPlanned( TPS8( open ) ) && !m_pCurtain->IsAnimPlaying( TPS8( open ), 0.0f ) )
 		m_pCurtain->PlayAnimation( TPS8( open ) );
 
-	AAnimatableObjectManager::GetSingleton()->Activate( TTRUE );
+	g_pAnimObjManager->Activate( TTRUE );
 	AGUI2ModelRendererScreen::GetSingleton()->SetActive( TTRUE );
 
 	AGameStateController::GetSingleton()->PushState(
@@ -988,7 +988,7 @@ void ATapperMiniGameState::Pause()
 // $Barnyard: FUNCTION 004e0b60
 void ATapperMiniGameState::OnResultsShown()
 {
-	AAnimatableObjectManager::GetSingleton()->Activate( TTRUE );
+	g_pAnimObjManager->Activate( TTRUE );
 	AGUI2ModelRendererScreen::GetSingleton()->SetActive( TTRUE );
 }
 
@@ -1070,7 +1070,7 @@ void ATapperMiniGameState::SetupCamera()
 	ACameraManager::GetSingleton()->DetachCameraHelpers();
 
 	s_vCameraDirection.Normalise();
-	ATerrainInterface::GetSingleton()->GetLocatorPosAndAxis( "camera", s_vCameraPosition, s_vCameraDirection, 2 );
+	g_pTerrain->GetLocatorPosAndAxis( "camera", s_vCameraPosition, s_vCameraDirection, 2 );
 
 	ACamera* pCamera                                               = ACameraManager::GetSingleton()->GetCurrentCamera();
 	pCamera->GetMatrix().AsBasisVector4( BASISVECTOR_TRANSLATION ) = s_vCameraPosition;
@@ -1500,14 +1500,14 @@ ATapperMiniGameState::Drinker* ATapperMiniGameState::FindDrinkerInFront( Drinker
 // $Barnyard: FUNCTION 004e2390
 void ATapperMiniGameState::CreateRoot()
 {
-	m_pRoot = AAnimatableObjectManager::GetSingleton()->CreateAnimatableObject( AAnimatableObjectManager::GetSingleton()->FindType( TPS8( tap_root ) ), TNULL, 0 );
+	m_pRoot = g_pAnimObjManager->CreateAnimatableObject( g_pAnimObjManager->FindType( TPS8( tap_root ) ), TNULL, 0 );
 	m_pRoot->SetAnimControllersDisabled( TTRUE );
 	m_pRoot->SetSkeletonUpdating( TTRUE, TTRUE );
 	m_pRoot->SetVisible( TTRUE );
 
 	TVector4    vPos;
 	TQuaternion quatRot;
-	ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( "root_pos", vPos, quatRot );
+	g_pTerrain->GetLocatorPosAndRot( "root_pos", vPos, quatRot );
 
 	TVector4 vOffset = quatRot.AsVector4();
 	vOffset.AsVector3().RotateY( TMath::PI * 0.5f );
@@ -1524,7 +1524,7 @@ void ATapperMiniGameState::CreateRoot()
 // $Barnyard: FUNCTION 004e2520
 void ATapperMiniGameState::CreateCurtain()
 {
-	m_pCurtain = AAnimatableObjectManager::GetSingleton()->CreateAnimatableObject( AAnimatableObjectManager::GetSingleton()->FindType( TPS8( tap_curtain ) ), TNULL, 0 );
+	m_pCurtain = g_pAnimObjManager->CreateAnimatableObject( g_pAnimObjManager->FindType( TPS8( tap_curtain ) ), TNULL, 0 );
 	m_pCurtain->SetAnimControllersDisabled( TTRUE );
 	m_pCurtain->SetSkeletonUpdating( TFALSE, TTRUE );
 	m_pCurtain->SetVisible( TFALSE );
@@ -1548,14 +1548,14 @@ void ATapperMiniGameState::CreateTables()
 	TVector4    avPositions[ 4 ];
 	TQuaternion aRotations[ 4 ];
 
-	ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( "tp_table3_add", avPositions[ 0 ], aRotations[ 0 ] );
-	ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( "tp_table4_add", avPositions[ 1 ], aRotations[ 1 ] );
-	ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( "tp_table3_sub", avPositions[ 2 ], aRotations[ 2 ] );
-	ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( "tp_table4_sub", avPositions[ 3 ], aRotations[ 3 ] );
+	g_pTerrain->GetLocatorPosAndRot( "tp_table3_add", avPositions[ 0 ], aRotations[ 0 ] );
+	g_pTerrain->GetLocatorPosAndRot( "tp_table4_add", avPositions[ 1 ], aRotations[ 1 ] );
+	g_pTerrain->GetLocatorPosAndRot( "tp_table3_sub", avPositions[ 2 ], aRotations[ 2 ] );
+	g_pTerrain->GetLocatorPosAndRot( "tp_table4_sub", avPositions[ 3 ], aRotations[ 3 ] );
 
 	for ( TINT i = 0; i < 4; i++ )
 	{
-		m_apTables[ i ] = AAnimatableObjectManager::GetSingleton()->CreateAnimatableObject( AAnimatableObjectManager::GetSingleton()->FindType( *apTypes[ i ] ), TNULL, 0 );
+		m_apTables[ i ] = g_pAnimObjManager->CreateAnimatableObject( g_pAnimObjManager->FindType( *apTypes[ i ] ), TNULL, 0 );
 
 		// NOTE: the locator rotation is passed as the direction
 		m_apTables[ i ]->GetModelInstance()->SetTransform( avPositions[ i ], aRotations[ i ].AsVector4() );
@@ -1573,7 +1573,7 @@ void ATapperMiniGameState::CreateTables()
 // $Barnyard: FUNCTION 004e2940
 void ATapperMiniGameState::CreateWildMike()
 {
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 	TQuaternion        quatRotation;
 
 	for ( TINT i = 0; i < NUM_BARS; i++ )
@@ -1582,7 +1582,7 @@ void ATapperMiniGameState::CreateWildMike()
 	for ( TINT i = 0; i < NUM_BARS; i++ )
 		pTerrain->GetLocatorPosAndRot( TString8::VarArgs( "wildmike_end%d", i + 1 ), m_avWildMikeEnd[ i ], quatRotation );
 
-	m_pWildMike = AAnimatableObjectManager::GetSingleton()->CreateAnimatableObject( AAnimatableObjectManager::GetSingleton()->FindType( TPS8( tap_wildmike ) ), TNULL, 0 );
+	m_pWildMike = g_pAnimObjManager->CreateAnimatableObject( g_pAnimObjManager->FindType( TPS8( tap_wildmike ) ), TNULL, 0 );
 	m_pWildMike->SetAnimControllersDisabled( TTRUE );
 	m_pWildMike->SetSkeletonUpdating( TFALSE, TTRUE );
 	m_pWildMike->SetVisible( TFALSE );
@@ -1626,7 +1626,7 @@ void ATapperMiniGameState::AttachCarriedGlass()
 	if ( m_pPlayer->GetAnimatableObject()->FindAttachedObject( TPS8( cb_rlocator ) ) )
 		return;
 
-	AAnimatableObjectManager::GetSingleton()->AttachObject( m_pCarriedGlass, m_pPlayer->GetAnimatableObject(), TPString8(), TPS8( cb_rlocator ), TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
+	g_pAnimObjManager->AttachObject( m_pCarriedGlass, m_pPlayer->GetAnimatableObject(), TPString8(), TPS8( cb_rlocator ), TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
 	m_pCarriedGlass->SetSkeletonUpdating( TTRUE, TTRUE );
 	m_pCarriedGlass->SetVisible( TTRUE );
 }
@@ -1825,7 +1825,7 @@ T2SList<ATapperMiniGameState::Drinker>::Iterator ATapperMiniGameState::RemoveDri
 
 	if ( pGlassObject )
 	{
-		AAnimatableObjectManager::GetSingleton()->DetachObject( pGlassObject, a_pDrinker->pUnit->GetAnimatableObject() );
+		g_pAnimObjManager->DetachObject( pGlassObject, a_pDrinker->pUnit->GetAnimatableObject() );
 
 		TINT   iPool;
 		Glass* pGlass = FindGlass( pGlassObject, iPool );
@@ -2450,7 +2450,7 @@ TBOOL ATapperMiniGameState::DrinkerCatchGlass( Drinker* a_pDrinker, Glass* a_pGl
 	a_pGlass->pFull->GetModelInstance()->SetTranslation( m_vPlayerPos.AsVector3() );
 	a_pGlass->pEmpty->GetModelInstance()->SetTranslation( m_vPlayerPos.AsVector3() );
 
-	AAnimatableObjectManager::GetSingleton()->AttachObject( a_pGlass->pFull, a_pDrinker->pUnit->GetAnimatableObject(), TPString8(), TPS8( cb_llocator ), TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
+	g_pAnimObjManager->AttachObject( a_pGlass->pFull, a_pDrinker->pUnit->GetAnimatableObject(), TPString8(), TPS8( cb_llocator ), TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
 	a_pGlass->pFull->SetSkeletonUpdating( TTRUE, TTRUE );
 	a_pGlass->pFull->SetVisible( TTRUE );
 	a_pGlass->eState = GLASSSTATE_DRINKING;
@@ -2486,7 +2486,7 @@ void ATapperMiniGameState::TakeGlassFromPool()
 	pGlass->pEmpty->GetModelInstance()->SetTranslation( m_vPlayerPos.AsVector3() );
 	pGlass->pEmpty->SetSkeletonUpdating( TFALSE, TTRUE );
 
-	AAnimatableObjectManager::GetSingleton()->AttachObject( pGlass->pFull, m_pPlayer->GetAnimatableObject(), TPString8(), TPS8( cb_rlocator ), TVector4::VEC_ZERO, quatRotation, 1.0f );
+	g_pAnimObjManager->AttachObject( pGlass->pFull, m_pPlayer->GetAnimatableObject(), TPString8(), TPS8( cb_rlocator ), TVector4::VEC_ZERO, quatRotation, 1.0f );
 	pGlass->pFull->SetSkeletonUpdating( TTRUE, TTRUE );
 	pGlass->pFull->SetVisible( TTRUE );
 	pGlass->eState = GLASSSTATE_HELD;
@@ -2500,7 +2500,7 @@ ATapperMiniGameState::Glass* ATapperMiniGameState::DetachDrinkerGlass( Drinker* 
 	if ( !pGlassObject )
 		return TNULL;
 
-	AAnimatableObjectManager::GetSingleton()->DetachObject( pGlassObject, a_pDrinker->pUnit->GetAnimatableObject() );
+	g_pAnimObjManager->DetachObject( pGlassObject, a_pDrinker->pUnit->GetAnimatableObject() );
 
 	Glass* pGlass  = FindGlass( pGlassObject );
 	pGlass->eState = GLASSSTATE_FULL;
@@ -2519,7 +2519,7 @@ void ATapperMiniGameState::DrinkerThrowBackGlass( Drinker* a_pDrinker )
 		return;
 
 	Glass* pGlass = FindGlass( pGlassObject );
-	AAnimatableObjectManager::GetSingleton()->DetachObject( pGlass->pEmpty, a_pDrinker->pUnit->GetAnimatableObject() );
+	g_pAnimObjManager->DetachObject( pGlass->pEmpty, a_pDrinker->pUnit->GetAnimatableObject() );
 
 	TVector4 vPos;
 	TVector4 vDirection;
@@ -2555,7 +2555,7 @@ void ATapperMiniGameState::OnAnimEvent( AAnimationBreakpointUnitAction::Event* a
 					return;
 
 				Glass* pGlass = m_aGlassPools[ m_iGlassPool ].llUsed.Back();
-				AAnimatableObjectManager::GetSingleton()->DetachObject( pGlass->pFull, m_pPlayer->GetAnimatableObject() );
+				g_pAnimObjManager->DetachObject( pGlass->pFull, m_pPlayer->GetAnimatableObject() );
 
 				TVector4 vPos;
 				TVector4 vDirection;
@@ -2615,7 +2615,7 @@ void ATapperMiniGameState::OnAnimEvent( AAnimationBreakpointUnitAction::Event* a
 
 			Glass*             pGlass    = FindGlass( pGlassObject );
 			AAnimatableObject* pAttached = pDrinker->pUnit->GetAnimatableObject()->FindAttachedObject( TPS8( cb_llocator ) );
-			AAnimatableObjectManager::GetSingleton()->DetachObject( pAttached, pDrinker->pUnit->GetAnimatableObject() );
+			g_pAnimObjManager->DetachObject( pAttached, pDrinker->pUnit->GetAnimatableObject() );
 
 			TVector4 vPos;
 			TVector4 vDirection;
@@ -2626,7 +2626,7 @@ void ATapperMiniGameState::OnAnimEvent( AAnimationBreakpointUnitAction::Event* a
 			pGlass->pEmpty->SetSkeletonUpdating( TTRUE, TTRUE );
 			pGlass->pFull->SetSkeletonUpdating( TFALSE, TTRUE );
 
-			AAnimatableObjectManager::GetSingleton()->AttachObject( pGlass->pEmpty, pDrinker->pUnit->GetAnimatableObject(), TPString8(), TPS8( cb_llocator ), TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
+			g_pAnimObjManager->AttachObject( pGlass->pEmpty, pDrinker->pUnit->GetAnimatableObject(), TPString8(), TPS8( cb_llocator ), TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
 			break;
 		}
 	}
@@ -3274,20 +3274,20 @@ void ATapperMiniGameState::OnRemoval()
 	m_oPortrait.Destroy();
 	m_oMilkFill.Destroy();
 
-	AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 
 	for ( TINT i = NUM_BARS - 1; i >= 0; i-- )
 		pAnimObjManager->DestroyAnimatableObject( m_aTips[ i ].pObject );
 
-	AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_pRoot );
+	g_pAnimObjManager->DestroyAnimatableObject( m_pRoot );
 	m_pRoot = TNULL;
-	AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_pCurtain );
+	g_pAnimObjManager->DestroyAnimatableObject( m_pCurtain );
 	m_pCurtain = TNULL;
-	AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_pWildMike );
+	g_pAnimObjManager->DestroyAnimatableObject( m_pWildMike );
 	m_pWildMike = TNULL;
 
 	for ( TINT i = 0; i < NUM_TABLES; i++ )
-		AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_apTables[ i ] );
+		g_pAnimObjManager->DestroyAnimatableObject( m_apTables[ i ] );
 
 	TRenderInterface::GetSingleton()->BeginEndSceneHAL();
 	m_oFloatHud.Destroy();
@@ -3409,7 +3409,7 @@ void ATapperMiniGameState::DetachDrinkerGlasses()
 
 			if ( pGlassObject )
 			{
-				AAnimatableObjectManager::GetSingleton()->DetachObject( pGlassObject, it->pUnit->GetAnimatableObject() );
+				g_pAnimObjManager->DetachObject( pGlassObject, it->pUnit->GetAnimatableObject() );
 				FindGlass( pGlassObject )->eState = GLASSSTATE_FULL;
 			}
 		}
@@ -3420,7 +3420,7 @@ void ATapperMiniGameState::DetachDrinkerGlasses()
 
 			if ( pGlassObject )
 			{
-				AAnimatableObjectManager::GetSingleton()->DetachObject( pGlassObject, it->pUnit->GetAnimatableObject() );
+				g_pAnimObjManager->DetachObject( pGlassObject, it->pUnit->GetAnimatableObject() );
 				FindGlass( pGlassObject )->eState = GLASSSTATE_FULL;
 			}
 		}
@@ -3641,7 +3641,7 @@ void ATapperMiniGameState::CreatePlayer()
 	TString8 strUnused( "test" );
 	m_fRunDirection = 0.0f;
 
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 	TQuaternion        quatRotation;
 
 	for ( TINT i = 0; i < NUM_BARS; i++ )

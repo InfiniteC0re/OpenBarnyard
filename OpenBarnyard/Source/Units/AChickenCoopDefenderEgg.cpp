@@ -188,7 +188,7 @@ TBOOL AChickenCoopDefenderEgg::Think( TFLOAT a_fDeltaTime )
 
 	ACollisionModelRayHitList oHitList;
 
-	if ( ATerrainInterface::GetSingleton()->CollideRay( *m_pSteer->GetPosition(), vDirection, fDistance, &oHitList, TCollisionCommon::TOSHICGROUPFLAG( 0x80000 ), TFALSE ) )
+	if ( g_pTerrain->CollideRay( *m_pSteer->GetPosition(), vDirection, fDistance, &oHitList, TCollisionCommon::TOSHICGROUPFLAG( 0x80000 ), TFALSE ) )
 	{
 		TVector4 vNormal = oHitList.aHits[ 0 ].GetNormal();
 

@@ -1074,7 +1074,7 @@ void ABikeSteer::UpdateAIControl( TFLOAT a_fDeltaTime )
 	TFLOAT   fDistanceUp   = 30.0f;
 	TVector4 vecPosition   = *GetPosition();
 
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 
 	if ( !pTerrain->CollideRay( vecPosition, TVector4::VEC_POSY, fDistanceDown, TCollisionCommon::TOSHICGROUPFLAG_CAMERA, TFALSE ) &&
 	     !pTerrain->CollideRay( vecPosition, TVector4::VEC_NEGY, fDistanceUp, TCollisionCommon::TOSHICGROUPFLAG_CAMERA, TFALSE ) &&
@@ -1238,7 +1238,7 @@ void ABikeSteer::UpdateWater( TFLOAT a_fDeltaTime )
 		return;
 
 	ACollisionModelRayHitList oHitList;
-	ATerrainInterface::GetSingleton()->CollideRay( m_vecLastPosition, vecDirection, fDistance, &oHitList, TCollisionCommon::TOSHICGROUPFLAG_NONE, TFALSE );
+	g_pTerrain->CollideRay( m_vecLastPosition, vecDirection, fDistance, &oHitList, TCollisionCommon::TOSHICGROUPFLAG_NONE, TFALSE );
 
 	TINT   iClosestHit      = -1;
 	TFLOAT fClosestDistance = TMath::MAXFLOAT;
@@ -1719,7 +1719,7 @@ void ABikeSteer::UpdateEffects( TFLOAT a_fDeltaTime )
 	{
 		if ( !m_pTailLight )
 		{
-			AAnimatableObject* pBikeObject = AAnimatableObjectManager::GetSingleton()->GetAttachedObjectByBoneName( TSTATICCAST( AAnimatedUnit, &GetParentUnit() )->GetAnimatableObject(), TPS8( body_loc ), 0 );
+			AAnimatableObject* pBikeObject = g_pAnimObjManager->GetAttachedObjectByBoneName( TSTATICCAST( AAnimatedUnit, &GetParentUnit() )->GetAnimatableObject(), TPS8( body_loc ), 0 );
 			TINT               iBone       = pBikeObject->GetModelInstance()->GetSkeletonInstance()->GetBoneID( "breaklight_loc" );
 
 			if ( iBone != -1 )
@@ -1732,7 +1732,7 @@ void ABikeSteer::UpdateEffects( TFLOAT a_fDeltaTime )
 
 		if ( !m_pFrontLight )
 		{
-			AAnimatableObject* pBikeObject = AAnimatableObjectManager::GetSingleton()->GetAttachedObjectByBoneName( TSTATICCAST( AAnimatedUnit, &GetParentUnit() )->GetAnimatableObject(), TPS8( body_loc ), 0 );
+			AAnimatableObject* pBikeObject = g_pAnimObjManager->GetAttachedObjectByBoneName( TSTATICCAST( AAnimatedUnit, &GetParentUnit() )->GetAnimatableObject(), TPS8( body_loc ), 0 );
 			TINT               iBone       = pBikeObject->GetModelInstance()->GetSkeletonInstance()->GetBoneID( "headlight_loc" );
 
 			if ( iBone != -1 )

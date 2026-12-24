@@ -336,7 +336,7 @@ void AChickenFireMinigameState::OnDeactivate()
 // $Barnyard: FUNCTION 00479ef0
 void AChickenFireMinigameState::GetLocatorPos( TVector4& a_rOutPos, const TCHAR* a_szLocator )
 {
-	a_rOutPos = ATerrainInterface::GetSingleton()->GetLocatorPos( a_szLocator );
+	a_rOutPos = g_pTerrain->GetLocatorPos( a_szLocator );
 }
 
 // $Barnyard: FUNCTION 00479f30
@@ -348,7 +348,7 @@ void AChickenFireMinigameState::SetPeckTransform( TVector4 a_vPosition, TVector4
 // $Barnyard: FUNCTION 0047a140
 void AChickenFireMinigameState::DestroyObjects()
 {
-	AAnimatableObjectManager* pManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pManager = g_pAnimObjManager;
 
 	while ( m_vecObjects1.Size() != 0 )
 	{
@@ -375,7 +375,7 @@ void AChickenFireMinigameState::DestroyObjects()
 // $Barnyard: FUNCTION 0047a220
 void AChickenFireMinigameState::DestroyObjects3()
 {
-	AAnimatableObjectManager* pManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pManager = g_pAnimObjManager;
 
 	while ( m_vecObjects3.Size() != 0 )
 	{
@@ -412,7 +412,7 @@ void AChickenFireMinigameState::OnRemoval()
 	ACameraManager::GetSingleton()->GetCurrentCamera()->SetFOV( DEFAULT_FOV );
 	TRenderInterface::GetSingleton()->BeginEndSceneHAL();
 
-	AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 	pAnimObjManager->DestroyAnimatableObject( m_pPlayerModel );
 	pAnimObjManager->DestroyAnimatableObject( m_pFreddy );
 
@@ -595,7 +595,7 @@ void AChickenFireMinigameState::OnInsertion()
 	m_bShowPlayerFloats = TFALSE;
 
 	APlayerManager*           pPlayerManager  = APlayerManager::GetSingleton();
-	AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 
 	m_iNumPlayers = pPlayerManager->GetCurrentPlayerSet()->GetHumanPlayerCount();
 
@@ -624,7 +624,7 @@ void AChickenFireMinigameState::OnInsertion()
 
 	ACameraManager::GetSingleton()->DetachCameraHelpers();
 
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 
 	m_vPeckPos = TVector4::VEC_NEGZ;
 	m_vPeckPos = pTerrain->GetLocatorPos( "player_start" );
@@ -810,7 +810,7 @@ void AChickenFireMinigameState::OnActivate()
 	}
 	else if ( m_eState <= 1 )
 	{
-		ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+		ATerrainInterface* pTerrain = g_pTerrain;
 		TVector4           vCamPos  = pTerrain->GetLocatorPos( "start_cam_pos" );
 		TVector4           vLookAt  = pTerrain->GetLocatorPos( "start_cam_lookat" );
 

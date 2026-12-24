@@ -37,7 +37,7 @@ TBOOL ASectionDoneJob::RunJob()
 		for ( TINT i = 0; i < iNumLODs; i++ )
 		{
 			auto pModelNode = m_pSection->m_ppLODModelsData[ m_eLODType ][ i ];
-			ATerrainInterface::GetSingleton()->CreateModelInstance( pModelNode, "", TNULL );
+			g_pTerrain->CreateModelInstance( pModelNode, "", TNULL );
 
 			if ( !ISZERO( m_pSection->m_aLODFlags[ m_eLODType ][ i ] & ATerrainSection::LODFLAGS_GLOW ) )
 			{
@@ -55,7 +55,7 @@ TBOOL ASectionDoneJob::RunJob()
 		g_pMemory->SetGlobalBlock( pOldMemBlock );
 
 		// Execute model node ready event if it is assigned
-		auto cbModelNodeReady = ATerrainInterface::GetSingleton()->GetOnModelNodeReadyCallback();
+		auto cbModelNodeReady = g_pTerrain->GetOnModelNodeReadyCallback();
 
 		if ( TNULL != cbModelNodeReady )
 		{
@@ -74,7 +74,7 @@ TBOOL ASectionDoneJob::RunJob()
 	m_pSection->SetLODReady( m_eLODType, TFALSE );
 	m_pSection->DestroyLOD( m_eLODType );
 
-	ATerrainInterface::GetSingleton()->QueueStreamingAssets();
+	g_pTerrain->QueueStreamingAssets();
 	return TTRUE;
 }
 

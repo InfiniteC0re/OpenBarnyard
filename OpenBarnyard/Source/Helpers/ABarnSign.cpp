@@ -43,14 +43,14 @@ void ABarnSign::Destroy()
 // $Barnyard: FUNCTION 0054d6f0
 void ABarnSign::SpawnAtLocator( const TCHAR* a_pszLocatorName )
 {
-	AAnimatableObjectType* pModelType = AAnimatableObjectManager::GetSingleton()->FindType( TPString8( "barnsign" ) );
+	AAnimatableObjectType* pModelType = g_pAnimObjManager->FindType( TPString8( "barnsign" ) );
 	TASSERT( TNULL != pModelType );
 
 	m_pModelInstance = pModelType->Instantiate();
 
 	// Get locator transform
 	TMatrix44 matLocator;
-	ATerrainInterface::GetSingleton()->GetLocatorTransform( a_pszLocatorName, matLocator );
+	g_pTerrain->GetLocatorTransform( a_pszLocatorName, matLocator );
 
 	// Update model instance
 	m_pModelInstance->SetTransform( matLocator );

@@ -1045,7 +1045,7 @@ void AInventoryState2::CreateItemObject( AUnitType* a_pType, TINT a_iIndex )
 	m_apTraits[ a_iIndex ] = TSTATICCAST( AObjectTraits, a_pType->FindStaticData( &TGetClass( AObjectTraits ) ) );
 
 	AUnitModelStaticData*     pModelData     = TSTATICCAST( AUnitModelStaticData, a_pType->FindStaticData( &TGetClass( AUnitModelStaticData ) ) );
-	AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 	m_apObjects[ a_iIndex ]                  = pObjectManager->CreateAnimatableObject( pObjectManager->FindType( pModelData->GetModelName( 0 ) ), TNULL, 0 );
 
 	m_apObjects[ a_iIndex ]->GetModelInstance()->SetUnlit();

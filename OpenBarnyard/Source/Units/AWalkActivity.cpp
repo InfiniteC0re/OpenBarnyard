@@ -673,7 +673,7 @@ AInteractionActivity::RESULT AWalkActivity::StartWalkBehind( AInteractionSequenc
 	vPoint.z += pTargetSteer->GetPosition()->z;
 
 	// NOTE: ATerrainInterface::SetToGroundHeightTop inlined
-	vPoint.y = ATerrainInterface::GetSingleton()->GetGroundHeightTop( vPoint.x, vPoint.z, 0 );
+	vPoint.y = g_pTerrain->GetGroundHeightTop( vPoint.x, vPoint.z, 0 );
 
 	for ( auto it = a_pSequence->GetCategoryBegin( m_eCategory ); it != a_pSequence->GetCategoryEnd( m_eCategory ); it++ )
 	{

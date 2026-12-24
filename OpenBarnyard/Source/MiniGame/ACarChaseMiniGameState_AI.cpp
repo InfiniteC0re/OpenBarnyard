@@ -261,14 +261,14 @@ void ACarChaseMiniGameState::Racer::UpdateFollow( ARacingCarSteer* a_pSteer, ARa
 	// Can't see the target: steer towards the most recent point of its trail that can be seen
 	TVector4 vRayStart( vPosition.x, vPosition.y - 2.0f, vPosition.z, vPosition.w );
 
-	if ( ATerrainInterface::GetSingleton()->CollideRay( vRayStart, vToTarget, fDistance, TNULL, TCollisionCommon::TOSHICGROUPFLAG_NONE, TFALSE ) == TTRUE && iNumPoints > 0 )
+	if ( g_pTerrain->CollideRay( vRayStart, vToTarget, fDistance, TNULL, TCollisionCommon::TOSHICGROUPFLAG_NONE, TFALSE ) == TTRUE && iNumPoints > 0 )
 	{
 		TINT iPoint = GetLastPointIndex();
 
 		vToTarget = aPoints[ iPoint ] - vRayStart;
 		fDistance = vToTarget.NormaliseMag();
 
-		if ( ATerrainInterface::GetSingleton()->CollideRay( vRayStart, vToTarget, fDistance, TNULL, TCollisionCommon::TOSHICGROUPFLAG_NONE, TTRUE ) )
+		if ( g_pTerrain->CollideRay( vRayStart, vToTarget, fDistance, TNULL, TCollisionCommon::TOSHICGROUPFLAG_NONE, TTRUE ) )
 		{
 			TBOOL bFound = TFALSE;
 
@@ -279,7 +279,7 @@ void ACarChaseMiniGameState::Racer::UpdateFollow( ARacingCarSteer* a_pSteer, ARa
 				vToTarget = aPoints[ iPoint ] - vRayStart;
 				fDistance = vToTarget.NormaliseMag();
 
-				if ( !ATerrainInterface::GetSingleton()->CollideRay( vRayStart, vToTarget, fDistance, TNULL, TCollisionCommon::TOSHICGROUPFLAG_NONE, TTRUE ) )
+				if ( !g_pTerrain->CollideRay( vRayStart, vToTarget, fDistance, TNULL, TCollisionCommon::TOSHICGROUPFLAG_NONE, TTRUE ) )
 				{
 					bFound = TTRUE;
 					break;
@@ -429,13 +429,13 @@ void ACarChaseMiniGameState::RespawnRacer1()
 	// On the ground
 	TFLOAT fDistance = 200.0f;
 
-	if ( ATerrainInterface::GetSingleton()->CollideRay( vPosition, TVector4::VEC_POSY, fDistance, TCollisionCommon::TOSHICGROUPFLAG_NONE, TFALSE ) == TTRUE )
+	if ( g_pTerrain->CollideRay( vPosition, TVector4::VEC_POSY, fDistance, TCollisionCommon::TOSHICGROUPFLAG_NONE, TFALSE ) == TTRUE )
 	{
 		vPosition.y += fDistance;
 	}
 	else
 	{
-		if ( ATerrainInterface::GetSingleton()->CollideRay( vPosition, TVector4::VEC_NEGY, fDistance, TCollisionCommon::TOSHICGROUPFLAG_NONE, TFALSE ) != TTRUE )
+		if ( g_pTerrain->CollideRay( vPosition, TVector4::VEC_NEGY, fDistance, TCollisionCommon::TOSHICGROUPFLAG_NONE, TFALSE ) != TTRUE )
 			return;
 
 		vPosition.y -= fDistance;
@@ -517,13 +517,13 @@ void ACarChaseMiniGameState::RespawnRacer2()
 	TFLOAT fDistance = 200.0f;
 	TFLOAT fGroundY;
 
-	if ( ATerrainInterface::GetSingleton()->CollideRay( vPosition, TVector4::VEC_POSY, fDistance, TCollisionCommon::TOSHICGROUPFLAG_NONE, TFALSE ) == TTRUE )
+	if ( g_pTerrain->CollideRay( vPosition, TVector4::VEC_POSY, fDistance, TCollisionCommon::TOSHICGROUPFLAG_NONE, TFALSE ) == TTRUE )
 	{
 		fGroundY = vPosition.y + fDistance;
 	}
 	else
 	{
-		if ( ATerrainInterface::GetSingleton()->CollideRay( vPosition, TVector4::VEC_NEGY, fDistance, TCollisionCommon::TOSHICGROUPFLAG_NONE, TFALSE ) != TTRUE )
+		if ( g_pTerrain->CollideRay( vPosition, TVector4::VEC_NEGY, fDistance, TCollisionCommon::TOSHICGROUPFLAG_NONE, TFALSE ) != TTRUE )
 			return;
 
 		fGroundY = vPosition.y - fDistance;

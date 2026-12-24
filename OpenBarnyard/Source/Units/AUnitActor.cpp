@@ -135,14 +135,14 @@ TBOOL AUnitActor::OnSequenceEvent( TINT a_iEvent, const void* a_pEventData )
 			AAnimatableObject* pActorAnimObj = TSTATICCAST( AAnimatedUnit, pActor )->GetAnimatableObject();
 
 			if ( pActorAnimObj->GetParentObject() )
-				AAnimatableObjectManager::GetSingleton()->DetachObject( pActorAnimObj, pActorAnimObj->GetParentObject() );
+				g_pAnimObjManager->DetachObject( pActorAnimObj, pActorAnimObj->GetParentObject() );
 
 			pActorAnimObj->DestroyAnimControllers();
-			AAnimatableObjectManager::GetSingleton()->AttachObject( pActorAnimObj, GetAnimatableObject(), TPString8(), strParentBone, TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
+			g_pAnimObjManager->AttachObject( pActorAnimObj, GetAnimatableObject(), TPString8(), strParentBone, TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
 		}
 		else if ( !strUnit.IsEmpty() )
 		{
-			AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+			AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 			AAnimatableObject*        pAnimObj        = pAnimObjManager->CreateAnimatableObject( pAnimObjManager->FindType( strUnit ), this, 0 );
 
 			pAnimObj->SetSkeletonUpdating( TTRUE, TTRUE );

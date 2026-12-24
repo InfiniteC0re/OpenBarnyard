@@ -214,7 +214,7 @@ void ASSeqCameraHelper::OnDetach()
 TINT ASSeqCameraHelper::GetVISGroup()
 {
 	if ( ms_szTerrain )
-		return ATerrainInterface::GetSingleton()->GetSectionIndex( ms_szTerrain );
+		return g_pTerrain->GetSectionIndex( ms_szTerrain );
 
 	return -1;
 }
@@ -235,7 +235,7 @@ TBOOL ASSeqCameraHelper::SetActive( TBOOL a_bActive, ASSeq* a_pSSeq, TINT a_iUnu
 			m_fSavedFOV  = m_pCamera->GetFOV();
 			m_fSavedNear = ARenderer::GetSingleton()->SetNear( 0.5f );
 
-			ATerrainInterface::GetSingleton()->SetGetCurrentVISGroupCallback( GetVISGroup );
+			g_pTerrain->SetGetCurrentVISGroupCallback( GetVISGroup );
 			return TTRUE;
 		}
 	}
@@ -246,7 +246,7 @@ TBOOL ASSeqCameraHelper::SetActive( TBOOL a_bActive, ASSeq* a_pSSeq, TINT a_iUnu
 		m_pCamera->SetFOV( m_fSavedFOV );
 		ARenderer::GetSingleton()->SetNear( m_fSavedNear );
 
-		ATerrainInterface::GetSingleton()->SetGetCurrentVISGroupCallback( ATerrainInterface::GetSectionPlayerIsIn );
+		g_pTerrain->SetGetCurrentVISGroupCallback( ATerrainInterface::GetSectionPlayerIsIn );
 		return TTRUE;
 	}
 
@@ -386,7 +386,7 @@ void ASSeqCameraHelper::Setup( const TCHAR* a_szModelName, ASSeq* a_pSSeq, const
 		TMatrix44 matSSeq = a_pSSeq->GetTransform();
 
 		// NOTE: retail copies the matrix of the transform object directly
-		TMatrix44 matWorld = TREINTERPRETCAST( const TMatrix44&, ATerrainInterface::GetSingleton()->GetLocatorList()->GetWorldTransform() );
+		TMatrix44 matWorld = TREINTERPRETCAST( const TMatrix44&, g_pTerrain->GetLocatorList()->GetWorldTransform() );
 
 		TMatrix44 matTransform;
 		matTransform.Multiply( matWorld, matSSeq );

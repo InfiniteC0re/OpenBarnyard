@@ -29,7 +29,7 @@ AModelSwapComponent::AModelSwapComponent()
 // $Barnyard: FUNCTION 0058ddb0
 AModelSwapComponent::~AModelSwapComponent()
 {
-	AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 
 	for ( TINT i = 0; i < m_aModels.Size(); i++ )
 	{
@@ -86,7 +86,7 @@ TBOOL AModelSwapComponent::CreateModels( AUnit* a_pUnit, AModelSwapComponentData
 
 		m_aModels.SetSize( iNumModels );
 
-		AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+		AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 
 		for ( TINT i = 0; i < iNumModels; i++ )
 		{

@@ -393,7 +393,7 @@ AInteractionActivity::RESULT ASpawnActivity::Update( AInteractionSequence* a_pSe
 		}
 		else if ( m_uiFlags & FLAGS_LOCATOR )
 		{
-			ATerrainLocator* pLocator = ATerrainInterface::GetSingleton()->FindLocator( m_strLocator.GetString() );
+			ATerrainLocator* pLocator = g_pTerrain->FindLocator( m_strLocator.GetString() );
 
 			if ( pLocator )
 			{

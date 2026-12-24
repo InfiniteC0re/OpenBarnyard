@@ -64,7 +64,7 @@ TBOOL APrecisionRacoon::Create( AUnitTransform* a_pTransform )
 	if ( !ACharacterUnit::Create( a_pTransform ) )
 		return TFALSE;
 
-	AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 	m_pSlingshot                             = pObjectManager->CreateAnimatableObject( pObjectManager->FindType( TPS8( precision_slingshot ) ), TNULL, 0 );
 	m_pSlingshot->SetSkeletonUpdating( TFALSE, TTRUE );
 
@@ -90,7 +90,7 @@ void APrecisionRacoon::OnDestroy()
 {
 	if ( m_pSlingshot )
 	{
-		AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_pSlingshot );
+		g_pAnimObjManager->DestroyAnimatableObject( m_pSlingshot );
 		m_pSlingshot = TNULL;
 	}
 
@@ -223,7 +223,7 @@ void APrecisionRacoon::SetMilked( TBOOL a_bMilked )
 // $Barnyard: FUNCTION 00501e80
 void APrecisionRacoon::UpdateSlingshot( TFLOAT a_fDeltaTime )
 {
-	AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 	AAnimatableObject*        pBallObject    = TSTATICCAST( AAnimatedUnit, m_pBall )->GetAnimatableObject();
 
 	switch ( m_eSlingshot )

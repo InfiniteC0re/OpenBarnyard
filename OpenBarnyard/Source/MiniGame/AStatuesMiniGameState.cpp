@@ -218,7 +218,7 @@ void AStatuesMiniGameState::OnInsertion()
 	m_oHud.Create( &m_GUIElement );
 	m_oHud.Hide();
 
-	AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 	APlayerProfileManager*    pProfileManager = APlayerProfileManager::GetSingleton();
 
 	// The player: a statue model and an "on all fours" model
@@ -236,7 +236,7 @@ void AStatuesMiniGameState::OnInsertion()
 
 	TVector4    vPlayerPos( 33.750965f, -8.732336f, 5.554926f, 1.0f );
 	TQuaternion quatPlayerRot( 0.994019f, 0.0f, -0.10921f, 1.0f );
-	ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( "Locator_AmericanM", vPlayerPos, quatPlayerRot );
+	g_pTerrain->GetLocatorPosAndRot( "Locator_AmericanM", vPlayerPos, quatPlayerRot );
 
 	// NOTE: retail hands the locator rotation to SetTransform (00610b90) as the direction
 	m_pStatue->GetModelInstance()->SetTransform( vPlayerPos, *TREINTERPRETCAST( TVector4*, &quatPlayerRot ) );
@@ -259,13 +259,13 @@ void AStatuesMiniGameState::OnInsertion()
 	if ( m_bIsMrsBeady )
 	{
 		m_pWatcher = pAnimObjManager->CreateAnimatableObject( pAnimObjManager->FindType( TPS8( mrbeady_anims ) ), TNULL, 0 );
-		ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( "Locator_MrBeady", vPos, quatRot );
+		g_pTerrain->GetLocatorPosAndRot( "Locator_MrBeady", vPos, quatRot );
 		m_pWatcher->GetModelInstance()->SetTransform( vPos, *TREINTERPRETCAST( TVector4*, &quatRot ) );
 		m_pWatcher->SetSkeletonUpdating( TTRUE, TTRUE );
 		m_pWatcher->SetVisible( TTRUE );
 
 		m_pMrsBeady = pAnimObjManager->CreateAnimatableObject( pAnimObjManager->FindType( TPS8( mrsbeady_anims ) ), TNULL, 0 );
-		ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( "Locator_MrsBeady", vPos, quatRot );
+		g_pTerrain->GetLocatorPosAndRot( "Locator_MrsBeady", vPos, quatRot );
 		m_pMrsBeady->GetModelInstance()->SetTransform( vPos, *TREINTERPRETCAST( TVector4*, &quatRot ) );
 		m_pMrsBeady->SetSkeletonUpdating( TTRUE, TTRUE );
 		m_pMrsBeady->SetVisible( TTRUE );
@@ -274,7 +274,7 @@ void AStatuesMiniGameState::OnInsertion()
 	{
 		m_pMrsBeady = TNULL;
 		m_pWatcher  = pAnimObjManager->CreateAnimatableObject( pAnimObjManager->FindType( TPS8( mailman_anims ) ), TNULL, 0 );
-		ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( "Locator_MailMan", vPos, quatRot );
+		g_pTerrain->GetLocatorPosAndRot( "Locator_MailMan", vPos, quatRot );
 		m_pWatcher->GetModelInstance()->SetTransform( vPos, *TREINTERPRETCAST( TVector4*, &quatRot ) );
 		m_pWatcher->SetSkeletonUpdating( TTRUE, TTRUE );
 		m_pWatcher->SetVisible( TTRUE );
@@ -309,7 +309,7 @@ void AStatuesMiniGameState::OnInsertion()
 		{
 			AAnimatableObject* pOther = pAnimObjManager->CreateAnimatableObject( pAnimObjManager->FindType( *apOtherTypes[ i ] ), TNULL, 0 );
 
-			ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( "Locator_OtherCharacters", vPos, quatRot );
+			g_pTerrain->GetLocatorPosAndRot( "Locator_OtherCharacters", vPos, quatRot );
 			pOther->GetModelInstance()->SetTransform( vPos, *TREINTERPRETCAST( TVector4*, &quatRot ) );
 			pOther->SetSkeletonUpdating( TTRUE, TTRUE );
 			pOther->SetVisible( TTRUE );
@@ -325,8 +325,8 @@ void AStatuesMiniGameState::OnInsertion()
 	if ( m_bIsMrsBeady )
 	{
 		ACamera* pCamera                      = ACameraManager::GetSingleton()->GetCurrentCamera();
-		pCamera->GetMatrix().GetTranslation() = ATerrainInterface::GetSingleton()->GetLocatorPos( "Locator_cam" );
-		pCamera->LookAtPoint( ATerrainInterface::GetSingleton()->GetLocatorPos( "Locator_camTarget" ) );
+		pCamera->GetMatrix().GetTranslation() = g_pTerrain->GetLocatorPos( "Locator_cam" );
+		pCamera->LookAtPoint( g_pTerrain->GetLocatorPos( "Locator_camTarget" ) );
 	}
 	else
 	{
@@ -435,7 +435,7 @@ void AStatuesMiniGameState::OnRemoval()
 	m_oHud.Destroy();
 	RemoveShadows();
 
-	AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 	pAnimObjManager->DestroyAnimatableObject( m_pStatue );
 	pAnimObjManager->DestroyAnimatableObject( m_pQuad );
 	pAnimObjManager->DestroyAnimatableObject( m_pWatcher );

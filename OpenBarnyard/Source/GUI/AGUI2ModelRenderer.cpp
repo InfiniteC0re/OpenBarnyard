@@ -203,7 +203,7 @@ void AGUI2ModelRenderer::DestroyObjects()
 {
 	while ( m_pObjects->iNumObjects != 0 )
 	{
-		AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_pObjects->aObjects[ m_pObjects->iNumObjects - 1 ].pObject );
+		g_pAnimObjManager->DestroyAnimatableObject( m_pObjects->aObjects[ m_pObjects->iNumObjects - 1 ].pObject );
 		m_pObjects->RemoveLast();
 	}
 }

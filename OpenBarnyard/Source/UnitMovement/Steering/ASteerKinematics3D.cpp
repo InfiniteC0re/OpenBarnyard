@@ -881,7 +881,7 @@ void ASteerKinematics3D::UpdateObstruction( TFLOAT a_fDeltaTime )
 	vCenter.y -= 0.6f;
 
 	TVector4 vEndPosition;
-	TBOOL    bTerrainHit = ATerrainInterface::GetSingleton()->SlideSweptSphere( vCenter, 0.4f, *GetFacingDir(), fDistance, 0.15f, 1.0f, fStepHeight, vEndPosition, -0.13f, 0.4f );
+	TBOOL    bTerrainHit = g_pTerrain->SlideSweptSphere( vCenter, 0.4f, *GetFacingDir(), fDistance, 0.15f, 1.0f, fStepHeight, vEndPosition, -0.13f, 0.4f );
 
 	TFLOAT fPushSpeed = 5.0f;
 

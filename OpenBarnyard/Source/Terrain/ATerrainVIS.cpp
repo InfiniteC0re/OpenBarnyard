@@ -15,7 +15,7 @@
 // $Barnyard: FUNCTION 005ed550
 void ATerrainVIS::LoadSkeleton()
 {
-	auto pTerrain         = ATerrainInterface::GetSingleton();
+	auto pTerrain         = g_pTerrain;
 	auto pPersistantBlock = pTerrain->m_pTerrainVIS->m_pPersistantTerrainBlock;
 
 	m_pLocatorList = new ( pPersistantBlock->GetMemBlock() ) ATerrainLocatorList();
@@ -36,7 +36,7 @@ void ATerrainVIS::LoadSkeleton()
 // $Barnyard: FUNCTION 005edb70
 void ATerrainVIS::Destroy()
 {
-	auto pTerrain = ATerrainInterface::GetSingleton();
+	auto pTerrain = g_pTerrain;
 
 	for ( TINT i = 0; i < m_iNumSections; i++ )
 	{

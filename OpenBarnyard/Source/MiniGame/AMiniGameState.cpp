@@ -469,7 +469,7 @@ void AMiniGameState::OnSetupPlayers()
 // $Barnyard: FUNCTION 0046bc20
 void AMiniGameState::CreateCharityActors( TBOOL a_bWithCollision )
 {
-	AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 
 	if ( !m_pCharityEveret )
 	{
@@ -499,7 +499,7 @@ void AMiniGameState::CreateCharityActors( TBOOL a_bWithCollision )
 // $Barnyard: FUNCTION 0046bd80
 void AMiniGameState::DestroyCharityActors()
 {
-	AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 
 	if ( m_pCharityEveret )
 	{

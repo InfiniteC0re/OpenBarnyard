@@ -836,7 +836,7 @@ void ABikeManager::LoadBikeAssets()
 	TTRB* pTRB = AAssetLoader::GetAssetTRB( AAssetType_AssetPack );
 	AMaterialLibraryManager::GetSingleton()->LoadLibrary( m_aBikeTypes[ m_iLoadedBikeType ], pTRB, TTRUE );
 	AKeyFrameLibraryManager::GetSingleton()->LoadLibrary( m_aBikeTypes[ m_iLoadedBikeType ], pTRB );
-	AAnimatableObjectManager::GetSingleton()->LoadAnimObjType( m_aBikeTypes[ m_iLoadedBikeType ], TNULL, TFALSE );
+	g_pAnimObjManager->LoadAnimObjType( m_aBikeTypes[ m_iLoadedBikeType ], TNULL, TFALSE );
 }
 
 // $Barnyard: FUNCTION 005402d0
@@ -844,7 +844,7 @@ void ABikeManager::DestroyBikeAssets()
 {
 	if ( m_iLoadedBikeType != -1 )
 	{
-		AAnimatableObjectManager::GetSingleton()->DestroyType( m_aBikeTypes[ m_iLoadedBikeType ] );
+		g_pAnimObjManager->DestroyType( m_aBikeTypes[ m_iLoadedBikeType ] );
 		AKeyFrameLibraryManager::GetSingleton()->UnrefLibrary( m_aBikeTypes[ m_iLoadedBikeType ] );
 		AMaterialLibraryManager::GetSingleton()->UnrefLibrary( m_aBikeTypes[ m_iLoadedBikeType ], TTRUE );
 		m_iLoadedBikeType = -1;

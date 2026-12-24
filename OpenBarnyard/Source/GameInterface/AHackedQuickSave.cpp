@@ -702,7 +702,7 @@ TBOOL AHackedQuickSave::SavePlayer()
 
 		if ( AGameLoader::IsMainGameLoaded() )
 		{
-			ASimPersistData::GetSingleton()->SetTerrainVIS( ATerrainInterface::GetSingleton()->GetSectionIndexAtPoint( *pPlayer->GetSteer()->GetPosition(), TTRUE ) );
+			ASimPersistData::GetSingleton()->SetTerrainVIS( g_pTerrain->GetSectionIndexAtPoint( *pPlayer->GetSteer()->GetPosition(), TTRUE ) );
 		}
 	}
 

@@ -437,7 +437,7 @@ void AAnimatableObject::UpdateAttachmentTransform()
 // $Barnyard: FUNCTION 0057b970
 void AAnimatableObject::AttachToLocator( const TCHAR* a_szLocator )
 {
-	m_oAttachmentInfo.pLocator = ATerrainInterface::GetSingleton()->FindLocator( a_szLocator );
+	m_oAttachmentInfo.pLocator = g_pTerrain->FindLocator( a_szLocator );
 }
 
 // $Barnyard: FUNCTION 0057be00
@@ -453,7 +453,7 @@ void AAnimatableObject::UpdateLocatorTransform()
 	m_oAttachmentInfo.pLocator->GetMatrix( matLocator );
 
 	TMatrix44 matWorld;
-	ATerrainInterface::GetSingleton()->GetLocatorList()->GetWorldTransform().GetLocalMatrixImp( matWorld );
+	g_pTerrain->GetLocatorList()->GetWorldTransform().GetLocalMatrixImp( matWorld );
 
 	TMatrix44 matTransform;
 	matTransform.Multiply( matWorld, matLocator );

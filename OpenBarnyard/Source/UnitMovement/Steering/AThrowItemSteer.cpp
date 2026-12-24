@@ -180,7 +180,7 @@ TBOOL AThrowItemSteer::Update( TFLOAT a_fDeltaTime )
 
 	if ( !m_bStopped )
 	{
-		while ( iNumBounces < 4 && fMoveLength > 0.0f && ATerrainInterface::GetSingleton()->CollideRay( m_vecPosition, vecMove, fDistance, &oHitList, m_eIgnoreGroups, TFALSE ) )
+		while ( iNumBounces < 4 && fMoveLength > 0.0f && g_pTerrain->CollideRay( m_vecPosition, vecMove, fDistance, &oHitList, m_eIgnoreGroups, TFALSE ) )
 		{
 			TVector4 vecNormal = oHitList.aHits[ 0 ].GetNormal();
 			oHitList.Clear();
@@ -237,7 +237,7 @@ TBOOL AThrowItemSteer::Update( TFLOAT a_fDeltaTime )
 			if ( !ACollisionManager::GetSingleton()->CollideRayWithTerrain( oRay, &fDistance, m_eIgnoreGroups ) )
 			{
 				// There's no ground below, put the unit back on top of it
-				TFLOAT fGroundHeight = ATerrainInterface::GetSingleton()->GetGroundHeightTop( m_vecPosition.x, m_vecPosition.z, TCollisionCommon::TOSHICGROUPFLAG_NONE );
+				TFLOAT fGroundHeight = g_pTerrain->GetGroundHeightTop( m_vecPosition.x, m_vecPosition.z, TCollisionCommon::TOSHICGROUPFLAG_NONE );
 				PlayLandSound();
 
 				m_bStopped      = TTRUE;

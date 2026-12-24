@@ -386,7 +386,7 @@ void AWorldDebugDraw::RenderSteering( ACamera* a_pCamera )
 
 void AWorldDebugDraw::RenderLocators( ACamera* a_pCamera )
 {
-	ATerrainInterface*   pTerrain     = ATerrainInterface::GetSingleton();
+	ATerrainInterface*   pTerrain     = g_pTerrain;
 	ATerrainLocatorList* pLocatorList = pTerrain ? pTerrain->GetLocatorList() : TNULL;
 
 	if ( !pLocatorList || !pLocatorList->GetHeader() )

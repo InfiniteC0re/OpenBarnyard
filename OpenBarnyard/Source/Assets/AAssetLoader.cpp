@@ -150,7 +150,7 @@ TBOOL AAssetLoader::DestroyAssetPackOfLibrary( const TCHAR* a_szLibraryName )
 		const PBPropertyValue* pAnimObjTypes = pProperties->GetProperty( "AnimObjTypes" );
 		if ( pAnimObjTypes && AAnimatableObjectManager::IsSingletonCreated() )
 		{
-			AAnimatableObjectManager::GetSingleton()->UnloadTypesFromProperties( pAnimObjTypes );
+			g_pAnimObjManager->UnloadTypesFromProperties( pAnimObjTypes );
 			g_oLoadScreen.Update( 1.0f, TTRUE );
 		}
 
@@ -276,7 +276,7 @@ TBOOL AAssetLoader::CreateAssetsFromLibrary( const TCHAR* a_szLibraryName )
 		// Load animatable object types (Data/ModelTypes/Libs/<library>.trb)
 		if ( pProperties->GetProperty( "AnimObjTypes" ) )
 		{
-			AAnimatableObjectManager::GetSingleton()->LoadTypesFromLibrary( strLibName.GetString() );
+			g_pAnimObjManager->LoadTypesFromLibrary( strLibName.GetString() );
 			g_oLoadScreen.Update( 1.0f, TTRUE );
 		}
 
@@ -388,7 +388,7 @@ void AAssetLoader::LoadPlayerCharacter( const PBPropertyValue* a_pProperty )
 
 		for ( TUINT i = 0; i < pTypes->GetSize(); i++ )
 		{
-			AAnimatableObjectManager::GetSingleton()->LoadAnimObjType( pTypes->GetValue( i )->GetTPString8(), TNULL, bDisableBreakpoints );
+			g_pAnimObjManager->LoadAnimObjType( pTypes->GetValue( i )->GetTPString8(), TNULL, bDisableBreakpoints );
 			g_oLoadScreen.Update( 1.0f, TTRUE );
 		}
 	}
@@ -420,7 +420,7 @@ void AAssetLoader::UnloadPlayerCharacter( const PBPropertyValue* a_pProperty )
 	// Unload animatable object types
 	if ( const PBPropertyValue* pAnimObjTypes = pCharacterProperties->GetProperty( "AnimObjTypes" ) )
 	{
-		AAnimatableObjectManager::GetSingleton()->UnloadTypesFromProperties( pAnimObjTypes );
+		g_pAnimObjManager->UnloadTypesFromProperties( pAnimObjTypes );
 		g_oLoadScreen.Update( 1.0f, TTRUE );
 	}
 

@@ -246,7 +246,7 @@ void AKidBikeSteer::UpdateTransform( TVector4 a_vDirection )
 	m_vPosition.x += vOffset.x;
 	m_vPosition.y += vOffset.y;
 	m_vPosition.z += vOffset.z;
-	m_vPosition.y = ATerrainInterface::GetSingleton()->GetGroundHeightTop( m_vPosition.x, m_vPosition.z, 0 );
+	m_vPosition.y = g_pTerrain->GetGroundHeightTop( m_vPosition.x, m_vPosition.z, 0 );
 
 	// NOTE: the model of the bike rides along its second row (BASISVECTOR_UP) and the third row
 	// (BASISVECTOR_FORWARD) points up (-Y is up in the world)
@@ -264,7 +264,7 @@ void AKidBikeSteer::UpdateTransform( TVector4 a_vDirection )
 		TMatrix44::TransformVector( m_oTransform.AsBasisVector4( BASISVECTOR_TRANSLATION ), m_oTransform, m_avWheelOffsets[ i ] );
 
 		m_avWheels[ i ]   = m_oTransform.AsBasisVector4( BASISVECTOR_TRANSLATION );
-		m_avWheels[ i ].y = ATerrainInterface::GetSingleton()->GetGroundHeightTop( m_avWheels[ i ].x, m_avWheels[ i ].z, 0 );
+		m_avWheels[ i ].y = g_pTerrain->GetGroundHeightTop( m_avWheels[ i ].x, m_avWheels[ i ].z, 0 );
 	}
 
 	// Pitch the bike along the line between its wheels

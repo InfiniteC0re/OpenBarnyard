@@ -190,7 +190,7 @@ void AGUISystem::SetPicture( const Toshi::TPString8& a_rName )
 	{
 		if ( ATerrainInterface::IsSingletonCreated() )
 		{
-			ATerrainInterface::GetSingleton()->WaitUntilLoaded();
+			g_pTerrain->WaitUntilLoaded();
 		}
 
 		m_MatLibPicture.Create( a_rName );
@@ -226,7 +226,7 @@ void AGUISystem::SetBackgroundPicture( const TPString8& a_rName )
 	if ( bChanged )
 	{
 		if ( ATerrainInterface::IsSingletonCreated() )
-			ATerrainInterface::GetSingleton()->WaitUntilLoaded();
+			g_pTerrain->WaitUntilLoaded();
 
 		m_oBackgroundPicture.Create( a_rName );
 		m_oBackgroundPicture.Flush();

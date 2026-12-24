@@ -97,7 +97,7 @@ void ATerrainSectionHudElement::Update( TFLOAT a_fDeltaTime )
 	vecPosition.y -= 1.0f;
 
 	// Show the name of the area of the terrain once the player enters a differently named one
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 	ATerrainSection*   pSection = pTerrain->FindSectionAtPoint( vecPosition, TTRUE );
 
 	if ( pSection && pSection != m_pSection )

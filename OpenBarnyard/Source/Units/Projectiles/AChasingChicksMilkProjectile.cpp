@@ -100,7 +100,7 @@ void AChasingChicksMilkProjectile::OnHit()
 		TFLOAT   fDistance;
 		TVector4 vNormal;
 
-		if ( ATerrainInterface::GetSingleton()->CollideSphere( vSphere, fDistance, vNormal, -1, TCollisionCommon::TOSHICGROUPFLAG( 0 ) ) && vNormal.y < -0.707f )
+		if ( g_pTerrain->CollideSphere( vSphere, fDistance, vNormal, -1, TCollisionCommon::TOSHICGROUPFLAG( 0 ) ) && vNormal.y < -0.707f )
 		{
 			// A puddle on the ground
 			ASplashManager::GetSingleton()->Spawn( m_vPosition, TVector4::VEC_NEGY, 1.5f, ASplashManager::SPLASHTYPE_MILK );

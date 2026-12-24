@@ -179,9 +179,9 @@ void APrecisionTargetItem::UpdateAI( TFLOAT a_fDeltaTime )
 		TFLOAT            fGround;
 
 		if ( iArea > -1 )
-			fGround = ATerrainInterface::GetSingleton()->GetGroundHeight( vPosition.x, pNetwork->m_pINetwork->m_pAreas[ iArea ].m_fBaseHeight, vPosition.z, TCollisionCommon::TOSHICGROUPFLAG( 0 ) );
+			fGround = g_pTerrain->GetGroundHeight( vPosition.x, pNetwork->m_pINetwork->m_pAreas[ iArea ].m_fBaseHeight, vPosition.z, TCollisionCommon::TOSHICGROUPFLAG( 0 ) );
 		else
-			fGround = ATerrainInterface::GetSingleton()->GetGroundHeightTop( vPosition.x, vPosition.z, TCollisionCommon::TOSHICGROUPFLAG( 0 ) );
+			fGround = g_pTerrain->GetGroundHeightTop( vPosition.x, vPosition.z, TCollisionCommon::TOSHICGROUPFLAG( 0 ) );
 
 		if ( vPosition.y > fGround )
 		{

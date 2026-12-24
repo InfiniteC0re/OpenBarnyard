@@ -298,7 +298,7 @@ void ABikeRaceMicroGame::OnInsertion()
 	m_pTrackModel = AModelRepos::GetSingleton()->InstantiateNewModel( strName, TNULL );
 
 	// NOTE: retail copies the matrix of the transform object directly
-	TMatrix44 matWorld = TREINTERPRETCAST( const TMatrix44&, ATerrainInterface::GetSingleton()->GetLocatorList()->GetWorldTransform() );
+	TMatrix44 matWorld = TREINTERPRETCAST( const TMatrix44&, g_pTerrain->GetLocatorList()->GetWorldTransform() );
 	m_pTrackModel->SetTransform( matWorld );
 	m_pTrackModel->SetSkeletonUpdating( TTRUE );
 
@@ -456,11 +456,11 @@ void ABikeRaceMicroGame::OnInsertion()
 	AMiniGameState::OnInsertion();
 	m_oPickUpHudElement.SetForceHide( TFALSE );
 
-	ATerrainInterface::GetSingleton()->WaitUntilLoaded();
+	g_pTerrain->WaitUntilLoaded();
 	SetupTrack();
 
 	// The finish line, 3.5 back along its axis
-	ATerrainInterface::GetSingleton()->FindLocator( "bikefinishline" )->GetMatrix( m_matFinishLine );
+	g_pTerrain->FindLocator( "bikefinishline" )->GetMatrix( m_matFinishLine );
 
 	TVector4 vecAxis = m_matFinishLine.AsBasisVector4( BASISVECTOR_RIGHT );
 	TVector4 vecOffset;
@@ -510,7 +510,7 @@ void ABikeRaceMicroGame::OnRemoval()
 	for ( TINT i = 0; i <= m_pTrack->iNumRivals; i++ )
 		AUnitManager::GetSingleton()->DestroyUnit( GetBikerUnit( i ) );
 
-	AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 
 	for ( TINT i = 0; i < m_iNumSpectators; i++ )
 		pObjectManager->DestroyAnimatableObject( m_apSpectators[ i ] );
@@ -558,7 +558,7 @@ void ABikeRaceMicroGame::OnRemoval()
 
 	// Put the locators of the terrain back
 	if ( m_szOldSkeleton && !TSystemManager::Quitted() )
-		ATerrainInterface::GetSingleton()->ReloadSkeleton( m_szOldSkeleton );
+		g_pTerrain->ReloadSkeleton( m_szOldSkeleton );
 
 	if ( AMiniGameManager::GetSingleton()->GetMiniGameVariant() == CHARITY_VARIANT )
 		DestroyCharityActors();
@@ -630,8 +630,8 @@ void ABikeRaceMicroGame::UpdateGameOver( TFLOAT a_fDeltaTime )
 		for ( TINT i = 1; i <= m_pTrack->iNumRivals; i++ )
 			GetBikerSteer( i )->Stop( TFALSE );
 
-		ATerrainInterface::GetSingleton()->CancelStreaming();
-		ATerrainInterface::GetSingleton()->WaitUntilLoaded();
+		g_pTerrain->CancelStreaming();
+		g_pTerrain->WaitUntilLoaded();
 
 		AGameStateController::GetSingleton()->PushState( new AAnticGameOverState( GetResults(), TFALSE ) );
 	}

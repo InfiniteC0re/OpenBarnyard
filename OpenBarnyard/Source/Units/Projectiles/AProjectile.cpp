@@ -108,7 +108,7 @@ TBOOL AProjectile::CheckWorldCollision()
 	TFLOAT fHitDistance = fDistance;
 
 	// Line test against the collision world
-	if ( ATerrainInterface::GetSingleton()->CollideRay( m_vPrevPosition, vMovement, fHitDistance, TCollisionCommon::TOSHICGROUPFLAG( m_uiCollisionMask ), TTRUE ) )
+	if ( g_pTerrain->CollideRay( m_vPrevPosition, vMovement, fHitDistance, TCollisionCommon::TOSHICGROUPFLAG( m_uiCollisionMask ), TTRUE ) )
 	{
 		// Moves the projectile to the hit point
 		vMovement.Multiply( fHitDistance );

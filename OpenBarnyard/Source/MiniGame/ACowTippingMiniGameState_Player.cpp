@@ -162,7 +162,7 @@ void ACowTippingMiniGameState::ResetCrate( void* a_pUnk1 )
 {
 	Crate* pRecord = TSTATICCAST( Crate, a_pUnk1 );
 
-	AAnimatableObjectManager::GetSingleton()->DetachObject( pRecord->pObject, pRecord->pObject->GetParentObject() );
+	g_pAnimObjManager->DetachObject( pRecord->pObject, pRecord->pObject->GetParentObject() );
 	pRecord->pObject->SetOpacity( 1.0f, TTRUE );
 	pRecord->pObject->SetSkeletonUpdating( TTRUE, TTRUE );
 	pRecord->iState    = Crate::CRATESTATE_FALLING;
@@ -177,7 +177,7 @@ TBOOL ACowTippingMiniGameState::SetAmmoCount( TINT a_iUnk1, TINT a_iUnk2 )
 	if ( iCount > m_iMaxAmmo )
 		iCount = m_iMaxAmmo;
 
-	if ( a_iUnk1 == m_iProjectileType && AAnimatableObjectManager::GetSingleton()->GetAttachedObject( m_pLauncher, m_iLauncherGunEndBone, 0 ) )
+	if ( a_iUnk1 == m_iProjectileType && g_pAnimObjManager->GetAttachedObject( m_pLauncher, m_iLauncherGunEndBone, 0 ) )
 		iCount--;
 
 	m_aProjectileLists[ a_iUnk1 ].iAmmo = iCount;
@@ -196,7 +196,7 @@ TINT ACowTippingMiniGameState::GetAmmoCount( TINT a_iUnk1 )
 	if ( iCount > m_iMaxAmmo )
 		pList->iAmmo = m_iMaxAmmo;
 
-	if ( a_iUnk1 == m_iProjectileType && AAnimatableObjectManager::GetSingleton()->GetAttachedObject( m_pLauncher, m_iLauncherGunEndBone, 0 ) )
+	if ( a_iUnk1 == m_iProjectileType && g_pAnimObjManager->GetAttachedObject( m_pLauncher, m_iLauncherGunEndBone, 0 ) )
 	{
 		iCount++;
 
@@ -541,13 +541,13 @@ void ACowTippingMiniGameState::DropKidTomato( TINT a_iUnk1 )
 	if ( !CT_IsStageType23( this ) )
 		pParent = pParent->FindAttachedObject( m_iRaccoonHandBone );
 
-	AAnimatableObject* pAttached = AAnimatableObjectManager::GetSingleton()->GetAttachedObject( pParent, m_iSlingshotBone, 0 );
+	AAnimatableObject* pAttached = g_pAnimObjManager->GetAttachedObject( pParent, m_iSlingshotBone, 0 );
 
 	if ( pAttached )
 	{
 		TINT  iList       = a_iUnk1;
 		void* pProjectile = FindProjectileByObjectEx( pAttached, &iList );
-		AAnimatableObjectManager::GetSingleton()->DetachObject( pAttached, pParent );
+		g_pAnimObjManager->DetachObject( pAttached, pParent );
 
 		if ( pProjectile )
 			FreeProjectile( pProjectile, iList );
@@ -651,7 +651,7 @@ void ACowTippingMiniGameState::UpdateFadingUnits( TFLOAT a_fUnk1 )
 					pNode->iState = PopUpUnit::POPUPSTATE_HIT;
 					pUnit->GetAnimatableObject()->PlayAnimation( TPS8( down ) );
 
-					AAnimatableObject* pAttached = AAnimatableObjectManager::GetSingleton()->GetAttachedObjectByBoneName( CT_UNIT( pNode, pUnit )->GetAnimatableObject(), TPS8( cb_rlocator ), 0 );
+					AAnimatableObject* pAttached = g_pAnimObjManager->GetAttachedObjectByBoneName( CT_UNIT( pNode, pUnit )->GetAnimatableObject(), TPS8( cb_rlocator ), 0 );
 
 					if ( pAttached )
 						ResetCrate( FindCrateByObject( TREINTERPRETCAST( TINT, pAttached ) ) );
@@ -713,7 +713,7 @@ void ACowTippingMiniGameState::LoadKidSlingshot( void** a_pUnk1 )
 	if ( !CT_IsStageType23( this ) )
 		pParent = pParent->FindAttachedObject( m_iRaccoonHandBone );
 
-	if ( !AAnimatableObjectManager::GetSingleton()->GetAttachedObject( pParent, m_iSlingshotBone, 0 ) )
+	if ( !g_pAnimObjManager->GetAttachedObject( pParent, m_iSlingshotBone, 0 ) )
 	{
 		// Puts a new tomato into the slingshot
 		Projectile* pProjectile = TREINTERPRETCAST( Projectile*, CT_LIST( m_aProjectileLists[ 1 ].llFree ).PopFront() );
@@ -723,7 +723,7 @@ void ACowTippingMiniGameState::LoadKidSlingshot( void** a_pUnk1 )
 		AAnimatableObject* pObject   = pProjectile->pObject;
 
 		pObject->GetModelInstance()->SetTranslation( m_vPlayerPos.AsVector3() );
-		AAnimatableObjectManager::GetSingleton()->AttachObject( pObject, pParent, 0, m_iSlingshotBone, TVector4::VEC_ZERO, qRotation, 1.0f );
+		g_pAnimObjManager->AttachObject( pObject, pParent, 0, m_iSlingshotBone, TVector4::VEC_ZERO, qRotation, 1.0f );
 		pObject->SetSkeletonUpdating( TTRUE, TTRUE );
 		pObject->SetVisible( TTRUE );
 	}
@@ -1099,7 +1099,7 @@ void ACowTippingMiniGameState::UpdateAiming( TFLOAT a_fUnk1, TINT a_iUnk2 )
 	if ( m_aPlayers[ m_iCurrentPlayer ].aPowerUps[ 2 ].fTime > 0.0f )
 		fRadiusScale = m_fAimLockRadiusScale;
 
-	ATerrainInterface::GetSingleton()->CollideRay( vRayOrigin, vRayDirection, fRayLength, 0, TTRUE );
+	g_pTerrain->CollideRay( vRayOrigin, vRayDirection, fRayLength, 0, TTRUE );
 
 	if ( !a_iUnk2 )
 	{
@@ -1318,7 +1318,7 @@ void ACowTippingMiniGameState::UpdateAiming( TFLOAT a_fUnk1, TINT a_iUnk2 )
 			rvTarget.y += vStep.y;
 			rvTarget.z += vStep.z;
 
-			ATerrainInterface::GetSingleton()->SetToGroundHeightTop( rvTarget, 0 );
+			g_pTerrain->SetToGroundHeightTop( rvTarget, 0 );
 			rvTarget.y -= 0.2f;
 		}
 
@@ -1534,8 +1534,8 @@ void ACowTippingMiniGameState::KidFireTomato( void* a_pUnk1 )
 	if ( !CT_IsStageType23( this ) )
 		pParent = pParent->FindAttachedObject( m_iRaccoonHandBone );
 
-	AAnimatableObject* pAttached = AAnimatableObjectManager::GetSingleton()->GetAttachedObject( pParent, m_iSlingshotBone, 0 );
-	AAnimatableObjectManager::GetSingleton()->DetachObject( pAttached, pParent );
+	AAnimatableObject* pAttached = g_pAnimObjManager->GetAttachedObject( pParent, m_iSlingshotBone, 0 );
+	g_pAnimObjManager->DetachObject( pAttached, pParent );
 
 	TVector4 vPosition;
 	pAttached->GetModelInstance()->GetPosition( vPosition );
@@ -1620,7 +1620,7 @@ void ACowTippingMiniGameState::UpdateShooter( TFLOAT a_fUnk1 )
 			{
 				TFLOAT fDistance = vToTarget.NormaliseMag();
 
-				if ( !ATerrainInterface::GetSingleton()->CollideRay( vPosition, vToTarget, fDistance, 0, TFALSE ) )
+				if ( !g_pTerrain->CollideRay( vPosition, vToTarget, fDistance, 0, TFALSE ) )
 					TurnFarmerTowards( TREINTERPRETCAST( TINT, &vTarget ) );
 			}
 

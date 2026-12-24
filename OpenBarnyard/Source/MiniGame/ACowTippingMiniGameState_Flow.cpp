@@ -1297,7 +1297,7 @@ void ACowTippingMiniGameState::AddUnitObstruction( Enemy* a_pUnk )
 // $Barnyard: FUNCTION 004a8360
 void ACowTippingMiniGameState::DestroyCows()
 {
-	AAnimatableObjectManager* pManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pManager = g_pAnimObjManager;
 
 	for ( TINT i = 0; i < m_iNumCows; i++ )
 	{
@@ -1309,7 +1309,7 @@ void ACowTippingMiniGameState::DestroyCows()
 // $Barnyard: FUNCTION 004a83b0
 void ACowTippingMiniGameState::DestroyProjectiles()
 {
-	AAnimatableObjectManager* pManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pManager = g_pAnimObjManager;
 
 	// NOTE: the result isn't used
 	pManager->FindType( TPS8( cowtipping_tomato ) );
@@ -1327,7 +1327,7 @@ void ACowTippingMiniGameState::DestroyProjectiles()
 // $Barnyard: FUNCTION 004a8410
 void ACowTippingMiniGameState::DestroyCrates()
 {
-	AAnimatableObjectManager* pManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pManager = g_pAnimObjManager;
 
 	for ( TINT i = 0; i < 6; i++ )
 	{
@@ -1407,7 +1407,7 @@ void ACowTippingMiniGameState::SelectNext( TINT a_iPlayer )
 // $Barnyard: FUNCTION 004ab030
 void ACowTippingMiniGameState::DestroyCoins()
 {
-	AAnimatableObjectManager* pManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pManager = g_pAnimObjManager;
 
 	for ( TINT i = 7; i >= 0; i-- )
 		pManager->DestroyAnimatableObject( CT_GetCoin( this, i )->pObject );
@@ -1489,7 +1489,7 @@ TINT ACowTippingMiniGameState::GetNumActiveEnemiesOfType( TINT a_iType )
 // $Barnyard: FUNCTION 004ae650
 void ACowTippingMiniGameState::DestroyRaccoons()
 {
-	AAnimatableObjectManager* pManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pManager = g_pAnimObjManager;
 
 	CT_SList( m_llActiveRaccoons ).Clear();
 	CT_SList( m_llFreeRaccoons ).Clear();
@@ -1671,7 +1671,7 @@ void ACowTippingMiniGameState::Cleanup()
 	m_oAnimEventListener.pCaller   = TNULL;
 	m_oAnimEventListener.pCallback = TNULL;
 
-	AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_pLauncher );
+	g_pAnimObjManager->DestroyAnimatableObject( m_pLauncher );
 
 	TINT iMode = m_aStages[ m_iStage ].iStageType;
 
@@ -1689,13 +1689,13 @@ void ACowTippingMiniGameState::Cleanup()
 	{
 		if ( CT_IsMode23( m_aStages[ m_iStage ].iStageType ) )
 		{
-			AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_pWildMikeBox );
+			g_pAnimObjManager->DestroyAnimatableObject( m_pWildMikeBox );
 			AUnitManager::GetSingleton()->DestroyUnit( TREINTERPRETCAST( AUnit*, m_pWildMike ) );
 		}
 
 		if ( CT_IsMode23( m_aStages[ m_iStage ].iStageType ) )
 		{
-			AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_pHanna );
+			g_pAnimObjManager->DestroyAnimatableObject( m_pHanna );
 			AUnitManager::GetSingleton()->DestroyUnit( TREINTERPRETCAST( AUnit*, m_pOtis ) );
 		}
 	}
@@ -1965,7 +1965,7 @@ TBOOL ACowTippingMiniGameState::ActivateGopher( TINT a_iGroup )
 	pUnit->GetAnimatableObject()->PlayAnimation( TPS8( up ) );
 	pUnk->iState = PopUpUnit::POPUPSTATE_ACTIVE;
 
-	AAnimatableObjectManager* pManager  = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pManager  = g_pAnimObjManager;
 	AAnimatableObject*        pAttached = pManager->GetAttachedObjectByBoneName( pUnit->GetAnimatableObject(), TPS8( cb_rlocator ), 0 );
 
 	if ( pAttached )

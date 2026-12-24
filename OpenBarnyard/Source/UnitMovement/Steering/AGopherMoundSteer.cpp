@@ -288,7 +288,7 @@ void AGopherMoundSteer::MoveWithCollision( TVector4& a_rPosition, TVector4& a_rN
 
 	// Slide along whatever the sphere hits
 	for ( TINT i = 0;
-	      ATerrainInterface::GetSingleton()->CollideSweptSphere( a_rPosition, m_fRadius, vDirection, fDistance, vNormal, 0.0f, fStepHeight, fPenetration, TCollisionCommon::TOSHICGROUPFLAG( 0x8c028 ) );
+	      g_pTerrain->CollideSweptSphere( a_rPosition, m_fRadius, vDirection, fDistance, vNormal, 0.0f, fStepHeight, fPenetration, TCollisionCommon::TOSHICGROUPFLAG( 0x8c028 ) );
 	      fRemaining = fDistance )
 	{
 		if ( ++i >= 16 )
@@ -330,7 +330,7 @@ void AGopherMoundSteer::MoveWithCollision( TVector4& a_rPosition, TVector4& a_rN
 		a_rNewPosition.z += m_vObstacle.z;
 	}
 
-	ATerrainInterface::GetSingleton()->SetToGroundHeightTop( a_rNewPosition, TCollisionCommon::TOSHICGROUPFLAG_CAMERA );
+	g_pTerrain->SetToGroundHeightTop( a_rNewPosition, TCollisionCommon::TOSHICGROUPFLAG_CAMERA );
 }
 
 // $Barnyard: FUNCTION 00560fc0
@@ -345,10 +345,10 @@ TINT AGopherMoundSteer::GetSurfaceGroup( const TVector4& a_rcPosition )
 	// Cast a ray up, then down
 	TFLOAT                    fMaxDist = 2.5f;
 	ACollisionModelRayHitList oHitList;
-	ATerrainInterface::GetSingleton()->CollideRay( vOrigin, TVector4::VEC_POSY, fMaxDist, &oHitList, TCollisionCommon::TOSHICGROUPFLAG_CAMERA, TFALSE );
+	g_pTerrain->CollideRay( vOrigin, TVector4::VEC_POSY, fMaxDist, &oHitList, TCollisionCommon::TOSHICGROUPFLAG_CAMERA, TFALSE );
 
 	if ( oHitList.iNumHits == 0 )
-		ATerrainInterface::GetSingleton()->CollideRay( vOrigin, TVector4::VEC_NEGY, fMaxDist, &oHitList, TCollisionCommon::TOSHICGROUPFLAG_CAMERA, TFALSE );
+		g_pTerrain->CollideRay( vOrigin, TVector4::VEC_NEGY, fMaxDist, &oHitList, TCollisionCommon::TOSHICGROUPFLAG_CAMERA, TFALSE );
 
 	if ( oHitList.iNumHits <= 0 )
 		return -1;
@@ -390,7 +390,7 @@ TBOOL AGopherMoundSteer::SetPosition( const TVector4& a_rcPosition )
 
 	if ( ATerrainInterface::IsSingletonCreated() )
 	{
-		ATerrainInterface::GetSingleton()->SetToGroundHeightTop( m_vPosition, TCollisionCommon::TOSHICGROUPFLAG_CAMERA );
+		g_pTerrain->SetToGroundHeightTop( m_vPosition, TCollisionCommon::TOSHICGROUPFLAG_CAMERA );
 
 		if ( GetSurfaceGroup( m_vPosition ) == TCollisionCommon::TOSHICGROUP_TIMBER )
 		{

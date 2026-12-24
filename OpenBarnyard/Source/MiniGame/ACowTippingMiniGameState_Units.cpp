@@ -405,7 +405,7 @@ TBOOL ACowTippingMiniGameState::IsTargetInAim( void* a_pUnk1, TFLOAT* a_pUnk2, T
 			TVector4 vecOrigin = rcCamera;
 			vecOrigin.y -= 0.7f;
 
-			if ( !ATerrainInterface::GetSingleton()->CollideRay( vecOrigin, vecRay, fRayLength, TCollisionCommon::TOSHICGROUPFLAG_NONE, TTRUE ) )
+			if ( !g_pTerrain->CollideRay( vecOrigin, vecRay, fRayLength, TCollisionCommon::TOSHICGROUPFLAG_NONE, TTRUE ) )
 			{
 				*a_pUnk5 = fDist;
 				return TTRUE;
@@ -591,7 +591,7 @@ TINT ACowTippingMiniGameState::DetachUnit( TINT a_iUnk1 )
 	if ( pParent == TNULL )
 		return 0;
 
-	AAnimatableObjectManager::GetSingleton()->DetachObject( pUnit->pUnit->GetAnimatableObject(), pParent );
+	g_pAnimObjManager->DetachObject( pUnit->pUnit->GetAnimatableObject(), pParent );
 
 	// Face away from the up vector of the model
 	TVector4 vecDirection;
@@ -623,9 +623,9 @@ TINT ACowTippingMiniGameState::StealUnitCarriedObject( TINT a_iUnk1 )
 	pDCObject->KillAllAnimations();
 	pDCObject->PlayAnimation( TPS8( stolen_coyote ) );
 
-	if ( AAnimatableObjectManager::GetSingleton()->GetAttachedObject( pUnit->pUnit->GetAnimatableObject(), m_iCarryBone, 0 ) == TNULL )
+	if ( g_pAnimObjManager->GetAttachedObject( pUnit->pUnit->GetAnimatableObject(), m_iCarryBone, 0 ) == TNULL )
 	{
-		AAnimatableObjectManager::GetSingleton()->AttachObject( pDCObject, pUnit->pUnit->GetAnimatableObject(), 0, m_iCarryBone, TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
+		g_pAnimObjManager->AttachObject( pDCObject, pUnit->pUnit->GetAnimatableObject(), 0, m_iCarryBone, TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
 	}
 
 	*TREINTERPRETCAST( TUINT8*, &pDC->bActive ) = 0;
@@ -1574,7 +1574,7 @@ TINT ACowTippingMiniGameState::OnProjectileHitCrate( Projectile* a_pProjectile, 
 	AAnimatableObject* pObject = a_pUnk->pObject;
 
 	if ( pObject->GetParentObject() != TNULL )
-		AAnimatableObjectManager::GetSingleton()->DetachObject( pObject, pObject->GetParentObject() );
+		g_pAnimObjManager->DetachObject( pObject, pObject->GetParentObject() );
 
 	AddCrateScore( a_pUnk, m_iCrateHitScore, 0 );
 
@@ -1759,7 +1759,7 @@ TINT ACowTippingMiniGameState::OnProjectileHitUnit13268( TINT a_iUnk1, void* a_p
 	{
 		AAnimatableObject* pObject = TREINTERPRETCAST( AAnimatableObject*, GetUnitHeldObject( TREINTERPRETCAST( TINT, pUnit ) ) );
 
-		if ( AAnimatableObjectManager::GetSingleton()->GetAttachedObject( pObject, m_iSlingshotBone, 0 ) != TNULL )
+		if ( g_pAnimObjManager->GetAttachedObject( pObject, m_iSlingshotBone, 0 ) != TNULL )
 		{
 			pAnimatedUnit->GetAnimatableObject()->KillAllAnimations();
 			pAnimatedUnit->GetAnimatableObject()->PlayAnimation( TPS8( yukobject ) );

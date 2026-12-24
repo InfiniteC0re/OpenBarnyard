@@ -338,7 +338,7 @@ void AModelRepos::UnloadModel( const Toshi::TPString8& a_rcName, TBOOL a_bDestro
 		// ASSeqCameraHelper::OnDetach, ABoneAttachCameraHelper, ASSeqAttachmentManager), and
 		// AAnimatableObjectType::Destroy then reads the freed model. Keep it until the type unloads it
 		if ( AAnimatableObjectManager::IsSingletonCreated() &&
-		     AAnimatableObjectManager::GetSingleton()->IsModelUsedByType( pModelNode->GetSecond() ) )
+		     g_pAnimObjManager->IsModelUsedByType( pModelNode->GetSecond() ) )
 			return;
 #endif
 

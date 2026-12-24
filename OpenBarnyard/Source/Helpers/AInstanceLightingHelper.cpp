@@ -43,7 +43,7 @@ AInstanceLightingHelper::~AInstanceLightingHelper()
 // $Barnyard: FUNCTION 00607670
 void AInstanceLightingHelper::CreateSpheres( ATerrainLocatorList* a_pLocatorList )
 {
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 
 	m_iNumSections        = pTerrain->GetVIS()->GetNumSections();
 	m_pShadeSectionRanges = new SectionRange[ m_iNumSections ];
@@ -265,7 +265,7 @@ TFLOAT AInstanceLightingHelper::GetValueInRange( TINT a_iStart, TINT a_iEnd, con
 // $Barnyard: FUNCTION 00607b40
 TFLOAT AInstanceLightingHelper::GetValueAtPosition( const TVector4& a_rcPosition )
 {
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 	TINT               iSection = pTerrain->GetSectionID();
 	ATerrainVIS*       pVIS     = pTerrain->GetVIS();
 	ATerrainSection*   pSection = &pVIS->GetSections()[ iSection ];

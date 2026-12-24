@@ -116,7 +116,7 @@ void AAnimationBreakpointAttachment::Execute( AAnimatableObject* a_pObject, TFLO
 	if ( !m_bEnabled )
 		return;
 
-	AAnimatableObjectManager* pManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pManager = g_pAnimObjManager;
 
 	switch ( m_eMode )
 	{

@@ -77,7 +77,7 @@ void ABoneAttachCameraHelper::OnCreate()
 // $Barnyard: FUNCTION 0045fb10
 void ABoneAttachCameraHelper::OnDestroy()
 {
-	AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_pAnimatableObject );
+	g_pAnimObjManager->DestroyAnimatableObject( m_pAnimatableObject );
 	m_pAnimatableObject = TNULL;
 }
 

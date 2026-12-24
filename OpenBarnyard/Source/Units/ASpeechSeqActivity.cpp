@@ -232,7 +232,7 @@ AInteractionActivity::RESULT ASpeechSeqActivity::SetupActors( AInteractionSequen
 
 	if ( !( m_uiFlags & FLAGS_LOADING ) )
 	{
-		if ( !ATerrainInterface::GetSingleton()->IsLoaded() )
+		if ( !g_pTerrain->IsLoaded() )
 		{
 			// Wait for the terrain behind the loading screen
 			m_uiFlags |= FLAGS_LOADING;
@@ -246,7 +246,7 @@ AInteractionActivity::RESULT ASpeechSeqActivity::SetupActors( AInteractionSequen
 	{
 		s_fLoadingTime += g_oSystemManager.GetScheduler()->GetCurrentDeltaTime();
 
-		if ( s_fLoadingTime > 0.5f && ATerrainInterface::GetSingleton()->IsLoaded() )
+		if ( s_fLoadingTime > 0.5f && g_pTerrain->IsLoaded() )
 		{
 			m_uiFlags &= ~FLAGS_LOADING;
 			g_oLoadScreen.Reset();
@@ -372,8 +372,8 @@ AInteractionActivity::RESULT ASpeechSeqActivity::SetupActors( AInteractionSequen
 		TMatrix44   matLocator;
 		TVector4    vecLocatorPos;
 		TQuaternion quatLocatorRot;
-		ATerrainInterface::GetSingleton()->GetLocatorTransform( m_strGoal.GetString(), matLocator );
-		ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( m_strGoal.GetString(), vecLocatorPos, quatLocatorRot );
+		g_pTerrain->GetLocatorTransform( m_strGoal.GetString(), matLocator );
+		g_pTerrain->GetLocatorPosAndRot( m_strGoal.GetString(), vecLocatorPos, quatLocatorRot );
 
 		pSpeechHelper->SetTransform( matLocator );
 		vecPosition = matLocator.GetTranslation();

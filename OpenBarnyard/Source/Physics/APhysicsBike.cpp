@@ -330,7 +330,7 @@ void APhysicsBike::FlipUpright()
 		ACollisionModelRayHitList oHitList;
 		TFLOAT                    fDistance = 10.0f;
 
-		if ( ATerrainInterface::GetSingleton()->CollideRay( m_oBody.m_vCentreOfMass, TVector4::VEC_POSY, fDistance, &oHitList, 0, TFALSE ) && fDistance < 1.5f )
+		if ( g_pTerrain->CollideRay( m_oBody.m_vCentreOfMass, TVector4::VEC_POSY, fDistance, &oHitList, 0, TFALSE ) && fDistance < 1.5f )
 		{
 			// Stand the bike up on the ground below it, keeping its direction
 			TMatrix44 matTransform = TMatrix44::IDENTITY;

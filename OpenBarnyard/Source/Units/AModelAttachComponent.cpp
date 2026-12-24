@@ -45,7 +45,7 @@ AModelAttachComponent::AModelAttachComponent()
 // $Barnyard: FUNCTION 0058d4c0
 AModelAttachComponent::~AModelAttachComponent()
 {
-	AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 
 	for ( TINT i = 0; i < m_aModels.Size(); i++ )
 	{
@@ -83,7 +83,7 @@ TBOOL AModelAttachComponent::CreateModels( AUnit* a_pUnit, AModelAttachComponent
 
 		m_aModels.SetSize( iNumModels );
 
-		AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+		AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 
 		for ( TINT i = 0; i < iNumModels; i++ )
 		{
@@ -137,7 +137,7 @@ void AModelAttachComponent::AttachModel( TPString8 a_strModel, TPString8 a_strPa
 	pModel->SetSkeletonUpdating( TTRUE, TTRUE );
 
 	AAnimatableObject* pParent = TSTATICCAST( AAnimatedUnit, GetOwner() )->GetAnimatableObject();
-	AAnimatableObjectManager::GetSingleton()->AttachObject( pModel, pParent, a_strChildBone, a_strParentBone, TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
+	g_pAnimObjManager->AttachObject( pModel, pParent, a_strChildBone, a_strParentBone, TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
 }
 
 // $Barnyard: FUNCTION 0058d4e0
@@ -155,7 +155,7 @@ void AModelAttachComponent::DetachModel( TPString8 a_strModel )
 
 	if ( pModel->GetParentObject() )
 	{
-		AAnimatableObjectManager::GetSingleton()->DetachObject( pModel, TSTATICCAST( AAnimatedUnit, GetOwner() )->GetAnimatableObject() );
+		g_pAnimObjManager->DetachObject( pModel, TSTATICCAST( AAnimatedUnit, GetOwner() )->GetAnimatableObject() );
 		pModel->SetAnimControllersDisabled( TTRUE );
 		pModel->SetSkeletonUpdating( TFALSE, TTRUE );
 	}

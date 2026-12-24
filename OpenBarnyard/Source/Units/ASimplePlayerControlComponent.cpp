@@ -384,7 +384,7 @@ TBOOL ASimplePlayerControlComponent::IsJumpBlocked()
 	// Standing on flat ground?
 	ACollisionModelRayHitList oHitList;
 
-	if ( ATerrainInterface::GetSingleton()->CollideRay( vecStart, APhysics::g_vecGravityDirection, fRayDistance, &oHitList, TCollisionCommon::TOSHICGROUPFLAG_NONE, TFALSE ) && oHitList.iNumHits > 0 )
+	if ( g_pTerrain->CollideRay( vecStart, APhysics::g_vecGravityDirection, fRayDistance, &oHitList, TCollisionCommon::TOSHICGROUPFLAG_NONE, TFALSE ) && oHitList.iNumHits > 0 )
 	{
 		TVector4 vecGroundNormal = oHitList.aHits[ 0 ].GetNormal();
 
@@ -394,7 +394,7 @@ TBOOL ASimplePlayerControlComponent::IsJumpBlocked()
 
 	// NOTE: fRayDistance is reused as the penetration output
 	TVector4 vecNormal;
-	TBOOL    bTerrainHit = ATerrainInterface::GetSingleton()->CollideSweptSphere( vecStart, pSteer->GetRadius(), APhysics::g_vecGravityDirection, fDistance, vecNormal, 0.01f, fStepHeight, fRayDistance, TCollisionCommon::TOSHICGROUPFLAG_NONE );
+	TBOOL    bTerrainHit = g_pTerrain->CollideSweptSphere( vecStart, pSteer->GetRadius(), APhysics::g_vecGravityDirection, fDistance, vecNormal, 0.01f, fStepHeight, fRayDistance, TCollisionCommon::TOSHICGROUPFLAG_NONE );
 
 	TVector4          vecObjectNormal;
 	ACollisionObject* pHitObject = ACollisionManager::GetSingleton()->CollideSweptSphereObjects( vecStart, APhysics::g_vecGravityDirection, pSteer->GetRadius(), fObjectDistance, vecObjectNormal, ACollisionObject::TYPE_IGNORED, 0.0f, TNULL, 0 );
@@ -420,7 +420,7 @@ TBOOL ASimplePlayerControlComponent::IsJumpBlocked()
 
 		fObjectDistance = pSteer->GetRadius();
 
-		if ( !ATerrainInterface::GetSingleton()->CollideSweptSphere( vecStart, pSteer->GetRadius(), vecSlide, fObjectDistance, vecNormal, 0.01f, fStepHeight, fRayDistance, TCollisionCommon::TOSHICGROUPFLAG_NONE ) )
+		if ( !g_pTerrain->CollideSweptSphere( vecStart, pSteer->GetRadius(), vecSlide, fObjectDistance, vecNormal, 0.01f, fStepHeight, fRayDistance, TCollisionCommon::TOSHICGROUPFLAG_NONE ) )
 			return TTRUE;
 	}
 

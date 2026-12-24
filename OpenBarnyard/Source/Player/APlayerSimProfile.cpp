@@ -194,7 +194,7 @@ TBOOL APlayerSimProfile::Save( AHackedQuickSave::Buffer* a_pBuffer )
 
 	// Is pip sitting on the player's shoulder
 	AAnimatedUnit* pPlayer = TSTATICCAST( AAnimatedUnit, APlayerManager::GetSingleton()->GetPlayerSet( APlayerManager::PLAYERSET_SIM )->GetHumanPlayerUnit( 0 ) );
-	TBOOL          bHasPip = AAnimatableObjectManager::GetSingleton()->GetAttachedObject( pPlayer->GetAnimatableObject(), TPS8( c_l_clavicle ), 0 ) != TNULL;
+	TBOOL          bHasPip = g_pAnimObjManager->GetAttachedObject( pPlayer->GetAnimatableObject(), TPS8( c_l_clavicle ), 0 ) != TNULL;
 	a_pBuffer->WriteBool( bHasPip );
 
 	for ( TINT i = 0; i < NUM_SQUIRTED_UNITS; i++ )

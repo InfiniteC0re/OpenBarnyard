@@ -365,7 +365,7 @@ void AHintManager::Load()
 		TCHAR szLocator[ 64 ];
 		T2String8::Format( szLocator, "hint%02d", i + 1 );
 
-		if ( ATerrainInterface::GetSingleton()->GetLocatorPosAndDir( szLocator, m_pHintPositions[ m_iNumHintLocators ], m_pHintDirections[ m_iNumHintLocators ] ) )
+		if ( g_pTerrain->GetLocatorPosAndDir( szLocator, m_pHintPositions[ m_iNumHintLocators ], m_pHintDirections[ m_iNumHintLocators ] ) )
 			m_iNumHintLocators++;
 	}
 
@@ -1048,7 +1048,7 @@ void AHintManager::UpdateMilkweedMarker()
 	}
 	else
 	{
-		vecClosest.y = ATerrainInterface::GetSingleton()->GetGroundHeightTop( vecClosest.x, vecClosest.z, TCollisionCommon::TOSHICGROUPFLAG( 0 ) ) - 0.3f;
+		vecClosest.y = g_pTerrain->GetGroundHeightTop( vecClosest.x, vecClosest.z, TCollisionCommon::TOSHICGROUPFLAG( 0 ) ) - 0.3f;
 		PlaceMarker( MARKER_MILKWEED, vecClosest, TVector4::VEC_NEGY );
 	}
 }

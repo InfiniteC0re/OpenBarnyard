@@ -497,7 +497,7 @@ TBOOL AHoneyCollectingGame::ProcessCommand( AInputCommand a_eInputCommand, const
 			pSpotModel->GetBoneTransform( iBone, matBone );
 
 			m_vHideExitPosition   = matBone.AsBasisVector4( BASISVECTOR_TRANSLATION );
-			m_vHideExitPosition.y = ATerrainInterface::GetSingleton()->GetGroundHeight( m_vHideExitPosition, TCollisionCommon::TOSHICGROUPFLAG_NONE );
+			m_vHideExitPosition.y = g_pTerrain->GetGroundHeight( m_vHideExitPosition, TCollisionCommon::TOSHICGROUPFLAG_NONE );
 
 			matBone.GetBasisVector4( BASISVECTOR_UP, m_vHideExitDirection );
 			m_vHideExitDirection.x = -m_vHideExitDirection.x;
@@ -543,11 +543,11 @@ TBOOL AHoneyCollectingGame::ProcessCommand( AInputCommand a_eInputCommand, const
 			vOffset.Multiply( vSide, 1.0f );
 			vOffset.Multiply( vOffset, 1.3f );
 			m_vHivePosition.Add( m_avHivePositions[ m_iHive ], vOffset );
-			m_vHivePosition.y = ATerrainInterface::GetSingleton()->GetGroundHeight( m_vHivePosition, TCollisionCommon::TOSHICGROUPFLAG_NONE );
+			m_vHivePosition.y = g_pTerrain->GetGroundHeight( m_vHivePosition, TCollisionCommon::TOSHICGROUPFLAG_NONE );
 
 			m_bMoveCamera = TTRUE;
 
-			AAnimatableObject* pHeld = AAnimatableObjectManager::GetSingleton()->GetAttachedObject( m_pPlayer->GetAnimatableObject(), TPS8( cb_rlocator ), 0 );
+			AAnimatableObject* pHeld = g_pAnimObjManager->GetAttachedObject( m_pPlayer->GetAnimatableObject(), TPS8( cb_rlocator ), 0 );
 
 			if ( pHeld )
 				pHeld->SetSkeletonUpdating( TFALSE, TTRUE );
@@ -589,7 +589,7 @@ TBOOL AHoneyCollectingGame::ProcessCommand( AInputCommand a_eInputCommand, const
 			m_pPlayer->SetMovement( TFALSE );
 			m_pPlayer->SetControlFlags( TFALSE );
 
-			AAnimatableObject* pHeld = AAnimatableObjectManager::GetSingleton()->GetAttachedObject( m_pPlayer->GetAnimatableObject(), TPS8( cb_rlocator ), 0 );
+			AAnimatableObject* pHeld = g_pAnimObjManager->GetAttachedObject( m_pPlayer->GetAnimatableObject(), TPS8( cb_rlocator ), 0 );
 
 			if ( pHeld )
 				pHeld->SetSkeletonUpdating( TFALSE, TTRUE );
@@ -793,7 +793,7 @@ void AHoneyCollectingGame::OnInsertion()
 		m_oMilkHitListeners.Add( pSecondaryLauncher->GetHitEmitter(), 0 );
 
 	// The player wears sunglasses
-	AAnimatableObjectManager* pObjectManager  = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pObjectManager  = g_pAnimObjManager;
 	AAnimatableObjectType*    pSunglassesType = pObjectManager->FindType( TPS8( sunglasses1 ) );
 
 	if ( pSunglassesType )
@@ -818,7 +818,7 @@ void AHoneyCollectingGame::OnInsertion()
 
 	m_pNetwork = AInteriorNetworkManager::GetSingleton()->SetDefaultNetwork( TPS8( woods ) );
 
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 
 	if ( m_oMilkBottles.LoadFromLocators( pTerrain->GetLocatorList() ) == 0 )
 		m_oMilkBottles.LoadFromNetwork( m_pNetwork );
@@ -1158,9 +1158,9 @@ void AHoneyCollectingGame::OnRemoval()
 	if ( m_pSunglasses )
 	{
 		if ( m_pPlayer )
-			AAnimatableObjectManager::GetSingleton()->DetachObject( m_pSunglasses, m_pPlayer->GetAnimatableObject() );
+			g_pAnimObjManager->DetachObject( m_pSunglasses, m_pPlayer->GetAnimatableObject() );
 
-		AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_pSunglasses );
+		g_pAnimObjManager->DestroyAnimatableObject( m_pSunglasses );
 		m_pSunglasses = TNULL;
 	}
 
@@ -1198,9 +1198,9 @@ void AHoneyCollectingGame::OnRemoval()
 
 	for ( TINT i = 0; i < m_iNumHives; i++ )
 	{
-		AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_aHives[ i ].pHive );
-		AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_aHives[ i ].pEmptyHive );
-		AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_aHives[ i ].pBee );
+		g_pAnimObjManager->DestroyAnimatableObject( m_aHives[ i ].pHive );
+		g_pAnimObjManager->DestroyAnimatableObject( m_aHives[ i ].pEmptyHive );
+		g_pAnimObjManager->DestroyAnimatableObject( m_aHives[ i ].pBee );
 
 		if ( m_aHives[ i ].pCollision )
 			delete m_aHives[ i ].pCollision;
@@ -1326,7 +1326,7 @@ void AHoneyCollectingGame::OnDeactivate()
 // $Barnyard: FUNCTION 0048cb80
 void AHoneyCollectingGame::Pause()
 {
-	AAnimatableObjectManager::GetSingleton()->Activate( TTRUE );
+	g_pAnimObjManager->Activate( TTRUE );
 	AGameStateController::GetSingleton()->PushState(
 	    new ASSeqState( "ssch_main", "ssch_main", "SSCH_CameraB", TVector4::VEC_ZERO, 1, TTRUE, TTRUE, TFALSE, TFALSE, TFALSE, TFALSE, TTRUE, TFALSE )
 	);
@@ -1335,7 +1335,7 @@ void AHoneyCollectingGame::Pause()
 // $Barnyard: FUNCTION 0048cc20
 void AHoneyCollectingGame::PlayLoseSequence()
 {
-	AAnimatableObjectManager::GetSingleton()->Activate( TTRUE );
+	g_pAnimObjManager->Activate( TTRUE );
 	AGameStateController::GetSingleton()->PushState(
 	    new ASSeqState( "ssch_defeat", "ssch_defeat", "SSCHdefeat_CameraB", TVector4::VEC_ZERO, 1, TTRUE, TTRUE, TFALSE, TTRUE, TFALSE, TFALSE, TTRUE, TFALSE )
 	);
@@ -1344,7 +1344,7 @@ void AHoneyCollectingGame::PlayLoseSequence()
 // $Barnyard: FUNCTION 0048ccc0
 void AHoneyCollectingGame::PlayWinSequence()
 {
-	AAnimatableObjectManager::GetSingleton()->Activate( TTRUE );
+	g_pAnimObjManager->Activate( TTRUE );
 	AGameStateController::GetSingleton()->PushState(
 	    new ASSeqState( "ssch_victory", "ssch_victory", "SSCHvictory_CameraB", TVector4::VEC_ZERO, 1, TTRUE, TTRUE, TFALSE, TTRUE, TFALSE, TFALSE, TTRUE, TFALSE )
 	);
@@ -1491,7 +1491,7 @@ void AHoneyCollectingGame::UpdateGame( TFLOAT a_fDeltaTime )
 		m_oRoyalJellyText.Hide();
 		m_oLeaveText.Hide();
 
-		AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+		AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 		AAnimatableObject*        pHoney         = pObjectManager->CreateAnimatableObject( pObjectManager->FindType( m_strWorldHoney ), TNULL, 0 );
 		pHoney->SetSkeletonUpdating( TFALSE, TTRUE );
 		pObjectManager->AttachObject( pHoney, m_pPlayer->GetAnimatableObject(), TPString8(), TPS8( cb_rlocator ), TVector4::VEC_ZERO, TQuaternion::IDENTITY, 0.5f );
@@ -1661,7 +1661,7 @@ void AHoneyCollectingGame::UpdateGame( TFLOAT a_fDeltaTime )
 				m_bLeavingHive = TFALSE;
 				m_pPlayer->SetControlFlags( TTRUE );
 
-				AAnimatableObject* pHeld = AAnimatableObjectManager::GetSingleton()->GetAttachedObject( m_pPlayer->GetAnimatableObject(), TPS8( cb_rlocator ), 0 );
+				AAnimatableObject* pHeld = g_pAnimObjManager->GetAttachedObject( m_pPlayer->GetAnimatableObject(), TPS8( cb_rlocator ), 0 );
 
 				if ( pHeld )
 					pHeld->SetSkeletonUpdating( TTRUE, TTRUE );
@@ -1746,7 +1746,7 @@ void AHoneyCollectingGame::UpdateGame( TFLOAT a_fDeltaTime )
 			// The camera follows the way out
 			TVector4 vTarget = pHelper->GetTargetPositionOverride();
 			vTarget.Lerp4( vTarget, m_vHideExitPosition, a_fDeltaTime * 5.0f );
-			vTarget.y = ATerrainInterface::GetSingleton()->GetGroundHeight( vTarget, TCollisionCommon::TOSHICGROUPFLAG_NONE );
+			vTarget.y = g_pTerrain->GetGroundHeight( vTarget, TCollisionCommon::TOSHICGROUPFLAG_NONE );
 			pHelper->SetTargetPositionOverride( vTarget );
 		}
 		else
@@ -1756,12 +1756,12 @@ void AHoneyCollectingGame::UpdateGame( TFLOAT a_fDeltaTime )
 			m_pPlayer->SetControlFlags( TTRUE );
 			TSTATICCAST( AAlienAnimController, m_pPlayer->GetAnimatableObject()->FindAnimController( &TGetClass( AAlienAnimController ) ) )->SetAnimEnabled( TTRUE );
 
-			m_vHideExitPosition.y = ATerrainInterface::GetSingleton()->GetGroundHeight( m_vHideExitPosition, TCollisionCommon::TOSHICGROUPFLAG_NONE );
+			m_vHideExitPosition.y = g_pTerrain->GetGroundHeight( m_vHideExitPosition, TCollisionCommon::TOSHICGROUPFLAG_NONE );
 			m_pPlayer->SetSteerPosition( m_vHideExitPosition );
 			m_pPlayer->SetSteerDirection( m_vHideExitDirection );
 			pHelper->SetTargetPositionOverride( TVector4::VEC_ZERO );
 
-			AAnimatableObject* pHeld = AAnimatableObjectManager::GetSingleton()->GetAttachedObject( m_pPlayer->GetAnimatableObject(), TPS8( cb_rlocator ), 0 );
+			AAnimatableObject* pHeld = g_pAnimObjManager->GetAttachedObject( m_pPlayer->GetAnimatableObject(), TPS8( cb_rlocator ), 0 );
 
 			if ( pHeld )
 				pHeld->SetSkeletonUpdating( TTRUE, TTRUE );
@@ -1785,7 +1785,7 @@ LABEL_UPDATE_ACTIONS:
 
 			// Where the player stands to collect
 			TVector4 vStand( vOffset.x + m_avHivePositions[ i ].x, vOffset.y + m_avHivePositions[ i ].y, vOffset.z + m_avHivePositions[ i ].z, m_avHivePositions[ i ].w );
-			vStand.y = ATerrainInterface::GetSingleton()->GetGroundHeight( vStand, TCollisionCommon::TOSHICGROUPFLAG_NONE );
+			vStand.y = g_pTerrain->GetGroundHeight( vStand, TCollisionCommon::TOSHICGROUPFLAG_NONE );
 
 			TVector4 vToStand( vStand.x - vPlayerPosition.x, vStand.y - vPlayerPosition.y, vStand.z - vPlayerPosition.z, vStand.w );
 
@@ -2475,7 +2475,7 @@ void AHoneyCollectingGame::StopCollecting( TBOOL a_bInterrupted )
 	vOffset.Multiply( vSide, 1.0f );
 	vOffset.Multiply( vOffset, 1.3f );
 	m_vHivePosition.Add( m_avHivePositions[ m_iHive ], vOffset );
-	m_vHivePosition.y = ATerrainInterface::GetSingleton()->GetGroundHeight( m_vHivePosition, TCollisionCommon::TOSHICGROUPFLAG_NONE );
+	m_vHivePosition.y = g_pTerrain->GetGroundHeight( m_vHivePosition, TCollisionCommon::TOSHICGROUPFLAG_NONE );
 
 	m_bCollecting = TFALSE;
 	m_HUDParams.SetFlags( HUDFLAGS_GAME );

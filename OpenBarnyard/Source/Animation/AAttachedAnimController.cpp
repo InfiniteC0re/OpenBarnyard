@@ -48,11 +48,11 @@ void AAttachedAnimController::OnUpdate( TFLOAT a_fDeltaTime )
 	{
 		// Look for this unit on the head of the parent
 		AAnimatableObject* pParentAnimObject = pParentUnit->GetAnimatableObject();
-		TINT               iNumOnHead        = AAnimatableObjectManager::GetSingleton()->GetNumAttachedObjects( pParentAnimObject, TPS8( c_head ) );
+		TINT               iNumOnHead        = g_pAnimObjManager->GetNumAttachedObjects( pParentAnimObject, TPS8( c_head ) );
 
 		for ( TINT i = 0; i < iNumOnHead; i++ )
 		{
-			AAnimatableObject* pAttached = AAnimatableObjectManager::GetSingleton()->GetAttachedObjectByBoneName( pParentAnimObject, TPS8( c_head ), i );
+			AAnimatableObject* pAttached = g_pAnimObjManager->GetAttachedObjectByBoneName( pParentAnimObject, TPS8( c_head ), i );
 			pOnHeadUnit                  = TSTATICCAST( AAnimatedUnit, pAttached->GetOwner() );
 
 			if ( pOnHeadUnit == pUnit )

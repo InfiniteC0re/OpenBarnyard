@@ -230,7 +230,7 @@ TBOOL AGolfMinigameState::OnUpdate( TFLOAT a_fDeltaTime )
 				AAnimatedUnit* pBall = GetAnimatedUnit( GetCurrentPlayer().pBall );
 
 				if ( pBall->GetAnimatableObject()->GetParentObject() )
-					AAnimatableObjectManager::GetSingleton()->DetachObject( pBall->GetAnimatableObject(), pPlayerObject );
+					g_pAnimObjManager->DetachObject( pBall->GetAnimatableObject(), pPlayerObject );
 
 				pBall->SetVisible( TTRUE );
 				pBall->SetSteerPosition( m_vPlayerPosition );
@@ -336,7 +336,7 @@ TBOOL AGolfMinigameState::OnUpdate( TFLOAT a_fDeltaTime )
 
 				TString8 strZone;
 				strZone.Format( "zone%1d_%02d", iAccuracy + 1, iZone + 1 );
-				TVector4 vZonePos = ATerrainInterface::GetSingleton()->GetLocatorPos( strZone.GetString() );
+				TVector4 vZonePos = g_pTerrain->GetLocatorPos( strZone.GetString() );
 
 				ABallSteer* pSteer = TSTATICCAST( ABallSteer, GetAnimatedUnit( GetCurrentPlayer().pBall )->GetSteer() );
 
@@ -606,7 +606,7 @@ void AGolfMinigameState::UpdateHud( TFLOAT a_fDeltaTime )
 // $BarnyardWiiJP: FUNCTION 80194040
 void AGolfMinigameState::SetupPlayerTurn()
 {
-	AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 
 	for ( TINT i = 0; i < m_iNumPlayers; i++ )
 	{
@@ -685,7 +685,7 @@ void AGolfMinigameState::SetupPlayerTurn()
 		// Place the bucks at the "coin_loc" locators
 		m_iNumBucks = 0;
 
-		ATerrainLocatorList* pLocatorList = ATerrainInterface::GetSingleton()->GetLocatorList();
+		ATerrainLocatorList* pLocatorList = g_pTerrain->GetLocatorList();
 
 		for ( TINT i = 0; i < pLocatorList->GetNumLocators(); i++ )
 		{
@@ -754,7 +754,7 @@ void AGolfMinigameState::SetupTee()
 	m_vPlayerDirection.w = m_vHolePosition.w;
 	NormaliseXZ( m_vPlayerDirection );
 
-	TVector4 vFacePos = ATerrainInterface::GetSingleton()->GetLocatorPos( "player_face" );
+	TVector4 vFacePos = g_pTerrain->GetLocatorPos( "player_face" );
 	TVector4 vFaceDirection;
 	vFaceDirection.x = vFacePos.x - m_vPlayerPosition.x;
 	vFaceDirection.y = vFacePos.y - m_vPlayerPosition.y;
@@ -914,7 +914,7 @@ TBOOL AGolfMinigameState::OnSwingAnimEvent( AAnimationBreakpointCallback* a_pBre
 	{
 		// Put the ball in the hand of the player
 		pBallObject->SetSkeletonUpdating( TTRUE, TTRUE );
-		AAnimatableObjectManager::GetSingleton()->AttachObject( pBallObject, pPlayerObject, TPString8(), TPS8( cb_rlocator ), TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
+		g_pAnimObjManager->AttachObject( pBallObject, pPlayerObject, TPString8(), TPS8( cb_rlocator ), TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
 
 		m_oSwingListener.Disconnect();
 		m_oSwingListener.Connect( pPlayerObject->GetAnimationEmitter( TPS8( golf_start_detach ) )->GetEmitter(), this, TREINTERPRETCAST( TGenericListener::t_Callback, OnSwingAnimEventCallback ), 0 );
@@ -922,7 +922,7 @@ TBOOL AGolfMinigameState::OnSwingAnimEvent( AAnimationBreakpointCallback* a_pBre
 	else if ( TPS8( golf_start_detach ) == a_pBreakpoint->GetName() )
 	{
 		// Put the ball on the tee
-		AAnimatableObjectManager::GetSingleton()->DetachObject( pBallObject, pPlayerObject );
+		g_pAnimObjManager->DetachObject( pBallObject, pPlayerObject );
 		m_oSwingListener.Disconnect();
 		GetAnimatedUnit( GetCurrentPlayer().pBall )->GetSteer()->SetPosition( m_vPlayerPosition );
 	}

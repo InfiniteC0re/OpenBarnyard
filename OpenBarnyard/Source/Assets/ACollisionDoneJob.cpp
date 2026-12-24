@@ -22,7 +22,7 @@ void ACollisionDoneJob::BeginJob()
 // $Barnyard: FUNCTION 005ed0d0
 TBOOL ACollisionDoneJob::RunJob()
 {
-	ATerrainInterface* pTerrainInterface = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrainInterface = g_pTerrain;
 
 	m_pVISGroup->m_eFlags &= ~ATerrainSection::FLAGS_COLLISION_LOADING;
 
@@ -52,7 +52,7 @@ TBOOL ACollisionDoneJob::RunJob()
 // $Barnyard: FUNCTION 005ed170
 TBOOL ACollisionDoneJob::CancelJob()
 {
-	if ( ATerrainInterface::GetSingleton()->IsCollisionStreamed() )
+	if ( g_pTerrain->IsCollisionStreamed() )
 		m_bNoModelInstance = TTRUE;
 
 	return TFALSE;

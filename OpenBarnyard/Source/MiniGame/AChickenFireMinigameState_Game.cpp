@@ -143,7 +143,7 @@ static void KillEffect( AParticleEffectHandle*& a_rpHandle )
 static TVector4 GetSphereNormal( const TVector4& a_rcSphere, const TVector4& a_rcDirection )
 {
 	ACollisionModelRayHitList oHitList;
-	ATerrainInterface::GetSingleton()->CollideSphere( a_rcSphere, &oHitList, -1, 0 );
+	g_pTerrain->CollideSphere( a_rcSphere, &oHitList, -1, 0 );
 
 	TVector4 vNormal = TVector4::VEC_ZERO;
 
@@ -460,7 +460,7 @@ TINT AChickenFireMinigameState::CheckPeckCollision( TFLOAT a_fDeltaTime, TFLOAT*
 
 	TFLOAT                    fMaxDistance = 2.0f;
 	ACollisionModelRayHitList oTerrainHits;
-	ATerrainInterface::GetSingleton()->CollideRay( m_vPeckPos, vDirection, fMaxDistance, &oTerrainHits, 0, TTRUE );
+	g_pTerrain->CollideRay( m_vPeckPos, vDirection, fMaxDistance, &oTerrainHits, 0, TTRUE );
 
 	TFLOAT fDistance = 50.0f;
 
@@ -733,7 +733,7 @@ TINT AChickenFireMinigameState::CheckPeckCollision( TFLOAT a_fDeltaTime, TFLOAT*
 
 			TVector4 vPeckSphere = m_vPeckPos;
 			vPeckSphere.w        = 0.5f;
-			ATerrainInterface::GetSingleton()->PushOutSphere( vPeckSphere, m_vPeckPos, -1, 0 );
+			g_pTerrain->PushOutSphere( vPeckSphere, m_vPeckPos, -1, 0 );
 
 			SetPeckTransform( m_vPeckPos, m_vPeckDir );
 
@@ -1023,7 +1023,7 @@ void AChickenFireMinigameState::CreateScorecards()
 		&TPS8( ch_scorecard_10 ),
 	};
 
-	AAnimatableObjectManager* pManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pManager = g_pAnimObjManager;
 
 	for ( TINT i = 0; i < NUM_SCORECARDS; i++ )
 	{
@@ -1171,7 +1171,7 @@ void AChickenFireMinigameState::OnLandedOnBoard( TFLOAT a_fDistance )
 
 	TVector4    vFreddyPos;
 	TQuaternion quatFreddyRot;
-	ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( "CFP_freddy_position", vFreddyPos, quatFreddyRot );
+	g_pTerrain->GetLocatorPosAndRot( "CFP_freddy_position", vFreddyPos, quatFreddyRot );
 
 	// NOTE: retail hands the locator rotation to SetTransform (00610b90) as the direction
 	m_pFreddy->GetModelInstance()->SetTransform( vFreddyPos, *TREINTERPRETCAST( TVector4*, &quatFreddyRot ) );
@@ -1192,7 +1192,7 @@ void AChickenFireMinigameState::OnLandedOnBoard( TFLOAT a_fDistance )
 		m_iLandingScore = 0;
 
 	TMatrix44 matTarget;
-	ATerrainInterface::GetSingleton()->GetLocatorTransform( "target_point00", matTarget );
+	g_pTerrain->GetLocatorTransform( "target_point00", matTarget );
 	TVector4 vDirection( -matTarget.m_f21, -matTarget.m_f22, -matTarget.m_f23, 1.0f );
 
 	TVector4 vStep;
@@ -1220,7 +1220,7 @@ void AChickenFireMinigameState::OnLandedInRing( TINT a_iHit )
 
 	TVector4    vFreddyPos;
 	TQuaternion quatFreddyRot;
-	ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( "CFP_freddy_position", vFreddyPos, quatFreddyRot );
+	g_pTerrain->GetLocatorPosAndRot( "CFP_freddy_position", vFreddyPos, quatFreddyRot );
 
 	// NOTE: retail hands the locator rotation to SetTransform (00610b90) as the direction
 	m_pFreddy->GetModelInstance()->SetTransform( vFreddyPos, *TREINTERPRETCAST( TVector4*, &quatFreddyRot ) );
@@ -1268,7 +1268,7 @@ void AChickenFireMinigameState::OnLandedInRing( TINT a_iHit )
 // $Barnyard: FUNCTION 0047f600
 void AChickenFireMinigameState::CreateRings()
 {
-	AAnimatableObjectManager* pManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pManager = g_pAnimObjManager;
 
 	while ( m_vecObjects1.Size() != 0 )
 	{
@@ -1290,7 +1290,7 @@ void AChickenFireMinigameState::CreateRings()
 	TString8 strPrefix;
 	strPrefix.Format( "%s%d", "ring_", ( m_iVariant == 4 ) ? 2 : m_iVariant );
 
-	ATerrainLocatorList* pLocatorList = ATerrainInterface::GetSingleton()->GetLocatorList();
+	ATerrainLocatorList* pLocatorList = g_pTerrain->GetLocatorList();
 	TINT                 iNumLocators = pLocatorList->GetNumLocators();
 
 	TMatrix44 matWorld;
@@ -1345,7 +1345,7 @@ void AChickenFireMinigameState::CreateBarnbucks()
 {
 	AAniEffectManager::GetSingleton()->DeleteAllEffects();
 
-	AAnimatableObjectManager* pManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pManager = g_pAnimObjManager;
 
 	while ( m_vecObjects3.Size() != 0 )
 	{
@@ -1359,7 +1359,7 @@ void AChickenFireMinigameState::CreateBarnbucks()
 	TString8 strName;
 	TString8 strPrefix( "coin_" );
 
-	ATerrainLocatorList* pLocatorList = ATerrainInterface::GetSingleton()->GetLocatorList();
+	ATerrainLocatorList* pLocatorList = g_pTerrain->GetLocatorList();
 	TINT                 iNumLocators = pLocatorList->GetNumLocators();
 
 	TMatrix44 matWorld;
@@ -1436,8 +1436,8 @@ void AChickenFireMinigameState::ResetTurn( TBOOL a_bNextPlayer )
 
 	// The start camera
 	ACamera* pCamera                      = ACameraManager::GetSingleton()->GetCurrentCamera();
-	TVector4 vCamPos                      = ATerrainInterface::GetSingleton()->GetLocatorPos( "start_cam_pos" );
-	TVector4 vLookAt                      = ATerrainInterface::GetSingleton()->GetLocatorPos( "start_cam_lookat" );
+	TVector4 vCamPos                      = g_pTerrain->GetLocatorPos( "start_cam_pos" );
+	TVector4 vLookAt                      = g_pTerrain->GetLocatorPos( "start_cam_lookat" );
 	pCamera->GetMatrix().GetTranslation() = vCamPos;
 	pCamera->LookAtPoint( vLookAt );
 	pCamera->SetFOV( 1.0471976f );

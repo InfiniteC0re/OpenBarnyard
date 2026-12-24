@@ -112,7 +112,7 @@ TBOOL ASSeqAttachmentManager::OnSequenceEvent( TINT a_iEvent, const void* a_pEve
 			TMatrix44 matSSeq = m_pSSeq->GetTransform();
 
 			// NOTE: retail copies the matrix of the transform object directly
-			TMatrix44 matWorld = TREINTERPRETCAST( const TMatrix44&, ATerrainInterface::GetSingleton()->GetLocatorList()->GetWorldTransform() );
+			TMatrix44 matWorld = TREINTERPRETCAST( const TMatrix44&, g_pTerrain->GetLocatorList()->GetWorldTransform() );
 
 			TMatrix44 matTransform;
 			matTransform.Multiply( matWorld, matSSeq );

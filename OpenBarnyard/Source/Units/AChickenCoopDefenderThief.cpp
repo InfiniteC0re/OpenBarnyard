@@ -423,7 +423,7 @@ TBOOL AChickenCoopDefenderThief::IsLineClear( const TVector4& a_rcFrom, const TV
 	TFLOAT fLength   = vDirection.NormaliseMag();
 	TFLOAT fDistance = fLength;
 
-	if ( ATerrainInterface::GetSingleton()->CollideRay( a_rcFrom, vDirection, fDistance, TNULL, TCollisionCommon::TOSHICGROUPFLAG( 0 ), TFALSE ) )
+	if ( g_pTerrain->CollideRay( a_rcFrom, vDirection, fDistance, TNULL, TCollisionCommon::TOSHICGROUPFLAG( 0 ), TFALSE ) )
 		return TFALSE;
 
 	// The collision objects around the middle of the line

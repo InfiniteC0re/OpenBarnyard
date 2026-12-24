@@ -224,7 +224,7 @@ void ACharacterAnimController::UpdateMovementAnimation( TFLOAT a_fDeltaTime )
 	}
 
 	// Some steers play the animations themselves
-	if ( pSteer->UpdateAnimation( &rAnimInterface, *TREINTERPRETCAST( void**, &fSpeed ) ) || !pIdleAnim )
+	if ( pSteer->UpdateAnimation( rAnimInterface, fSpeed ) || !pIdleAnim )
 		return;
 
 	if ( !pWalkAnim )
@@ -317,7 +317,7 @@ void ACharacterAnimController::UserRenderCallback( TModelInstance* a_pInstance )
 
 	TINT iFrame = TRenderInterface::GetSingleton()->GetFrameCount();
 
-	if ( !AAnimatableObjectManager::GetSingleton()->IsActive() )
+	if ( !g_pAnimObjManager->IsActive() )
 		iFrame = 0;
 
 	// Render a single mesh each frame, different instances render different meshes

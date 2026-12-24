@@ -123,7 +123,7 @@ TBOOL AVeggiePatchThief::Create( AUnitTransform* a_pTransform )
 	if ( !AAnimatedUnit::Create( a_pTransform ) )
 		return TFALSE;
 
-	AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 
 	m_pSlingshot = pAnimObjManager->CreateAnimatableObject( pAnimObjManager->FindType( TPS8( veggie_slingshot ) ), TNULL, 0 );
 	m_pSlingshot->SetSkeletonUpdating( TFALSE, TTRUE );
@@ -149,7 +149,7 @@ void AVeggiePatchThief::OnDestroy()
 {
 	if ( m_pSlingshot )
 	{
-		AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_pSlingshot );
+		g_pAnimObjManager->DestroyAnimatableObject( m_pSlingshot );
 		m_pSlingshot = TNULL;
 	}
 
@@ -660,7 +660,7 @@ TBOOL AVeggiePatchThief::SetState( STATE_ a_eState )
 		}
 		case STATE_SLINGSHOT_AIM:
 		{
-			AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+			AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 			AAnimatableObject*        pTomato         = TSTATICCAST( AAnimatedUnit, m_pTomato )->GetAnimatableObject();
 
 			m_pSlingshot->SetSkeletonUpdating( TTRUE, TTRUE );
@@ -693,7 +693,7 @@ TBOOL AVeggiePatchThief::SetState( STATE_ a_eState )
 		}
 		case STATE_SLINGSHOT_FIRE:
 		{
-			AAnimatableObjectManager::GetSingleton()->DetachObject( TSTATICCAST( AAnimatedUnit, m_pTomato )->GetAnimatableObject(), m_pSlingshot );
+			g_pAnimObjManager->DetachObject( TSTATICCAST( AAnimatedUnit, m_pTomato )->GetAnimatableObject(), m_pSlingshot );
 
 			// Aim at the target, higher when it's far away
 			TVector4 vDirection;
@@ -894,7 +894,7 @@ void AVeggiePatchThief::UpdateTomato( TFLOAT a_fDeltaTime )
 	ACollisionModelRayHitList oHitList;
 	oHitList.Clear();
 
-	if ( ATerrainInterface::GetSingleton()->CollideRay( vPosition, vDirection, fWorldDistance, &oHitList, TCollisionCommon::TOSHICGROUPFLAG( 0x80000 ), TFALSE ) )
+	if ( g_pTerrain->CollideRay( vPosition, vDirection, fWorldDistance, &oHitList, TCollisionCommon::TOSHICGROUPFLAG( 0x80000 ), TFALSE ) )
 	{
 		if ( fWorldDistance <= 0.0f )
 		{
@@ -1118,7 +1118,7 @@ void AVeggiePatchThief::MoveToList( T2DList<AVeggiePatchThief>& a_rList )
 // Inlined in SetState
 void AVeggiePatchThief::DetachSlingshotAndTomato()
 {
-	AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 
 	if ( m_pSlingshot->GetParentObject() )
 	{

@@ -80,7 +80,7 @@ void ACookingRecipe::Create( TINT a_iNameString, const TCHAR* a_szName )
 		strModel = m_strName;
 	}
 
-	AAnimatableObjectManager* pManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pManager = g_pAnimObjManager;
 	m_pObject                          = pManager->CreateAnimatableObject( pManager->FindType( strModel ), TNULL, 0 );
 
 	m_pObject->GetModelInstance()->SetTranslation( m_vOffset.AsVector3() );
@@ -96,7 +96,7 @@ void ACookingRecipe::Destroy()
 {
 	if ( m_pObject )
 	{
-		AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_pObject );
+		g_pAnimObjManager->DestroyAnimatableObject( m_pObject );
 		m_pObject = TNULL;
 	}
 }

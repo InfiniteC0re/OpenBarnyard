@@ -492,7 +492,7 @@ void ACarChaseMiniGameState::OnDeactivate()
 // $Barnyard: FUNCTION 004f1ed0
 void ACarChaseMiniGameState::Pause()
 {
-	AAnimatableObjectManager::GetSingleton()->Activate( TTRUE );
+	g_pAnimObjManager->Activate( TTRUE );
 
 	if ( m_eVariant != 4 && m_eVariant != 7 )
 	{
@@ -506,7 +506,7 @@ void ACarChaseMiniGameState::Pause()
 		g_oLoadScreen.SetPicture( AMiniGameManager::GetSingleton()->GetLoadingScreenName( strPicture, AMiniGameManager::GetSingleton()->GetNextMiniGameIndex() ), TFALSE );
 	}
 
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 	pTerrain->SetIsLoaded( TFALSE );
 	pTerrain->SetGetCurrentVISGroupCallback( GetLoadingVISGroup );
 	pTerrain->Update();
@@ -529,7 +529,7 @@ void ACarChaseMiniGameState::Pause()
 // $Barnyard: FUNCTION 004effb0
 void ACarChaseMiniGameState::PlayLoseSequence()
 {
-	AAnimatableObjectManager::GetSingleton()->Activate( TTRUE );
+	g_pAnimObjManager->Activate( TTRUE );
 
 	if ( m_eVariant != 4 )
 	{
@@ -548,7 +548,7 @@ void ACarChaseMiniGameState::PlayLoseSequence()
 // $Barnyard: FUNCTION 004f00a0
 void ACarChaseMiniGameState::PlayWinSequence()
 {
-	AAnimatableObjectManager::GetSingleton()->Activate( TTRUE );
+	g_pAnimObjManager->Activate( TTRUE );
 
 	if ( m_eVariant != 4 )
 	{
@@ -1008,7 +1008,7 @@ void ACarChaseMiniGameState::StartKidBikes()
 // $Barnyard: FUNCTION 004f11d0
 void ACarChaseMiniGameState::CreateCoins()
 {
-	AAnimatableObjectType* pCoinType = AAnimatableObjectManager::GetSingleton()->FindType( TPS8( car_coin ) );
+	AAnimatableObjectType* pCoinType = g_pAnimObjManager->FindType( TPS8( car_coin ) );
 
 	for ( TINT i = 0; i < NUM_COINS; i++ )
 	{
@@ -1021,13 +1021,13 @@ void ACarChaseMiniGameState::CreateCoins()
 
 		TVector4    vPosition;
 		TQuaternion quatRotation;
-		ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( szLocator, vPosition, quatRotation );
+		g_pTerrain->GetLocatorPosAndRot( szLocator, vPosition, quatRotation );
 		vPosition.y -= 2.0f;
 
 		Coin& rCoin = m_aCoins[ i ];
 
 		if ( !rCoin.pObject )
-			rCoin.pObject = AAnimatableObjectManager::GetSingleton()->CreateAnimatableObject( pCoinType, TNULL, 0 );
+			rCoin.pObject = g_pAnimObjManager->CreateAnimatableObject( pCoinType, TNULL, 0 );
 
 		rCoin.pObject->GetModelInstance()->SetTransform( vPosition, *TREINTERPRETCAST( TVector4*, &quatRotation ) );
 
@@ -1210,7 +1210,7 @@ void ACarChaseMiniGameState::LoadTrack()
 
 			TVector4    vPosition;
 			TQuaternion quatRotation;
-			ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( szLocator, vPosition, quatRotation );
+			g_pTerrain->GetLocatorPosAndRot( szLocator, vPosition, quatRotation );
 
 			m_apRoadBlocks[ i ]->GetModelInstance()->SetTransform( vPosition, *TREINTERPRETCAST( TVector4*, &quatRotation ) );
 			m_apRoadBlocks[ i ]->GetModelInstance()->SetSkeletonUpdating( TTRUE );
@@ -1252,7 +1252,7 @@ static void ResetCarSteer( ARacingCarSteer* a_pSteer, const TVector4& a_rcPositi
 static void GetStartTransform( const TCHAR* a_szLocator, ASpline& a_rSpline, TBOOL a_bOffset, TVector4& a_rOutPosition, TVector4& a_rOutDirection )
 {
 	TQuaternion quatRotation;
-	ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( a_szLocator, a_rOutPosition, quatRotation );
+	g_pTerrain->GetLocatorPosAndRot( a_szLocator, a_rOutPosition, quatRotation );
 
 	TVector4 vTrackDir;
 	a_rSpline.GetDirection( 0.0f, vTrackDir );
@@ -1266,7 +1266,7 @@ static void GetStartTransform( const TCHAR* a_szLocator, ASpline& a_rSpline, TBO
 		a_rOutPosition.z += vOffset.z;
 	}
 
-	a_rOutPosition.y = ATerrainInterface::GetSingleton()->GetGroundHeightTop( a_rOutPosition.x, a_rOutPosition.z, 0 );
+	a_rOutPosition.y = g_pTerrain->GetGroundHeightTop( a_rOutPosition.x, a_rOutPosition.z, 0 );
 	a_rOutDirection.Set( -quatRotation.x, -quatRotation.y, -quatRotation.z, quatRotation.w );
 }
 
@@ -1331,11 +1331,11 @@ void ACarChaseMiniGameState::SetupLevel()
 
 			TFLOAT fDistance = 200.0f;
 
-			if ( ATerrainInterface::GetSingleton()->CollideRay( vBlockPos, TVector4::VEC_POSY, fDistance, 0, TFALSE ) == TTRUE )
+			if ( g_pTerrain->CollideRay( vBlockPos, TVector4::VEC_POSY, fDistance, 0, TFALSE ) == TTRUE )
 			{
 				vBlockPos.y += fDistance;
 			}
-			else if ( ATerrainInterface::GetSingleton()->CollideRay( vBlockPos, TVector4::VEC_NEGY, fDistance, 0, TFALSE ) == TTRUE )
+			else if ( g_pTerrain->CollideRay( vBlockPos, TVector4::VEC_NEGY, fDistance, 0, TFALSE ) == TTRUE )
 			{
 				vBlockPos.y -= fDistance;
 			}
@@ -1343,7 +1343,7 @@ void ACarChaseMiniGameState::SetupLevel()
 			TVector4 vSphere( vBlockPos.x, vBlockPos.y, vBlockPos.z, 2.0f );
 			TFLOAT   fSphereDistance = 5.0f;
 			TVector4 vNormal;
-			ATerrainInterface::GetSingleton()->CollideSphere( vSphere, fSphereDistance, vNormal, -1, 0 );
+			g_pTerrain->CollideSphere( vSphere, fSphereDistance, vNormal, -1, 0 );
 			vNormal.w = 0.0f;
 			vNormal.Normalise();
 
@@ -1411,8 +1411,8 @@ void ACarChaseMiniGameState::SetupLevel()
 
 			TVector4    vPosition;
 			TQuaternion quatRotation;
-			ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( szLocator, vPosition, quatRotation );
-			vPosition.y = ATerrainInterface::GetSingleton()->GetGroundHeightTop( vPosition.x, vPosition.z, 0 );
+			g_pTerrain->GetLocatorPosAndRot( szLocator, vPosition, quatRotation );
+			vPosition.y = g_pTerrain->GetGroundHeightTop( vPosition.x, vPosition.z, 0 );
 
 			TVector4 vDirection( quatRotation.x, quatRotation.y, quatRotation.z, quatRotation.w );
 
@@ -1492,8 +1492,8 @@ void ACarChaseMiniGameState::SetupLevel()
 	TVector4    vMapBottomLeft;
 	TVector4    vMapTopRight;
 	TQuaternion quatUnused;
-	ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( "map_bottom_left", vMapBottomLeft, quatUnused );
-	ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( "map_top_right", vMapTopRight, quatUnused );
+	g_pTerrain->GetLocatorPosAndRot( "map_bottom_left", vMapBottomLeft, quatUnused );
+	g_pTerrain->GetLocatorPosAndRot( "map_top_right", vMapTopRight, quatUnused );
 
 	for ( TINT i = m_iNumPlayers - 1; i >= 0; i-- )
 	{
@@ -1556,7 +1556,7 @@ void ACarChaseMiniGameState::SetupLevel()
 	m_oSpeedometer.SetVisible( TFALSE );
 
 	// Load the terrain section around the player car
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 	ATerrainVIS*       pVIS     = pTerrain->GetVIS();
 
 	TVector4 vPlayerPos = *m_apSteers[ CAR_PLAYER ]->GetPosition();
@@ -1732,12 +1732,12 @@ void ACarChaseMiniGameState::OnInsertion()
 
 		m_aSplineFollowers[ 0 ].pSteer = m_apSteers[ CAR_FOLLOWER ];
 
-		AAnimatableObjectType* pFinishLineType = AAnimatableObjectManager::GetSingleton()->FindType( TPS8( car_finishline ) );
-		m_pFinishLine                          = AAnimatableObjectManager::GetSingleton()->CreateAnimatableObject( pFinishLineType, TNULL, 0 );
+		AAnimatableObjectType* pFinishLineType = g_pAnimObjManager->FindType( TPS8( car_finishline ) );
+		m_pFinishLine                          = g_pAnimObjManager->CreateAnimatableObject( pFinishLineType, TNULL, 0 );
 		m_pFinishLine->SetOpacity( 1.0f, TTRUE );
 
 		// NOTE: ATerrainInterface::GetLocatorList returns the locator list of the terrain
-		m_pFinishLine->GetModelInstance()->SetTransform( ATerrainInterface::GetSingleton()->GetVIS()->GetLocatorList()->GetWorldTransform().GetMatrix() );
+		m_pFinishLine->GetModelInstance()->SetTransform( g_pTerrain->GetVIS()->GetLocatorList()->GetWorldTransform().GetMatrix() );
 
 		m_pFinishLine->SetSkeletonUpdating( TTRUE, TTRUE );
 
@@ -1776,11 +1776,11 @@ void ACarChaseMiniGameState::OnInsertion()
 	}
 
 	// The road blocks
-	AAnimatableObjectType* pRoadBlockType = AAnimatableObjectManager::GetSingleton()->FindType( TPS8( road_block1 ) );
+	AAnimatableObjectType* pRoadBlockType = g_pAnimObjManager->FindType( TPS8( road_block1 ) );
 
 	for ( TINT i = MAX_ROAD_BLOCKS - 1; i >= 0; i-- )
 	{
-		m_apRoadBlocks[ i ] = AAnimatableObjectManager::GetSingleton()->CreateAnimatableObject( pRoadBlockType, TNULL, 0 );
+		m_apRoadBlocks[ i ] = g_pAnimObjManager->CreateAnimatableObject( pRoadBlockType, TNULL, 0 );
 		m_apRoadBlocks[ i ]->GetModelInstance()->SetTransform( TMatrix44::IDENTITY );
 		m_apRoadBlockCollisions[ i ] = new ACollisionObjectMesh();
 	}
@@ -1852,16 +1852,16 @@ void ACarChaseMiniGameState::OnInsertion()
 		"roadblock_10_00",
 	};
 
-	AAnimatableObjectType* pBarrierType = AAnimatableObjectManager::GetSingleton()->FindType( TPS8( road_block2 ) );
+	AAnimatableObjectType* pBarrierType = g_pAnimObjManager->FindType( TPS8( road_block2 ) );
 
 	for ( TINT i = 0; i < NUM_BARRIERS; i++ )
 	{
 		TVector4    vPosition;
 		TQuaternion quatRotation;
-		ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( s_apBarrierLocators[ i ], vPosition, quatRotation );
-		vPosition.y = ATerrainInterface::GetSingleton()->GetGroundHeight( vPosition, 0 );
+		g_pTerrain->GetLocatorPosAndRot( s_apBarrierLocators[ i ], vPosition, quatRotation );
+		vPosition.y = g_pTerrain->GetGroundHeight( vPosition, 0 );
 
-		m_apBarriers[ i ] = AAnimatableObjectManager::GetSingleton()->CreateAnimatableObject( pBarrierType, TNULL, 0 );
+		m_apBarriers[ i ] = g_pAnimObjManager->CreateAnimatableObject( pBarrierType, TNULL, 0 );
 		m_apBarriers[ i ]->GetModelInstance()->SetTransform( vPosition, *TREINTERPRETCAST( TVector4*, &quatRotation ) );
 		m_apBarriers[ i ]->GetModelInstance()->SetSkeletonUpdating( TTRUE );
 
@@ -1881,8 +1881,8 @@ void ACarChaseMiniGameState::OnInsertion()
 	SetupLevel();
 
 	// The star at the finish line
-	AAnimatableObjectType* pStarType = AAnimatableObjectManager::GetSingleton()->FindType( TPS8( carstar ) );
-	m_pCarStar                       = AAnimatableObjectManager::GetSingleton()->CreateAnimatableObject( pStarType, TNULL, 0 );
+	AAnimatableObjectType* pStarType = g_pAnimObjManager->FindType( TPS8( carstar ) );
+	m_pCarStar                       = g_pAnimObjManager->CreateAnimatableObject( pStarType, TNULL, 0 );
 	m_pCarStar->SetGlow( TTRUE );
 
 	TVector4 vStarOffset;
@@ -1989,7 +1989,7 @@ void ACarChaseMiniGameState::OnRemoval()
 			if ( m_aCoins[ i ].pObject )
 			{
 				AShadowManager::GetSingleton()->RemoveShadow( m_aCoins[ i ].pObject->GetModelInstance() );
-				AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_aCoins[ i ].pObject );
+				g_pAnimObjManager->DestroyAnimatableObject( m_aCoins[ i ].pObject );
 				m_aCoins[ i ].pObject  = TNULL;
 				m_aCoins[ i ].iMapIcon = -1;
 			}
@@ -2012,7 +2012,7 @@ void ACarChaseMiniGameState::OnRemoval()
 	{
 		if ( m_apRoadBlocks[ i ] )
 		{
-			AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_apRoadBlocks[ i ] );
+			g_pAnimObjManager->DestroyAnimatableObject( m_apRoadBlocks[ i ] );
 			m_apRoadBlocks[ i ] = TNULL;
 		}
 
@@ -2027,7 +2027,7 @@ void ACarChaseMiniGameState::OnRemoval()
 	{
 		if ( m_apBarriers[ i ] )
 		{
-			AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_apBarriers[ i ] );
+			g_pAnimObjManager->DestroyAnimatableObject( m_apBarriers[ i ] );
 			m_apBarriers[ i ] = TNULL;
 		}
 
@@ -2040,7 +2040,7 @@ void ACarChaseMiniGameState::OnRemoval()
 
 	if ( m_pFinishLine )
 	{
-		AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_pFinishLine );
+		g_pAnimObjManager->DestroyAnimatableObject( m_pFinishLine );
 		m_pFinishLine = TNULL;
 
 		if ( m_pFinishLineCollision )
@@ -2080,7 +2080,7 @@ void ACarChaseMiniGameState::OnRemoval()
 	AInstanceManager::GetSingleton()->SetVisibilityDistances( m_afSavedVisibilityDistances[ 0 ], m_afSavedVisibilityDistances[ 1 ], m_afSavedVisibilityDistances[ 2 ] );
 	ATreeManager::GetSingleton()->SetDistances( m_afSavedTreeDistances[ 0 ], m_afSavedTreeDistances[ 1 ], m_afSavedTreeDistances[ 2 ] );
 
-	AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_pCarStar );
+	g_pAnimObjManager->DestroyAnimatableObject( m_pCarStar );
 
 	ACollisionManager::GetSingleton()->SetVehiclesUpdateEnabled( TTRUE );
 

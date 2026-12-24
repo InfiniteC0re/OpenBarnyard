@@ -359,3 +359,5 @@ private:
 	// ...
 	TINT m_iNumChunks;
 };
+
+TSINGLETON_DECLARE_ALIAS( ATerrainInterface, Terrain );

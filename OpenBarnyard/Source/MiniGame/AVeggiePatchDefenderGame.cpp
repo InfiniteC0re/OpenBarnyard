@@ -188,9 +188,9 @@ void AVeggiePatchDefenderGame::Fence::Create( const AVeggiePatchFenceData* a_pDa
 	pPatch = a_pPatch;
 
 	TMatrix44 oLocator;
-	ATerrainInterface::GetSingleton()->GetLocatorTransform( a_pData->szLocator, oLocator );
+	g_pTerrain->GetLocatorTransform( a_pData->szLocator, oLocator );
 
-	AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 
 	// The gates are rotated by 90 degrees
 	TMatrix44 oTransform;
@@ -241,7 +241,7 @@ void AVeggiePatchDefenderGame::Fence::Create( const AVeggiePatchFenceData* a_pDa
 	oBoneCopy = oBone;
 	oBone.Multiply( oTransform, oBoneCopy );
 	vInside   = oBone.GetTranslation();
-	vInside.y = ATerrainInterface::GetSingleton()->GetGroundHeightTop( vInside.x, vInside.z, TCollisionCommon::TOSHICGROUPFLAG( 0 ) ) - 0.15f;
+	vInside.y = g_pTerrain->GetGroundHeightTop( vInside.x, vInside.z, TCollisionCommon::TOSHICGROUPFLAG( 0 ) ) - 0.15f;
 
 	vDirection.x = vOutside.x - vInside.x;
 	vDirection.y = vOutside.y - vInside.y;
@@ -291,7 +291,7 @@ void AVeggiePatchDefenderGame::Fence::Destroy()
 	{
 		if ( *ppObjects )
 		{
-			AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( *ppObjects );
+			g_pAnimObjManager->DestroyAnimatableObject( *ppObjects );
 			*ppObjects = TNULL;
 		}
 
@@ -332,7 +332,7 @@ TBOOL AVeggiePatchDefenderGame::Fence::Open( AVeggiePatchThief* a_pThief )
 
 	eState = STATE_OPENING;
 
-	AAnimatableObjectManager::GetSingleton()->AttachObject( a_pThief->GetAnimatableObject(), pGate, TPString8(), TPS8( rac_locator ), TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
+	g_pAnimObjManager->AttachObject( a_pThief->GetAnimatableObject(), pGate, TPString8(), TPS8( rac_locator ), TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
 	pUnit = a_pThief;
 
 	a_pThief->GetAnimatableObject()->PlayAnimation( TPS8( fence_open ) );
@@ -421,7 +421,7 @@ void AVeggiePatchDefenderGame::Fence::Update( TFLOAT a_fDeltaTime, TFLOAT a_fTim
 			if ( pGate->IsAnimPlaying( TPS8( idle_lp2 ), 0.0f ) )
 			{
 				// Open
-				AAnimatableObjectManager::GetSingleton()->DetachObject( TSTATICCAST( AAnimatedUnit, pUnit )->GetAnimatableObject(), pGate );
+				g_pAnimObjManager->DetachObject( TSTATICCAST( AAnimatedUnit, pUnit )->GetAnimatableObject(), pGate );
 				pUnit  = TNULL;
 				eState = STATE_OPEN;
 
@@ -471,13 +471,13 @@ void AVeggiePatchDefenderGame::Fence::Update( TFLOAT a_fDeltaTime, TFLOAT a_fTim
 				pSteer->SetDirection( vDirection );
 				pSteer->Command_StandStill();
 
-				AAnimatableObjectManager::GetSingleton()->AttachObject( pObject, pGate, TPString8(), TPS8( avatar_locator ), TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
+				g_pAnimObjManager->AttachObject( pObject, pGate, TPString8(), TPS8( avatar_locator ), TVector4::VEC_ZERO, TQuaternion::IDENTITY, 1.0f );
 				TSTATICCAST( AAnimatedUnit, pUnit )->GetAnimatableObject()->PlayAnimation( TPS8( fence_close ) );
 			}
 			else if ( pGate->IsAnimPlaying( TPS8( idle_lp ), 0.0f ) && pObject->IsAnimationFinished( TPS8( fence_close ) ) )
 			{
 				// Closed
-				AAnimatableObjectManager::GetSingleton()->DetachObject( pObject, pGate );
+				g_pAnimObjManager->DetachObject( pObject, pGate );
 				pSteer->EndActionState();
 
 				ASimplePlayerControlComponent* pControl = TSTATICCAST( ASimplePlayerControlComponent, pUnit->FindComponent( &TGetClass( AControlComponent ) ) );
@@ -752,7 +752,7 @@ void AVeggiePatchDefenderGame::OnInsertion()
 
 	AGameLoader::Terrain_Set( AGameLoader::Terrain_VeggieDef, TFALSE, TTRUE, 0, 0, 0, -1 );
 
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 	pTerrain->ForceSection( pTerrain->GetSectionIndex( "MeadowSouth" ), TFALSE );
 	AGameLoader::Terrain_Load();
 
@@ -1092,7 +1092,7 @@ void AVeggiePatchDefenderGame::UpdateGame( TFLOAT a_fDeltaTime )
 
 	ACollisionModelRayHitList oHits;
 
-	if ( ATerrainInterface::GetSingleton()->CollideRay( vPosition, TVector4::VEC_POSY, fDistance, &oHits, TCollisionCommon::TOSHICGROUPFLAG( 0 ), TFALSE ) )
+	if ( g_pTerrain->CollideRay( vPosition, TVector4::VEC_POSY, fDistance, &oHits, TCollisionCommon::TOSHICGROUPFLAG( 0 ), TFALSE ) )
 	{
 		TVector4 vNormal = oHits.aHits[ 0 ].GetNormal();
 		TFLOAT   fAngle  = TMath::ACos( TVector4::DotProduct3( vNormal, vForward ) ) - TMath::HALF_PI;
@@ -1563,7 +1563,7 @@ void AVeggiePatchDefenderGame::CreatePlayer()
 			m_pPlayer->ApplyMaterial( APlayerProfileManager::GetSingleton()->GetMainCostume(), TTRUE );
 
 		// The player wears sunglasses
-		AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+		AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 		AAnimatableObjectType*    pType          = pObjectManager->FindType( TPS8( sunglasses1 ) );
 
 		if ( pType )
@@ -1610,9 +1610,9 @@ void AVeggiePatchDefenderGame::DestroyPlayer()
 	if ( m_pSunglasses )
 	{
 		if ( m_pPlayer )
-			AAnimatableObjectManager::GetSingleton()->DetachObject( m_pSunglasses, m_pPlayer->GetAnimatableObject() );
+			g_pAnimObjManager->DetachObject( m_pSunglasses, m_pPlayer->GetAnimatableObject() );
 
-		AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_pSunglasses );
+		g_pAnimObjManager->DestroyAnimatableObject( m_pSunglasses );
 		m_pSunglasses = TNULL;
 	}
 
@@ -1693,7 +1693,7 @@ void AVeggiePatchDefenderGame::DestroyFences()
 // $Barnyard: FUNCTION 004c8370
 void AVeggiePatchDefenderGame::CreateVeggies()
 {
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 	m_oPatch.iMaxLost           = 0;
 
 	for ( TINT i = 0; i < NUM_VEGGIE_KINDS; i++ )
@@ -1867,7 +1867,7 @@ void AVeggiePatchDefenderGame::CreateModels()
 	if ( !m_pArrowModel2 )
 		m_pArrowModel2 = AModelRepos::GetSingleton()->InstantiateNewModel( TPString8( "data\\models\\veggie_arrow" ), TNULL );
 
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 
 	if ( !m_pGateModel )
 	{

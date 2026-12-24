@@ -209,7 +209,7 @@ TBOOL AGameSystemManager::OnCreate()
 
 	CreateSystemTask( &TGetClass( AAnimatableObjectManager ) );
 
-	AAnimatableObjectManager::GetSingleton()->LoadAnimSoundBreakpoints( "Data/Sound/AnimSoundBP.trb" );
+	g_pAnimObjManager->LoadAnimSoundBreakpoints( "Data/Sound/AnimSoundBP.trb" );
 
 	// Lighting managers for skinned meshes and instances
 	ASkinLightingManager::CreateSingleton();
@@ -225,7 +225,7 @@ TBOOL AGameSystemManager::OnCreate()
 	CreateSystemTask( &TGetClass( AParticleEffectLocatorManager ) );
 
 	// Load models from the startup library
-	AAnimatableObjectManager::GetSingleton()->LoadTypesFromLibrary( "lib_startup" );
+	g_pAnimObjManager->LoadTypesFromLibrary( "lib_startup" );
 
 	CreateSystemTask( &TGetClass( AFXManager ) );
 
@@ -317,7 +317,7 @@ TBOOL AGameSystemManager::OnUpdate( TFLOAT a_fDeltaTime )
 	AAssetStreaming::GetSingleton()->Update();
 
 	if ( ATerrainInterface::IsSingletonCreated() )
-		ATerrainInterface::GetSingleton()->Update();
+		g_pTerrain->Update();
 
 	APositionalSoundSet::GetSingleton()->Update( a_fDeltaTime );
 

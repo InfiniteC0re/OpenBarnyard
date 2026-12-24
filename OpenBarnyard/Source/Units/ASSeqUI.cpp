@@ -675,7 +675,7 @@ void ASSeqUI::SetGender( TINT a_iGender )
 	TMatrix44 mTransform;
 	pActor->GetAnimatableObject()->GetModelInstance()->GetLocalTransform( mTransform );
 
-	AAnimatableObjectManager* pAnimObjManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pAnimObjManager = g_pAnimObjManager;
 	AAnimatableObject*        pObject         = pAnimObjManager->CreateAnimatableObject( pAnimObjManager->FindType( strModel ), pActor, 0 );
 	pObject->GetModelInstance()->SetTransform( mTransform );
 

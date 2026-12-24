@@ -654,7 +654,7 @@ void AChickenFireMinigameState::UpdateCrashed( TFLOAT a_fDeltaTime )
 	{
 		// Slide away from the target
 		TMatrix44 matTarget;
-		ATerrainInterface::GetSingleton()->GetLocatorTransform( "target_point00", matTarget );
+		g_pTerrain->GetLocatorTransform( "target_point00", matTarget );
 
 		PlayPeckAnimation( TPS8( slide ) );
 
@@ -662,7 +662,7 @@ void AChickenFireMinigameState::UpdateCrashed( TFLOAT a_fDeltaTime )
 		TVector4 vSlideDir( -matTarget.m_f31, -matTarget.m_f32, -matTarget.m_f33, matTarget.m_f34 );
 
 		TFLOAT fDistance = 1.0f;
-		ATerrainInterface::GetSingleton()->CollideRay( m_vPeckPos, vSlideDir, fDistance, 0, TTRUE );
+		g_pTerrain->CollideRay( m_vPeckPos, vSlideDir, fDistance, 0, TTRUE );
 
 		if ( fDistance == 1.0f )
 		{
@@ -700,7 +700,7 @@ void AChickenFireMinigameState::UpdateCrashed( TFLOAT a_fDeltaTime )
 
 		TVector4    vStaggerPos;
 		TQuaternion quatStaggerRot;
-		ATerrainInterface::GetSingleton()->GetLocatorPosAndRot( "peck_stagger", vStaggerPos, quatStaggerRot );
+		g_pTerrain->GetLocatorPosAndRot( "peck_stagger", vStaggerPos, quatStaggerRot );
 		SetPeckTransform( vStaggerPos, TVector4::VEC_POSZ );
 
 		ASoundManager::GetSingleton()->PlayCue( soundbank::LAUNCH_CLAP );
@@ -727,8 +727,8 @@ void AChickenFireMinigameState::UpdateEndCamera( TFLOAT a_fDeltaTime )
 	pCamera->GetMatrix().GetTranslation() = vCameraPos;
 	pCamera->LookAtDirection( vCameraDir );
 
-	vCameraPos             = ATerrainInterface::GetSingleton()->GetLocatorPos( "end_cam_pos" );
-	TVector4 vCameraLookAt = ATerrainInterface::GetSingleton()->GetLocatorPos( "end_cam_lookat" );
+	vCameraPos             = g_pTerrain->GetLocatorPos( "end_cam_pos" );
+	TVector4 vCameraLookAt = g_pTerrain->GetLocatorPos( "end_cam_lookat" );
 
 	pCamera->GetMatrix().GetTranslation() = vCameraPos;
 	pCamera->LookAtPoint( vCameraLookAt );
@@ -799,7 +799,7 @@ void AChickenFireMinigameState::UpdateDescend( TFLOAT a_fDeltaTime )
 	vRayDir.Normalise();
 
 	ACollisionModelRayHitList oHitList;
-	ATerrainInterface::GetSingleton()->CollideRay( m_vPeckPrevPos, vRayDir, fMaxDistance, &oHitList, 0, TTRUE );
+	g_pTerrain->CollideRay( m_vPeckPrevPos, vRayDir, fMaxDistance, &oHitList, 0, TTRUE );
 
 	TFLOAT fHitDistance = 50.0f;
 
@@ -843,7 +843,7 @@ void AChickenFireMinigameState::UpdateDescend( TFLOAT a_fDeltaTime )
 	vSphere.w = 0.5f;
 
 	ACollisionModelRayHitList oSphereHits;
-	ATerrainInterface::GetSingleton()->CollideSphere( vSphere, &oSphereHits, -1, 0 );
+	g_pTerrain->CollideSphere( vSphere, &oSphereHits, -1, 0 );
 
 	TVector4 vNormal = TVector4::VEC_ZERO;
 
@@ -891,7 +891,7 @@ void AChickenFireMinigameState::UpdateRolling( TFLOAT a_fDeltaTime )
 {
 	m_fTimer += a_fDeltaTime;
 
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 
 	TVector4 vNormal;
 	TFLOAT   fStepHeight;
@@ -1197,7 +1197,7 @@ void AChickenFireMinigameState::SnapToGround()
 	TFLOAT   fPenetration;
 	TFLOAT   fDistance = 10.0f;
 
-	if ( ATerrainInterface::GetSingleton()->CollideSweptSphere( m_vPeckPos, 0.5f, TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fStepHeight, fPenetration, 0 ) )
+	if ( g_pTerrain->CollideSweptSphere( m_vPeckPos, 0.5f, TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fStepHeight, fPenetration, 0 ) )
 		m_vPeckPos.y = fDistance + m_vPeckPos.y;
 }
 

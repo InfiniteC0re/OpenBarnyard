@@ -100,7 +100,7 @@ TBOOL ABikeRaceMicroGame::IsAhead( TINT a_iBiker, TINT a_iOther )
 TBOOL ABikeRaceMicroGame::HasCrossedFinishLine( TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ, TFLOAT a_fW )
 {
 	TMatrix44 matLine;
-	ATerrainInterface::GetSingleton()->GetLocatorTransform( "bikefinishline", matLine );
+	g_pTerrain->GetLocatorTransform( "bikefinishline", matLine );
 
 	const TVector4& rcAxis        = matLine.AsBasisVector4( BASISVECTOR_RIGHT );
 	const TVector4& rcNormal      = matLine.AsBasisVector4( BASISVECTOR_UP );
@@ -340,7 +340,7 @@ TBOOL ABikeRaceMicroGame::GetRespawnPoint( AUnit* a_pUnit, TVector4& a_rOutPosit
 		if ( iWaypoint < 0 )
 			iWaypoint = m_iNumWaypoints - 1;
 
-		if ( !ATerrainInterface::GetSingleton()->FindSectionAtPoint( m_aWaypoints[ iWaypoint ], TTRUE ) )
+		if ( !g_pTerrain->FindSectionAtPoint( m_aWaypoints[ iWaypoint ], TTRUE ) )
 			iWaypoint = FindClosestWaypoint( *a_pUnit->GetSteer()->GetPosition() );
 	}
 
@@ -369,7 +369,7 @@ void ABikeRaceMicroGame::LoadWaypoints()
 	TCHAR szName[ 8 ];
 	TStringManager::String8Format( szName, sizeof( szName ), "wp_%.3i", 0 );
 
-	ATerrainLocator* pLocator = ATerrainInterface::GetSingleton()->FindLocator( szName );
+	ATerrainLocator* pLocator = g_pTerrain->FindLocator( szName );
 
 	if ( pLocator )
 	{
@@ -377,7 +377,7 @@ void ABikeRaceMicroGame::LoadWaypoints()
 		while ( pLocator && m_iNumWaypoints < 255 )
 		{
 			// NOTE: retail copies the matrix of the transform object directly
-			TMatrix44 matWorld = TREINTERPRETCAST( const TMatrix44&, ATerrainInterface::GetSingleton()->GetLocatorList()->GetWorldTransform() );
+			TMatrix44 matWorld = TREINTERPRETCAST( const TMatrix44&, g_pTerrain->GetLocatorList()->GetWorldTransform() );
 
 			m_aWaypoints[ m_iNumWaypoints ] = GetLocatorWorldPosition( pLocator, matWorld );
 			// NOTE: retail drops the height, AlignToGround puts respawned bikes back on the ground (when the terrain is loaded)
@@ -385,7 +385,7 @@ void ABikeRaceMicroGame::LoadWaypoints()
 			m_iNumWaypoints++;
 
 			TStringManager::String8Format( szName, sizeof( szName ), "wp_%.3i", TUINT8( m_iNumWaypoints ) );
-			pLocator = ATerrainInterface::GetSingleton()->FindLocator( szName );
+			pLocator = g_pTerrain->FindLocator( szName );
 		}
 	}
 	else
@@ -457,7 +457,7 @@ void ABikeRaceMicroGame::LoadWaypoints()
 // $Barnyard: FUNCTION 00529710
 void ABikeRaceMicroGame::SetupTrack()
 {
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 
 	// The race has its own locators
 	TStringManager::String8Format( m_szSkeleton, sizeof( m_szSkeleton ), "Data\\Terrain\\%s\\%s_skel.trb", m_pTrack->szName, m_pTrack->szName );
@@ -519,7 +519,7 @@ void ABikeRaceMicroGame::SetupTrack()
 	m_iNumSpectators = 0;
 	m_iNumBerries    = 0;
 
-	AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+	AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 	AAnimatableObjectType*    pCoinType      = pObjectManager->FindType( TPS8( barnbuck ) );
 
 	// NOTE: the spectators were cut, their types are looked up but not used
@@ -598,7 +598,7 @@ void ABikeRaceMicroGame::SetupTrack()
 	if ( AMiniGameManager::GetSingleton()->GetMiniGameVariant() == CHARITY_VARIANT )
 	{
 		TVector4 vecEveretPos( 82.0f, -8.0f, 180.0f, 1.0f );
-		vecEveretPos.y = ATerrainInterface::GetSingleton()->GetGroundHeight( vecEveretPos, 0 ) - 0.7f;
+		vecEveretPos.y = g_pTerrain->GetGroundHeight( vecEveretPos, 0 ) - 0.7f;
 
 		const TVector4& rcPlayerPos = *GetBikerUnit( 0 )->GetSteer()->GetPosition();
 
@@ -606,7 +606,7 @@ void ABikeRaceMicroGame::SetupTrack()
 		vecEveretDir.Normalise();
 
 		TVector4 vecDaisyPos( 83.0f, -8.0f, 179.5f, 1.0f );
-		vecDaisyPos.y = ATerrainInterface::GetSingleton()->GetGroundHeight( vecDaisyPos, 0 );
+		vecDaisyPos.y = g_pTerrain->GetGroundHeight( vecDaisyPos, 0 );
 
 		TVector4 vecDaisyDir( rcPlayerPos.x - vecDaisyPos.x, 0.0f, rcPlayerPos.z - vecDaisyPos.z, rcPlayerPos.w );
 		vecDaisyDir.Normalise();

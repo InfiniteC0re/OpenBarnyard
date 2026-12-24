@@ -294,7 +294,7 @@ void ARainRenderer::RainSplash::ResetSplash( TINT a_iIndex, ARainRenderer* a_pRa
 	);
 
 	ARayData oRay( vOrigin, TVector4::VEC_POSY, 200.0f );
-	TFLOAT   fDistance = ATerrainInterface::GetSingleton()->GetRayHitDistance( oRay.vOrigin, oRay.vDirection, oRay.fLength, 0x80000, TTRUE );
+	TFLOAT   fDistance = g_pTerrain->GetRayHitDistance( oRay.vOrigin, oRay.vDirection, oRay.fLength, 0x80000, TTRUE );
 
 	if ( fDistance != oRay.fLength )
 	{

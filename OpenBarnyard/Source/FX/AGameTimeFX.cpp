@@ -166,7 +166,7 @@ void AGameTimeFX::Apply()
 	}
 
 	if ( ATerrainInterface::IsSingletonCreated() )
-		ATerrainInterface::GetSingleton()->m_fUnused3 = field24_0x12c;
+		g_pTerrain->m_fUnused3 = field24_0x12c;
 }
 
 // $Barnyard: FUNCTION 00544240

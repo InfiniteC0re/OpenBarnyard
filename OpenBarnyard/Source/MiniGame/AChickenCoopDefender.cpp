@@ -404,7 +404,7 @@ void AChickenCoopDefender::OnInsertion()
 	AInteriorNetworkManager::GetSingleton()->LoadNetwork( strNetwork );
 	m_pNetwork = AInteriorNetworkManager::GetSingleton()->SetDefaultNetwork( strNetwork );
 
-	if ( !m_oMilkBottles.LoadFromLocators( ATerrainInterface::GetSingleton()->GetLocatorList() ) )
+	if ( !m_oMilkBottles.LoadFromLocators( g_pTerrain->GetLocatorList() ) )
 		m_oMilkBottles.LoadFromNetwork( m_pNetwork );
 
 	m_pUnitNetwork = m_pNetwork;
@@ -1110,7 +1110,7 @@ TINT AChickenCoopDefender::FindThrowTarget( const TVector4& a_rcFrom, const TVec
 		TFLOAT fLength   = vToTarget.NormaliseMag();
 		TFLOAT fDistance = fLength;
 
-		if ( ATerrainInterface::GetSingleton()->CollideRay( a_rcFrom, vToTarget, fDistance, TNULL, TCollisionCommon::TOSHICGROUPFLAG( 0x80000 ), TFALSE ) )
+		if ( g_pTerrain->CollideRay( a_rcFrom, vToTarget, fDistance, TNULL, TCollisionCommon::TOSHICGROUPFLAG( 0x80000 ), TFALSE ) )
 			continue;
 
 		// The collision objects around the middle of the throw
@@ -1448,7 +1448,7 @@ void AChickenCoopDefender::CreatePlayer( AGUI2MiniMap* a_pMap )
 		pPlayerManager->GetCurrentPlayerSet()->SetPlayerUnit( m_pPlayer, 0 );
 
 		// The player wears sunglasses
-		AAnimatableObjectManager* pObjectManager = AAnimatableObjectManager::GetSingleton();
+		AAnimatableObjectManager* pObjectManager = g_pAnimObjManager;
 		AAnimatableObjectType*    pType          = pObjectManager->FindType( TPS8( sunglasses1 ) );
 
 		if ( pType )
@@ -1513,9 +1513,9 @@ void AChickenCoopDefender::DestroyPlayer()
 	if ( m_pSunglasses )
 	{
 		if ( m_pPlayer )
-			AAnimatableObjectManager::GetSingleton()->DetachObject( m_pSunglasses, m_pPlayer->GetAnimatableObject() );
+			g_pAnimObjManager->DetachObject( m_pSunglasses, m_pPlayer->GetAnimatableObject() );
 
-		AAnimatableObjectManager::GetSingleton()->DestroyAnimatableObject( m_pSunglasses );
+		g_pAnimObjManager->DestroyAnimatableObject( m_pSunglasses );
 		m_pSunglasses = TNULL;
 	}
 
@@ -1706,7 +1706,7 @@ void AChickenCoopDefender::CreateModels()
 		m_pArrowModel = AModelRepos::GetSingleton()->InstantiateNewModel( TPString8( "data\\models\\chickencoop_arrow" ), TNULL );
 
 	// The fence around the coop
-	ATerrainInterface*   pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface*   pTerrain = g_pTerrain;
 	TPString8            strFence( "data\\models\\fncp01" );
 	TPString8            strFence3( "data\\models\\fncp03" );
 	TPString8            strBroken( "data\\models\\fncpbroken" );

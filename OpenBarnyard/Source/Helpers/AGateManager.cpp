@@ -178,7 +178,7 @@ AFunctionTable* AGateManager::GetFunctionTable()
 // $Barnyard: FUNCTION 005deee0
 void AGateManager::Create()
 {
-	ATerrainLocatorList* pLocatorList = ATerrainInterface::GetSingleton()->GetLocatorList();
+	ATerrainLocatorList* pLocatorList = g_pTerrain->GetLocatorList();
 
 	// NOTE: retail has room for 40 gate locators on the stack
 	const ATerrainLocator* apLocators[ 40 ];
@@ -350,7 +350,7 @@ void AGateManager::Create()
 		AInstanceManager::GetSingleton()->GetVisibilityDistances( fLOD0Distance, fBlendEnd, fBlendStart );
 		m_pTomatoFence1->GetSceneObject()->GetInstance()->GetModel()->m_aLODDistances[ 0 ] = fLOD0Distance;
 
-		ATerrainLocatorList* pLocators = ATerrainInterface::GetSingleton()->GetLocatorList();
+		ATerrainLocatorList* pLocators = g_pTerrain->GetLocatorList();
 
 		// The locators are Z up
 		TMatrix44 matZUp;

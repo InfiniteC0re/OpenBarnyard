@@ -130,7 +130,7 @@ void ACarSteer::SetSteering( STEER a_eSteer, TFLOAT a_fSteering, TFLOAT a_fAngle
 // $Barnyard: FUNCTION 0055d690
 void ACarSteer::PlaceOnGround( TVector4 a_vDirection )
 {
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 
 	TFLOAT fGroundHeight = pTerrain->GetGroundHeightTop( m_vPosition.x, m_vPosition.z, TCollisionCommon::TOSHICGROUPFLAG( 0 ) );
 	m_vDirection         = a_vDirection;
@@ -435,7 +435,7 @@ void ACarSteer::AddSteeringAngle( TFLOAT a_fAmount )
 // $Barnyard: FUNCTION 0055e840
 void ACarSteer::UpdateMovement( TFLOAT a_fDeltaTime )
 {
-	ATerrainInterface* pTerrain = ATerrainInterface::GetSingleton();
+	ATerrainInterface* pTerrain = g_pTerrain;
 
 	TFLOAT   fDistance = a_fDeltaTime * m_fSpeed;
 	TVector4 vStart    = m_vPosition;

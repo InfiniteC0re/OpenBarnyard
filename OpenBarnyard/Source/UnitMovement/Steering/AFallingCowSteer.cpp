@@ -231,7 +231,7 @@ void AFallingCowSteer::UpdateWater( const TVector4& a_rcPosition, TFLOAT a_fDelt
 
 	TVector4                  vecOrigin = a_rcPosition;
 	ACollisionModelRayHitList oHitList;
-	ATerrainInterface::GetSingleton()->CollideRay( vecOrigin, vecDirection, fDistance, &oHitList, TCollisionCommon::TOSHICGROUPFLAG_NONE, TFALSE );
+	g_pTerrain->CollideRay( vecOrigin, vecDirection, fDistance, &oHitList, TCollisionCommon::TOSHICGROUPFLAG_NONE, TFALSE );
 
 	TFLOAT fClosestDistance = TMath::MAXFLOAT;
 

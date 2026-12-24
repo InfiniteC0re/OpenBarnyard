@@ -325,7 +325,7 @@ static void ProjectShadowEffect( AShadowManager::Shadow* a_pShadow, const TVecto
 	TVector3 vecRotation;
 	TVector4 vecNormal;
 
-	if ( !ATerrainInterface::GetSingleton()->GetGroundShadowInfo( a_rcPosition, a_pShadow->fHeightOffset, vecGroundPos, iAlpha, vecRotation, vecNormal, 0.5f, 10.0f, 0x80000 ) )
+	if ( !g_pTerrain->GetGroundShadowInfo( a_rcPosition, a_pShadow->fHeightOffset, vecGroundPos, iAlpha, vecRotation, vecNormal, 0.5f, 10.0f, 0x80000 ) )
 		return;
 
 	TMatrix44& rTransform = a_pShadow->pEffect->GetInstance()->GetTransform();

@@ -7,6 +7,7 @@
 
 #include "Units/AUnitProxy.h"
 
+class AToshiAnimationInterface;
 class AUnit;
 class AFunctionTable;
 class ASteerKinematics;
@@ -42,7 +43,7 @@ public:
 
 	virtual AFunctionTable*        GetFunctionTable();                                                                                                // +0x0c
 	virtual Movement               GetMovementType();                                                                                                 // +0x10, updates the cached type from the speed (hysteresis)
-	virtual TBOOL                  UpdateAnimation( void* a_pAnimInterface, void* a_pDeltaTime ) { return TFALSE; }                                   // +0x14, RETURNS_ZERO 00556a00
+	virtual TBOOL                  UpdateAnimation( AToshiAnimationInterface& a_rAnimInterface, TFLOAT a_fSpeed ) { return TFALSE; }                                   // +0x14, RETURNS_ZERO 00556a00
 	virtual void                   Serialise( AHackedQuickSave::Buffer* a_pStream );                                                                  // +0x18
 	virtual void                   Deserialise( AHackedQuickSave::Buffer* a_pStream );                                                                // +0x1c
 	virtual TBOOL                  CreateFrom( ASteer* a_pOther, TINT a_iLOD );                                                                       // +0x20, takes over from the previous steer (AUnit::ChangeSteer)
