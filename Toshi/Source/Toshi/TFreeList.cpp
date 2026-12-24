@@ -54,6 +54,11 @@ void TFreeList::SetCapacity( TINT a_iNewCapacity )
 {
 	if ( m_iCapacity < a_iNewCapacity )
 	{
+#ifdef BARNYARD_COMMUNITY_PATCH
+		if ( m_iCapacity == 0 )
+			m_pMemoryHeap = g_pMemory->GetGlobalBlock();
+#endif
+
 		auto pNode = Allocate( a_iNewCapacity - m_iCapacity, m_uiItemSize );
 
 		pNode->pNext     = m_LastNode.pNext;
