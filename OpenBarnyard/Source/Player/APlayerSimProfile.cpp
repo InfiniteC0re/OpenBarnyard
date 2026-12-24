@@ -518,7 +518,14 @@ void APlayerSimProfile::SetPickups( TINT a_iPickups, TBOOL a_bCountUp, TBOOL a_b
 TBOOL APlayerSimProfile::OnDateChanged( const AGameTimeManager::DateChangeEvent* a_pEvent )
 {
 	if ( a_pEvent->m_eUpdateType == AGameTimeManager::DATECHANGETYPE_DAY )
+	{
+#ifdef BARNYARD_COMMUNITY_PATCH
+		if ( AGameStateController::GetSingleton()->FindGameStateOnStack( TPS8( ASleepCycleState ) ) )
+			return TTRUE;
+#endif
+
 		SetMaxStamina( m_fMaxStamina - 1.0f );
+	}
 
 	return TTRUE;
 }

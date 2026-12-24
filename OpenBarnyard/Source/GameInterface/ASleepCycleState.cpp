@@ -202,6 +202,19 @@ TBOOL ASleepCycleState::OnUpdate( TFLOAT a_fDeltaTime )
 
 				pTimeManager->SetUpdatePhaseOfDay( TTRUE );
 				m_eState = STATE_WAKE_FADE;
+
+#ifdef BARNYARD_COMMUNITY_PATCH
+				// BUG: ChangePhaseOfDay rewinds the regrowth clock to today's dawn
+				// Change it to next day first, so that it doesn't rewind it and grows properly
+
+				if ( eNextPhase == AGameTimeManager::DAYPHASE_DAWN && pTimeManager->GetDayTime() >= AGameTimeManager::GetDayPhaseStartTime( AGameTimeManager::DAYPHASE_NIGHT ) )
+				{
+					TUINT8 uiDawnHour = TUINT8( AGameTimeManager::DAY_START_SECONDS / AGameTimeManager::SECONDS_PER_HOUR );
+					pTimeManager->SetTime( 24 + uiDawnHour, 0, 0, TTRUE, TFALSE );
+					pTimeManager->UpdateDate();
+				}
+#endif
+
 				pTimeManager->ChangePhaseOfDay( eNextPhase, TTRUE, TTRUE );
 				return TTRUE;
 			}
