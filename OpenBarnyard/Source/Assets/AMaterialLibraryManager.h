@@ -129,7 +129,8 @@ private:
 	TINT                                                              m_iNumFreeTextures;
 
 #ifdef BARNYARD_COMMUNITY_PATCH
-	TextureSlot* m_apExtraSlotBlocks[ MAX_EXTRA_SLOT_BLOCKS ];
-	TINT         m_iNumExtraSlotBlocks;
+	Toshi::TMemory::MemBlock* m_pSlotHeap;
+	TextureSlot*              m_apExtraSlotBlocks[ MAX_EXTRA_SLOT_BLOCKS ];
+	TINT                      m_iNumExtraSlotBlocks;
 #endif
 };

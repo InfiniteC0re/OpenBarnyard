@@ -38,6 +38,7 @@ AMaterialLibraryManager::AMaterialLibraryManager()
 	}
 
 #ifdef BARNYARD_COMMUNITY_PATCH
+	m_pSlotHeap           = g_pMemory->GetGlobalBlock();
 	m_iNumExtraSlotBlocks = 0;
 #endif
 }
@@ -70,7 +71,7 @@ TBOOL AMaterialLibraryManager::AddTextureSlots()
 	if ( m_iNumExtraSlotBlocks >= MAX_EXTRA_SLOT_BLOCKS )
 		return TFALSE;
 
-	TextureSlot* pBlock                             = new TextureSlot[ NUM_EXTRA_SLOTS_PER_BLOCK ];
+	TextureSlot* pBlock = new ( m_pSlotHeap ) TextureSlot[ NUM_EXTRA_SLOTS_PER_BLOCK ];
 	m_apExtraSlotBlocks[ m_iNumExtraSlotBlocks++ ] = pBlock;
 
 	for ( TINT i = 0; i < NUM_EXTRA_SLOTS_PER_BLOCK; i++ )
